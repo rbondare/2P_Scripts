@@ -102,7 +102,7 @@ def resolve_runtime_path(path_str):
 # Load ops from the previously SUCCESSFUL axon detection run (AnimalRB6_250302_1656)
 # These settings are known to detect axons well — use as base, only override paths
 settings_file = resolve_runtime_path(r"Z:\Group Members\Rima\DATA_2P_OTHER\AnimalRB6\AnimalRB6_250302_1656\suite2p\combined\ops.npy")
-data_path = resolve_runtime_path(r"Z:\Group Members\Rima\DATA_2P\AnimalRB23_261112_1746")
+data_path = resolve_runtime_path(r"Z:\Group Members\Rima\DATA_2P\AnimalRB23_261113_1649")
 
 # Process only the first part of the recording: the number of the LAST TIFF to use (the 5-digit number at the end of
 # the file name), or None for all TIFFs. Count in acquisition order, stubs included.
@@ -113,7 +113,7 @@ data_path = resolve_runtime_path(r"Z:\Group Members\Rima\DATA_2P\AnimalRB23_2611
 # RB23_261112_1746 (same water problem): 63 TIFFs, stubs = 1, 22, 43. Mean brightness of the raw TIFFs is stable at ~22
 # up to TIFF 47, then falls 20.7 (48), 18.3 (50), 16.0 (53), 13.9 (54), 8.7 (56), 4.0 (59), 0.7 (63). 53 = last TIFF
 # before the steep fall (73 % of the stable level), 92,898 frames = 51.6 min. No stim log on Z: yet.
-LAST_TIF = 53
+LAST_TIF = None
 # Single-plane, no-flyback recording: 512 x 1024 int16 at 30 Hz (~1 GB of data.bin per 1000 frames).
 # Everything is written next to the raw data, <data_path>\suite2p\plane0\..., like all previous recordings.
 # (Running from Z: reads and writes the ~63 GB binary over the network; set save_path0 to a local folder
