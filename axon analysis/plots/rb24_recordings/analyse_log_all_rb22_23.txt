@@ -1,0 +1,80 @@
+  AnimalRB22_261023_1427: state ...
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\rb24_recordings\analyse_rb24.py:119: RuntimeWarning: Mean of empty slice
+  pop_all = np.nanmean(S.dff, 0)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\xs_common.py:188: RuntimeWarning: Mean of empty slice
+  return np.nanmean(D[m], axis=0)
+  AnimalRB22_261028_1503: state ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:120: RuntimeWarning: Mean of empty slice
+  sigD = np.stack([bp(r) for r in S.dff[S.sig]]); P = np.nanmean(S.dff[S.sig], 0); fP = bp(P)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:133: RuntimeWarning: Mean of empty slice
+  rejP = [np.nanmean(S.rej['dff'][ix], 0) for ix in rej_sets[:20]] if rej_sets else []
+  AnimalRB22_261023_1427: stimuli ...
+AnimalRB22_261023_1427 done in 35 s
+  AnimalRB22_261023_1314: state ...
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\rb24_recordings\analyse_rb24.py:119: RuntimeWarning: Mean of empty slice
+  pop_all = np.nanmean(S.dff, 0)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\xs_common.py:188: RuntimeWarning: Mean of empty slice
+  return np.nanmean(D[m], axis=0)
+  AnimalRB22_261027_1138: state ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:120: RuntimeWarning: Mean of empty slice
+  sigD = np.stack([bp(r) for r in S.dff[S.sig]]); P = np.nanmean(S.dff[S.sig], 0); fP = bp(P)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:133: RuntimeWarning: Mean of empty slice
+  rejP = [np.nanmean(S.rej['dff'][ix], 0) for ix in rej_sets[:20]] if rej_sets else []
+  AnimalRB22_261028_1503: stimuli ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\stim_response.py:123: RuntimeWarning: Mean of empty slice
+  _, Cx = align(series[nm], e0, ons, WIN[key]); d[nm] = Cx - np.nanmean(Cx[:, (rel >= BWIN[key][0]) & (rel < BWIN[key][1])], 1, keepdims=True)
+AnimalRB22_261028_1503 done in 58 s
+  AnimalRB22_261028_1631: state ...
+  AnimalRB22_261029_1516: state ...
+  AnimalRB22_261029_1516: stimuli ...
+AnimalRB22_261029_1516 done in 6 s
+  AnimalRB23_261021_1747: state ...
+  AnimalRB22_261028_1631: stimuli ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\stim_response.py:123: RuntimeWarning: Mean of empty slice
+  _, Cx = align(series[nm], e0, ons, WIN[key]); d[nm] = Cx - np.nanmean(Cx[:, (rel >= BWIN[key][0]) & (rel < BWIN[key][1])], 1, keepdims=True)
+AnimalRB22_261028_1631 done in 75 s
+  AnimalRB22_261023_1314: stimuli ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\stim_response.py:123: RuntimeWarning: Mean of empty slice
+  _, Cx = align(series[nm], e0, ons, WIN[key]); d[nm] = Cx - np.nanmean(Cx[:, (rel >= BWIN[key][0]) & (rel < BWIN[key][1])], 1, keepdims=True)
+AnimalRB22_261023_1314 done in 134 s
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\rb24_recordings\analyse_rb24.py:119: RuntimeWarning: Mean of empty slice
+  pop_all = np.nanmean(S.dff, 0)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\xs_common.py:188: RuntimeWarning: Mean of empty slice
+  return np.nanmean(D[m], axis=0)
+  AnimalRB23_261022_1908: state ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:120: RuntimeWarning: Mean of empty slice
+  sigD = np.stack([bp(r) for r in S.dff[S.sig]]); P = np.nanmean(S.dff[S.sig], 0); fP = bp(P)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:133: RuntimeWarning: Mean of empty slice
+  rejP = [np.nanmean(S.rej['dff'][ix], 0) for ix in rej_sets[:20]] if rej_sets else []
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:138: RuntimeWarning: Mean of empty slice
+  d['r_noise'] = xc.xcorr_fft(np.nanmean(noiseD, 0), fy, MAXLAG)[1] if noiseD is not None else None
+  AnimalRB23_261021_1747: stimuli ...
+AnimalRB23_261021_1747 done in 82 s
+  AnimalRB23_261027_1306: state ...
+  AnimalRB22_261027_1138: stimuli ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\stim_response.py:123: RuntimeWarning: Mean of empty slice
+  _, Cx = align(series[nm], e0, ons, WIN[key]); d[nm] = Cx - np.nanmean(Cx[:, (rel >= BWIN[key][0]) & (rel < BWIN[key][1])], 1, keepdims=True)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\stim_response.py:125: RuntimeWarning: Mean of empty slice
+  for b, v in behs.items(): _, Cb = align(v, e0, ons, WIN[key]); d['beh'][b] = Cb - np.nanmean(Cb[:, (rel >= BWIN[key][0]) & (rel < BWIN[key][1])], 1, keepdims=True)
+AnimalRB22_261027_1138 done in 172 s
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\rb24_recordings\analyse_rb24.py:119: RuntimeWarning: Mean of empty slice
+  pop_all = np.nanmean(S.dff, 0)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\xs_common.py:188: RuntimeWarning: Mean of empty slice
+  return np.nanmean(D[m], axis=0)
+  AnimalRB23_261023_1642: state ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:120: RuntimeWarning: Mean of empty slice
+  sigD = np.stack([bp(r) for r in S.dff[S.sig]]); P = np.nanmean(S.dff[S.sig], 0); fP = bp(P)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:155: RuntimeWarning: Mean of empty slice
+  if noiseD is not None: out['ridge']['noise'] = ridge_partition(zs(bp(np.nanmean(noiseD, 0))), fam_use, lags_bins)['full']
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:133: RuntimeWarning: Mean of empty slice
+  rejP = [np.nanmean(S.rej['dff'][ix], 0) for ix in rej_sets[:20]] if rej_sets else []
+  AnimalRB23_261022_1908: stimuli ...
+  AnimalRB23_261027_1306: stimuli ...
+AnimalRB23_261022_1908 done in 104 s
+  AnimalRB23_261027_1423: state ...
+AnimalRB23_261027_1306 done in 69 s
+  AnimalRB23_261027_1423: stimuli ...
+AnimalRB23_261027_1423 done in 80 s
+  AnimalRB23_261023_1642: stimuli ...
+AnimalRB23_261023_1642 done in 180 s
+ANALYSE_DONE

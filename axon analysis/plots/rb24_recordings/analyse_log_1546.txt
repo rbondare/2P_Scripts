@@ -1,0 +1,12 @@
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\rb24_recordings\analyse_rb24.py:119: RuntimeWarning: Mean of empty slice
+  pop_all = np.nanmean(S.dff, 0)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\xs_common.py:188: RuntimeWarning: Mean of empty slice
+  return np.nanmean(D[m], axis=0)
+  AnimalRB23_261030_1546: state ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:120: RuntimeWarning: Mean of empty slice
+  sigD = np.stack([bp(r) for r in S.dff[S.sig]]); P = np.nanmean(S.dff[S.sig], 0); fP = bp(P)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:133: RuntimeWarning: Mean of empty slice
+  rejP = [np.nanmean(S.rej['dff'][ix], 0) for ix in rej_sets[:20]] if rej_sets else []
+  AnimalRB23_261030_1546: stimuli ...
+AnimalRB23_261030_1546 done in 143 s
+ANALYSE_DONE

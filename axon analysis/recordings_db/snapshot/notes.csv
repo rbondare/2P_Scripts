@@ -17,6 +17,8 @@ AnimalRB23_261027_1423,yes,,,,,,,,,,,,,"session_qc.csv (analysed, not flagged)"
 AnimalRB23_261028_1714,,,,,,,,,,,,,,
 AnimalRB23_261029_1704,no,"face / whisking / pupil tracking inconsistent (face-whisk r 0.13), 3 signal-like ROIs",,task_analysis,,,,,,,,,,fig_common.FLAG + fig_common.TASK_SESSIONS
 AnimalRB23_261030_1546,,,,,,,,,,,,,,
+AnimalRB23_261112_1746,,,,,,,,,,,,,,
+AnimalRB23_261113_1649,,,,,,,,,,,,,,
 AnimalRB24_261017_1620,,,,,,,,,,,,,,
 AnimalRB24_261021_1630,yes,,,,,,,,,,,,,"session_qc.csv (analysed, not flagged)"
 AnimalRB24_261021_1826,,,,,,,,,,,,,,
@@ -39,3 +41,7 @@ AnimalRB24_261106_1529,no,"11-06: very little behavioural range, ball reads runn
 AnimalRB24_261106_1555,,,,,,,,,,,,,,
 AnimalRB24_261106_1604,no,"11-06: very little behavioural range, ball reads running 71%",,grey_recorded,,,,,,,,,,fig_common.FLAG + fig_common.GREY_SESSIONS
 AnimalRB24_261109_1506,,,,,,,,,,,,,,
+AnimalRB24_261111_1452,,,,,,,,,,,,,,
+AnimalRB24_261111_1626,,,,,,,,,,,,,,
+AnimalRB24_261112_1408,,,,,,,,,,,,,,
+AnimalRB24_261112_1501,,,,,,,,,,,,,,

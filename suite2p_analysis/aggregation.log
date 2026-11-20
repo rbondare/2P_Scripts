@@ -15,3 +15,123 @@ Found 1 animal folder(s)
       success.log found
       Preprocessed file exists: 0
       Importing DLC data
+      Filtering body data
+      Imported whisker data (265920 frames)
+      Saving DLC files
+      No preprocessed file found, skipping aggregation
+      Archived to: Z:\Group Members\Rima\preCamera\AnimalRB24\AnimalRB24_261111_1452
+
+=== Scan Complete ===
+Processed: 0
+Skipped: 1
+Exiting.
+
+[1/1] Aggregating: AnimalRB24_261111_1452
+=== Processing: AnimalRB24_261111_1452 ===
+Animal: AnimalRB24, Operator: RB
+Processing: Calcium=1, Stimulus=1, Behavior=1
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+[Warning: Unexpected number of images.] 
+Loading suite2p data from Z:\Group Members\Rima\DATA_2P\AnimalRB24_261111_1452\suite2p\
+  Planes: 1, Combined Fall.mat: 0, Projection: 0, Multicolor: 0
+Saving intermediate file
+Loaded AnimalInfo from: Z:\Group Members\Rima\Animals\AnimalRB24\AnimalRB24.mat
+Calculating dF/F
+Processing timing triggers
+Loading 1 stimulus file(s)
+Synchronizing stimulus frames for training paradigm
+  Red-frame sync of the 69 training trials: 67 synchronized from the projector pulses
+    pulses lost: 139 of 55474 red frames (0.3%), trials with a gap: 34; isolated late pulses dropped: 1
+    PC-clock offset (pulse - PC clock): -6 to +20 ms; overall trend -0.25 ms/min, largest deviation of a trial from its neighbouring trials 4.3 ms (limit 20 ms)
+    PC clock times used for 2 trial(s):
+      trial 1: PC-clock offset +45 ms but the neighbouring trials give +17 ms, and anchoring on them did not work either
+      trial 4: two pulses less than one period apart
+[Warning: Projector sync frames not matching for training! Using PC Clock Times instead for trial(s) [1 4] (see RedSyncInfo)] 
+[> In save_preprocessed>synchronize_red_frames_training (line 1895)
+In save_preprocessed>process_stimulus_data (line 999)
+In save_preprocessed (line 226)
+In run_aggregation_batch (line 106)] 
+  Ball camera tail tp3d7b60d8_80a4_4eff_8402_229a2e7daeb2_BallCamTail.mat: 33214 readings appended (317698 in the stim file, 350913 ball triggers)
+[Warning: Ball camera time stamps: 350913 triggers for 350912 readings, 2 counter jump(s) and 2 trigger gap(s) do not fit the expected pattern, the pairing is not verified] 
+[> In save_preprocessed>training_ball_data (line 2049)
+In save_preprocessed>process_stimulus_data (line 1119)
+In save_preprocessed (line 226)
+In run_aggregation_batch (line 106)] 
+  Ball camera log: 350912 readings, 350913 triggers (first triggers)
+Using calibration #17 (date: 08-Oct-2026 14:29:55)
+Loading DLC behavioral data
+=== Completed: Z:\Group Members\Rima\Aggregated\AnimalRB24_261111_1452_preprocessed.mat ===
+
+=== Summary ===
+  done     AnimalRB24_261111_1452           90.4 min
+Done: 1, skipped: 0, failed: 0

@@ -1,0 +1,35 @@
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\rb24_recordings\analyse_rb24.py:119: RuntimeWarning: Mean of empty slice
+  pop_all = np.nanmean(S.dff, 0)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\xs_common.py:188: RuntimeWarning: Mean of empty slice
+  return np.nanmean(D[m], axis=0)
+  AnimalRB23_261028_1714: state ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:120: RuntimeWarning: Mean of empty slice
+  sigD = np.stack([bp(r) for r in S.dff[S.sig]]); P = np.nanmean(S.dff[S.sig], 0); fP = bp(P)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:133: RuntimeWarning: Mean of empty slice
+  rejP = [np.nanmean(S.rej['dff'][ix], 0) for ix in rej_sets[:20]] if rej_sets else []
+  AnimalRB23_261028_1714: stimuli ...
+AnimalRB23_261028_1714 done in 130 s
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\rb24_recordings\analyse_rb24.py:119: RuntimeWarning: Mean of empty slice
+  pop_all = np.nanmean(S.dff, 0)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\xs_common.py:188: RuntimeWarning: Mean of empty slice
+  return np.nanmean(D[m], axis=0)
+  AnimalRB22_261028_1539: state ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:120: RuntimeWarning: Mean of empty slice
+  sigD = np.stack([bp(r) for r in S.dff[S.sig]]); P = np.nanmean(S.dff[S.sig], 0); fP = bp(P)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\state_signal.py:133: RuntimeWarning: Mean of empty slice
+  rejP = [np.nanmean(S.rej['dff'][ix], 0) for ix in rej_sets[:20]] if rej_sets else []
+  AnimalRB23_261029_1704: state ...
+  AnimalRB22_261028_1539: stimuli ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\stim_response.py:123: RuntimeWarning: Mean of empty slice
+  _, Cx = align(series[nm], e0, ons, WIN[key]); d[nm] = Cx - np.nanmean(Cx[:, (rel >= BWIN[key][0]) & (rel < BWIN[key][1])], 1, keepdims=True)
+AnimalRB22_261028_1539 done in 223 s
+  AnimalRB23_261029_1704: stimuli ...
+AnimalRB23_261029_1704 done in 100 s
+  AnimalRB23_261112_1746: state ...
+  AnimalRB23_261112_1746: stimuli ...
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\stim_response.py:121: RuntimeWarning: Mean of empty slice
+  rel, C = align(P, e0, ons, WIN[key]); d['rel'] = rel; d['P'] = C - np.nanmean(C[:, (rel >= BWIN[key][0]) & (rel < BWIN[key][1])], 1, keepdims=True)
+c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\stim_response.py:125: RuntimeWarning: Mean of empty slice
+  for b, v in behs.items(): _, Cb = align(v, e0, ons, WIN[key]); d['beh'][b] = Cb - np.nanmean(Cb[:, (rel >= BWIN[key][0]) & (rel < BWIN[key][1])], 1, keepdims=True)
+AnimalRB23_261112_1746 done in 147 s
+ANALYSE_DONE

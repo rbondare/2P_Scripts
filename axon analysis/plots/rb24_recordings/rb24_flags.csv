@@ -1,0 +1,92 @@
+session,group,codec,suggestion,severity,code,text
+AnimalRB24_261029_1752,lick task (spout),mpeg4,caveats,WARN,red_sync,projector red-frame sync missing in 1 of 1 blocks: stimulus times from the PC clock (possible offset of the event-locked averages)
+AnimalRB24_261029_1752,lick task (spout),mpeg4,caveats,INFO,ball,"ball not used (coverage 3%, running 0% of covered time)"
+AnimalRB24_261029_1752,lick task (spout),mpeg4,caveats,INFO,no_frames_csv,"no frames.csv: dropped camera frames cannot be excluded (0 stalls in every session that has one, except 2026-11-12)"
+AnimalRB24_261030_1744,lick task (spout),h264,ok,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261104_1540,lick task (spout),h264,ok,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261105_1423,lick task (spout),h264,ok,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261105_1520,lick task (spout),h264,caveats,WARN,roi_curation,a default-iscell backup exists (iscell_newrun_default_20261106.npy): confirm the aggregated ROIs are the curated set
+AnimalRB24_261105_1520,lick task (spout),h264,caveats,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261106_1317,lick task (spout),h264,caveats,WARN,prior_flag,"flagged earlier (not pooled in the summary figures): 11-06: very little behavioural range, ball reads running 82%"
+AnimalRB24_261106_1317,lick task (spout),h264,caveats,WARN,tracking,face and whisking channels disagree (r 0.36): one of the video measures is unreliable
+AnimalRB24_261106_1317,lick task (spout),h264,caveats,WARN,low_range,little behavioural range: 5-95% span of log face motion 0.45 (< 1.0; recordings up to 11-05: 1.2-2.2)
+AnimalRB24_261106_1317,lick task (spout),h264,caveats,WARN,ball_run,ball reads running 82% of the time (implausible; little behavioural range or sensor artefact)
+AnimalRB24_261106_1317,lick task (spout),h264,caveats,INFO,whisk_sat,"whisking ON 98% of the time: use the continuous index, not ON/OFF"
+AnimalRB24_261106_1317,lick task (spout),h264,caveats,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261106_1317,lick task (spout),h264,caveats,INFO,ball,"ball not used (coverage 100%, running 82% of covered time)"
+AnimalRB24_261109_1506,lick task (spout),h264,caveats,WARN,low_range,little behavioural range: 5-95% span of log face motion 0.57 (< 1.0; recordings up to 11-05: 1.2-2.2)
+AnimalRB24_261109_1506,lick task (spout),h264,caveats,INFO,spout_note,stimulus log: lick log has 119 trial columns for 120 trials
+AnimalRB24_261109_1506,lick task (spout),h264,caveats,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,WARN,neuropil,32% of the accepted ROIs are neuropil-limited (Fc <= 0 in > 1% of frames)
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,WARN,tracking,face and whisking channels disagree (r 0.45): one of the video measures is unreliable
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,WARN,low_range,little behavioural range: 5-95% span of log face motion 0.41 (< 1.0; recordings up to 11-05: 1.2-2.2)
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,WARN,stopped_early,task stopped after 69 of 120 planned trials (lickData has 69 trial columns); lick / pump-locked panels not built (task script needs >= 3 complete subsessions)
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,WARN,ball_run,ball reads running 71% of the time (implausible; little behavioural range or sensor artefact)
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,WARN,outlier_frac_pos_face,outlier within task: share of ROIs coupled to face (+) 0.00 vs group median 0.88 (robust z -12.3)
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,INFO,whisk_sat,"whisking ON 99% of the time: use the continuous index, not ON/OFF"
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261111_1452,lick task (spout),h264,caveats,INFO,ball,"ball not used (coverage 100%, running 71% of covered time)"
+AnimalRB24_261111_1626,lick task (spout),h264,caveats,WARN,low_range,little behavioural range: 5-95% span of log face motion 0.51 (< 1.0; recordings up to 11-05: 1.2-2.2)
+AnimalRB24_261111_1626,lick task (spout),h264,caveats,WARN,ball_run,ball reads running 71% of the time (implausible; little behavioural range or sensor artefact)
+AnimalRB24_261111_1626,lick task (spout),h264,caveats,WARN,outlier_frac_pos_face,outlier within task: share of ROIs coupled to face (+) 0.00 vs group median 0.88 (robust z -12.3)
+AnimalRB24_261111_1626,lick task (spout),h264,caveats,INFO,whisk_sat,"whisking ON 97% of the time: use the continuous index, not ON/OFF"
+AnimalRB24_261111_1626,lick task (spout),h264,caveats,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261111_1626,lick task (spout),h264,caveats,INFO,ball,"ball not used (coverage 100%, running 71% of covered time)"
+AnimalRB24_261027_1456,passive square (no spout),mpeg4,caveats,WARN,red_sync,projector red-frame sync missing in 1 of 1 blocks: stimulus times from the PC clock (possible offset of the event-locked averages)
+AnimalRB24_261027_1456,passive square (no spout),mpeg4,caveats,INFO,ball,"ball not used (coverage 1%, running 1% of covered time)"
+AnimalRB24_261027_1456,passive square (no spout),mpeg4,caveats,INFO,no_frames_csv,"no frames.csv: dropped camera frames cannot be excluded (0 stalls in every session that has one, except 2026-11-12)"
+AnimalRB24_261104_1651,passive square (no spout),h264,caveats,WARN,outlier_sd_P,outlier within passive: SD of the axon mean 0.47 vs group median 0.11 (robust z +10.3)
+AnimalRB24_261104_1651,passive square (no spout),h264,caveats,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261106_1529,passive square (no spout),h264,caveats,WARN,prior_flag,"flagged earlier (not pooled in the summary figures): 11-06: very little behavioural range, ball reads running 79%"
+AnimalRB24_261106_1529,passive square (no spout),h264,caveats,WARN,tracking_pupil,"face motion and pupil anti-correlated (r -0.06): atypical, check the video"
+AnimalRB24_261106_1529,passive square (no spout),h264,caveats,WARN,low_range,little behavioural range: 5-95% span of log face motion 0.47 (< 1.0; recordings up to 11-05: 1.2-2.2)
+AnimalRB24_261106_1529,passive square (no spout),h264,caveats,WARN,ball_run,ball reads running 79% of the time (implausible; little behavioural range or sensor artefact)
+AnimalRB24_261106_1529,passive square (no spout),h264,caveats,WARN,red_sync,projector red-frame sync missing in 1 of 1 blocks: stimulus times from the PC clock (possible offset of the event-locked averages)
+AnimalRB24_261106_1529,passive square (no spout),h264,caveats,INFO,whisk_sat,"whisking ON 96% of the time: use the continuous index, not ON/OFF"
+AnimalRB24_261106_1529,passive square (no spout),h264,caveats,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261106_1529,passive square (no spout),h264,caveats,INFO,ball,"ball not used (coverage 100%, running 79% of covered time)"
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,EXCL,partial,partial recording: only 22.8 of 41.4 min usable (data end / water ran out); trials after the cut have no signal
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,WARN,tracking,face and whisking channels disagree (r 0.30): one of the video measures is unreliable
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,WARN,low_range,little behavioural range: 5-95% span of log face motion 0.33 (< 1.0; recordings up to 11-05: 1.2-2.2)
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,WARN,ball_run,ball reads running 78% of the time (implausible; little behavioural range or sensor artefact)
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,WARN,red_sync,projector red-frame sync missing in 1 of 1 blocks: stimulus times from the PC clock (possible offset of the event-locked averages)
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,WARN,frame_drops,camera dropped 11.2% of the frames (13895); video timing re-matched from the camera ticks at aggregation (aggregated 2026-11-19)
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,INFO,water,user: water in the objective ran out around trial 50; only the first 23 min of the session are imaged
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261112_1408,passive square (no spout),h264,exclude?,INFO,ball,"ball not used (coverage 100%, running 78% of covered time)"
+AnimalRB24_261021_1630,open-loop visual,mpeg4,ok,INFO,ball,"ball not used (coverage 5%, running 1% of covered time)"
+AnimalRB24_261021_1630,open-loop visual,mpeg4,ok,INFO,no_frames_csv,"no frames.csv: dropped camera frames cannot be excluded (0 stalls in every session that has one, except 2026-11-12)"
+AnimalRB24_261023_1527,open-loop visual,mpeg4,exclude?,EXCL,interrupted,9 of 10 stimulus blocks interrupted
+AnimalRB24_261023_1527,open-loop visual,mpeg4,exclude?,EXCL,short,"short recording (6.1 min): circular-shift null has few independent lags, few stimulus trials"
+AnimalRB24_261023_1527,open-loop visual,mpeg4,exclude?,WARN,prior_flag,"flagged earlier (not pooled in the summary figures): interrupted, 6 min: circular null has few independent lags"
+AnimalRB24_261023_1527,open-loop visual,mpeg4,exclude?,WARN,red_sync,projector red-frame sync missing in 8 of 10 blocks: stimulus times from the PC clock (possible offset of the event-locked averages)
+AnimalRB24_261023_1527,open-loop visual,mpeg4,exclude?,INFO,ball,"ball not used (coverage 7%, running 0% of covered time)"
+AnimalRB24_261023_1527,open-loop visual,mpeg4,exclude?,INFO,no_frames_csv,"no frames.csv: dropped camera frames cannot be excluded (0 stalls in every session that has one, except 2026-11-12)"
+AnimalRB24_261023_1538,open-loop visual,mpeg4,caveats,WARN,interrupted,1 of 9 stimulus blocks interrupted
+AnimalRB24_261023_1538,open-loop visual,mpeg4,caveats,INFO,ball,"ball not used (coverage 30%, running 15% of covered time)"
+AnimalRB24_261023_1538,open-loop visual,mpeg4,caveats,INFO,no_frames_csv,"no frames.csv: dropped camera frames cannot be excluded (0 stalls in every session that has one, except 2026-11-12)"
+AnimalRB24_261027_1534,open-loop visual,mpeg4,ok,INFO,ball,"ball not used (coverage 3%, running 2% of covered time)"
+AnimalRB24_261027_1534,open-loop visual,mpeg4,ok,INFO,no_frames_csv,"no frames.csv: dropped camera frames cannot be excluded (0 stalls in every session that has one, except 2026-11-12)"
+AnimalRB24_261104_1640,open-loop visual,h264,exclude?,EXCL,short,"short recording (6.9 min): circular-shift null has few independent lags, few stimulus trials"
+AnimalRB24_261104_1640,open-loop visual,h264,exclude?,EXCL,roi_curation,"ROIs marked unusable (suite2p defaults, not curated: iscell_suite2p_default.npy)"
+AnimalRB24_261104_1640,open-loop visual,h264,exclude?,WARN,prior_flag,"flagged earlier (not pooled in the summary figures): 7 min, 5-plane: circular null has few independent lags, no recorded grey"
+AnimalRB24_261104_1640,open-loop visual,h264,exclude?,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261105_1549,open-loop visual,h264,ok,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261106_1555,open-loop visual,h264,exclude?,EXCL,short,"short recording (4.2 min): circular-shift null has few independent lags, few stimulus trials"
+AnimalRB24_261106_1555,open-loop visual,h264,exclude?,WARN,low_range,little behavioural range: 5-95% span of log face motion 0.67 (< 1.0; recordings up to 11-05: 1.2-2.2)
+AnimalRB24_261106_1555,open-loop visual,h264,exclude?,WARN,outlier_peak_r_face,outlier within open-loop: peak r with face motion -0.38 vs group median 0.59 (robust z -4.6)
+AnimalRB24_261106_1555,open-loop visual,h264,exclude?,WARN,outlier_peak_r_whisk,outlier within open-loop: peak r with whisking -0.35 vs group median 0.56 (robust z -3.1)
+AnimalRB24_261106_1555,open-loop visual,h264,exclude?,WARN,outlier_r_med_sig,outlier within open-loop: median ROI-ROI r 0.22 vs group median 0.63 (robust z -2.8)
+AnimalRB24_261106_1555,open-loop visual,h264,exclude?,WARN,outlier_pc1,outlier within open-loop: PC1 variance share 0.44 vs group median 0.68 (robust z -4.3)
+AnimalRB24_261106_1555,open-loop visual,h264,exclude?,WARN,outlier_frac_pos_face,outlier within open-loop: share of ROIs coupled to face (+) 0.00 vs group median 0.91 (robust z -7.0)
+AnimalRB24_261106_1555,open-loop visual,h264,exclude?,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,WARN,prior_flag,"flagged earlier (not pooled in the summary figures): 11-06: very little behavioural range, ball reads running 71%"
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,WARN,low_range,little behavioural range: 5-95% span of log face motion 0.51 (< 1.0; recordings up to 11-05: 1.2-2.2)
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,WARN,ball_run,ball reads running 71% of the time (implausible; little behavioural range or sensor artefact)
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,WARN,outlier_peak_r_face,outlier within open-loop: peak r with face motion -0.15 vs group median 0.59 (robust z -3.5)
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,WARN,outlier_peak_r_pupil,outlier within open-loop: peak r with pupil -0.09 vs group median 0.44 (robust z -3.4)
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,WARN,outlier_r_med_sig,outlier within open-loop: median ROI-ROI r 0.01 vs group median 0.63 (robust z -4.1)
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,WARN,outlier_pc1,outlier within open-loop: PC1 variance share 0.17 vs group median 0.68 (robust z -9.1)
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,WARN,outlier_frac_pos_face,outlier within open-loop: share of ROIs coupled to face (+) 0.00 vs group median 0.91 (robust z -7.0)
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,INFO,codec,"H.264 video: whisking index recalibrated per codec (2026-11-10), ON/OFF threshold conservative; absolute whisking not comparable with MPEG-4"
+AnimalRB24_261106_1604,open-loop visual,h264,caveats,INFO,ball,"ball not used (coverage 93%, running 71% of covered time)"
