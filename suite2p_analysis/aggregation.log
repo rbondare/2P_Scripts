@@ -1,0 +1,17 @@
+=== Aggregating 1 recording(s) ===
+
+=== Importing DLC data: AnimalRB24_261111_1452 ===
+=== Starting DLC import scan ===
+Camera directory: Z:\Group Members\Rima\Camera\
+DLC output: Z:\Group Members\Rima\DLCData\
+Preprocessed: Z:\Group Members\Rima\Aggregated\
+
+Flat folder structure detected (no animal subfolders).
+Found 1 animal folder(s)
+
+--- Processing animal: AnimalRB24 ---
+  Found 11 experiment(s)
+    Checking: AnimalRB24_261111_1452
+      success.log found
+      Preprocessed file exists: 0
+      Importing DLC data
