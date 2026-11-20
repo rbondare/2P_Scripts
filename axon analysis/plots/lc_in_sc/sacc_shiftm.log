@@ -1,0 +1,299 @@
+  all          post n  254 matched  139 | naive +0.028 reg +0.020 matched +0.004 z   0.7 p 0.493
+  all          pre  n  254 matched  149 | naive +0.023 reg +0.016 matched +0.004 z   0.6 p 0.632
+  all          post n  413 matched  196 | naive +0.028 reg +0.015 matched +0.008 z   1.0 p 0.353
+  quiet        post n   36 matched   27 | naive -0.009 reg -0.004 matched -0.021 z  -2.4 p 0.020
+  quiet        pre  n   36 matched   29 | naive +0.001 reg +0.001 matched -0.010 z  -1.2 p 0.224
+  moving       post n  201 matched  131 | naive +0.035 reg +0.025 matched +0.007 z   1.1 p 0.254
+  all          pre  n  413 matched  229 | naive +0.023 reg +0.016 matched +0.006 z   0.9 p 0.368
+  small        post n  127 matched   90 | naive +0.032 reg +0.023 matched +0.003 z   0.3 p 0.751
+  quiet        post n   40 matched   25 | naive +0.017 reg +0.017 matched +0.001 z   0.2 p 0.826
+  all          post n  171 matched   77 | naive +0.214 reg +0.143 matched +0.082 z   3.9 p 0.005
+  quiet        pre  n   40 matched   28 | naive +0.016 reg +0.024 matched +0.011 z   0.9 p 0.398
+  large        post n  127 matched   86 | naive +0.025 reg +0.018 matched +0.002 z   0.3 p 0.701
+  dir_pos      post n  119 matched   85 | naive +0.033 reg +0.024 matched +0.007 z   1.0 p 0.343
+  all          pre  n  171 matched   77 | naive +0.168 reg +0.102 matched +0.037 z   2.1 p 0.030
+  quiet        post n   24 matched   17 | naive +0.100 reg +0.114 matched +0.041 z   1.0 p 0.308
+  dir_neg      post n  135 matched   93 | naive +0.024 reg +0.018 matched -0.003 z  -0.7 p 0.488
+  quiet        pre  n   24 matched   15 | naive +0.108 reg +0.075 matched -0.005 z  -0.3 p 0.796
+AnimalRB22_261028_1631 done in 11 s
+  moving       post n  326 matched  186 | naive +0.030 reg +0.014 matched +0.006 z   0.6 p 0.557
+  moving       post n  131 matched   60 | naive +0.234 reg +0.148 matched +0.090 z   3.9 p 0.005
+  small        post n  207 matched  141 | naive +0.034 reg +0.021 matched +0.008 z   1.3 p 0.224
+  small        post n   86 matched   42 | naive +0.221 reg +0.151 matched +0.087 z   3.4 p 0.005
+  all          post n  471 matched  373 | naive +0.057 reg +0.031 matched +0.012 z   1.1 p 0.284
+  large        post n   85 matched   36 | naive +0.205 reg +0.132 matched +0.082 z   3.7 p 0.005
+  large        post n  206 matched  135 | naive +0.022 reg +0.008 matched -0.007 z  -0.9 p 0.378
+  dir_pos      post n   74 matched   28 | naive +0.224 reg +0.144 matched +0.105 z   4.7 p 0.005
+  dir_neg      post n   97 matched   50 | naive +0.205 reg +0.141 matched +0.062 z   2.7 p 0.025
+AnimalRB23_261021_1747 done in 15 s
+  dir_pos      post n  194 matched  128 | naive +0.035 reg +0.020 matched +0.007 z   1.1 p 0.284
+  dir_neg      post n  219 matched  137 | naive +0.022 reg +0.009 matched -0.007 z  -1.0 p 0.303
+AnimalRB22_261028_1539 done in 16 s
+  all          pre  n  471 matched  375 | naive +0.027 reg +0.028 matched +0.005 z   0.3 p 0.721
+  all          post n  166 matched  129 | naive +0.064 reg +0.033 matched +0.018 z   1.5 p 0.139
+  all          post n  144 matched  128 | naive -0.000 reg +0.001 matched +0.006 z   1.1 p 0.284
+  quiet        post n   59 matched   48 | naive +0.012 reg +0.056 matched +0.055 z   2.4 p 0.025
+  all          post n  777 matched  628 | naive +0.046 reg +0.030 matched +0.027 z   5.8 p 0.005
+  quiet        pre  n   59 matched   46 | naive +0.001 reg +0.034 matched +0.014 z   0.6 p 0.587
+  all          pre  n  144 matched  131 | naive +0.001 reg +0.006 matched +0.005 z   0.6 p 0.547
+  all          pre  n  166 matched  128 | naive +0.042 reg +0.024 matched +0.012 z   1.0 p 0.274
+  quiet        post n   26 matched   22 | naive -0.005 reg -0.004 matched +0.001 z   0.1 p 0.876
+  quiet        post n   15 matched    9 | naive +0.043 reg +0.015 matched +0.020 z   0.7 p 0.488
+  quiet        pre  n   26 matched   25 | naive -0.016 reg -0.011 matched -0.011 z  -0.5 p 0.607
+  quiet        pre  n   15 matched   11 | naive -0.010 reg -0.003 matched +0.011 z   0.3 p 0.731
+  moving       post n  116 matched  106 | naive +0.001 reg +0.003 matched +0.007 z   1.0 p 0.338
+  moving       post n  144 matched  120 | naive +0.067 reg +0.035 matched +0.018 z   1.3 p 0.179
+  small        post n   72 matched   64 | naive -0.004 reg -0.008 matched +0.003 z   0.4 p 0.692
+  moving       post n  395 matched  326 | naive +0.064 reg +0.028 matched +0.007 z   0.7 p 0.522
+  large        post n   72 matched   64 | naive +0.003 reg +0.010 matched +0.009 z   0.9 p 0.388
+  small        post n   83 matched   67 | naive +0.050 reg +0.024 matched -0.003 z  -0.5 p 0.657
+  dir_pos      post n   61 matched   55 | naive -0.008 reg -0.013 matched -0.001 z  -0.0 p 1.000
+  large        post n   83 matched   62 | naive +0.078 reg +0.042 matched +0.041 z   2.4 p 0.035
+  dir_neg      post n   83 matched   73 | naive +0.005 reg +0.012 matched +0.010 z   1.4 p 0.174
+AnimalRB23_261027_1306 done in 10 s
+  small        post n  236 matched  187 | naive +0.060 reg +0.031 matched +0.012 z   0.9 p 0.393
+  dir_pos      post n   56 matched   38 | naive +0.090 reg +0.036 matched +0.011 z   0.3 p 0.677
+  dir_neg      post n  110 matched   91 | naive +0.051 reg +0.031 matched +0.023 z   2.2 p 0.020
+AnimalRB23_261022_1908 done in 17 s
+  large        post n  235 matched  190 | naive +0.054 reg +0.031 matched +0.004 z   0.4 p 0.781
+  all          post n  121 matched   77 | naive +0.025 reg +0.019 matched +0.009 z   0.9 p 0.408
+  all          post n  286 matched  233 | naive +0.021 reg +0.009 matched -0.003 z  -0.5 p 0.637
+  all          pre  n  121 matched   76 | naive +0.019 reg +0.010 matched -0.002 z  -0.2 p 0.846
+  quiet        post n   29 matched   22 | naive -0.009 reg +0.035 matched +0.019 z   1.5 p 0.154
+  all          pre  n  777 matched  629 | naive +0.018 reg +0.022 matched +0.014 z   3.3 p 0.005
+  quiet        pre  n   29 matched   19 | naive +0.018 reg +0.017 matched +0.010 z   0.8 p 0.398
+  moving       post n   76 matched   55 | naive +0.038 reg +0.013 matched +0.006 z   0.6 p 0.512
+  dir_pos      post n  231 matched  181 | naive +0.036 reg +0.018 matched +0.005 z   0.5 p 0.677
+  small        post n   61 matched   40 | naive +0.036 reg +0.029 matched +0.023 z   2.4 p 0.020
+  quiet        post n   86 matched   78 | naive -0.025 reg +0.004 matched +0.002 z   0.2 p 0.846
+  all          post n  246 matched  164 | naive +0.027 reg +0.023 matched +0.020 z   2.4 p 0.020
+  large        post n   60 matched   37 | naive +0.015 reg +0.009 matched -0.006 z  -0.5 p 0.612
+  dir_pos      post n   36 matched   17 | naive +0.068 reg +0.050 matched +0.030 z   2.2 p 0.030
+  quiet        pre  n   86 matched   78 | naive -0.034 reg -0.011 matched -0.012 z  -1.5 p 0.139
+  dir_neg      post n   85 matched   60 | naive +0.008 reg +0.007 matched +0.003 z   0.2 p 0.846
+AnimalRB23_261027_1423 done in 6 s
+  all          pre  n  246 matched  172 | naive +0.016 reg +0.017 matched +0.008 z   0.9 p 0.343
+  dir_neg      post n  240 matched  197 | naive +0.076 reg +0.044 matched +0.017 z   1.3 p 0.189
+AnimalRB22_261023_1314 done in 33 s
+  quiet        post n   28 matched   25 | naive -0.003 reg +0.004 matched -0.004 z  -0.2 p 0.856
+  all          pre  n  286 matched  226 | naive -0.000 reg -0.004 matched -0.009 z  -1.3 p 0.194
+  quiet        pre  n   28 matched   23 | naive -0.017 reg -0.014 matched -0.012 z  -0.6 p 0.577
+  quiet        post n   51 matched   44 | naive +0.009 reg +0.018 matched +0.003 z   0.2 p 0.851
+  moving       post n  188 matched  139 | naive +0.031 reg +0.026 matched +0.024 z   2.4 p 0.025
+  quiet        pre  n   51 matched   43 | naive +0.003 reg -0.001 matched -0.002 z  -0.1 p 0.851
+  small        post n  123 matched   87 | naive +0.027 reg +0.019 matched +0.019 z   2.0 p 0.060
+  all          post n  269 matched  156 | naive +0.014 reg +0.007 matched +0.008 z   1.2 p 0.254
+  large        post n  123 matched   79 | naive +0.027 reg +0.027 matched +0.016 z   1.7 p 0.085
+  dir_pos      post n  102 matched   70 | naive +0.032 reg +0.021 matched +0.028 z   2.6 p 0.015
+  all          pre  n  269 matched  182 | naive +0.005 reg +0.003 matched +0.002 z   0.5 p 0.632
+  quiet        post n   23 matched   14 | naive +0.004 reg +0.018 matched -0.003 z  -0.2 p 0.861
+  dir_neg      post n  144 matched   95 | naive +0.023 reg +0.024 matched +0.013 z   1.5 p 0.154
+AnimalRB23_261028_1714 done in 10 s
+  quiet        pre  n   23 matched   16 | naive +0.039 reg +0.031 matched +0.006 z   0.3 p 0.786
+  moving       post n  226 matched  189 | naive +0.024 reg +0.007 matched -0.006 z  -0.9 p 0.423
+  all          post n  254 matched  220 | naive +0.008 reg +0.003 matched -0.001 z   0.0 p 1.000
+  moving       post n  219 matched  142 | naive +0.015 reg +0.005 matched +0.009 z   1.0 p 0.294
+  small        post n  135 matched   87 | naive +0.014 reg +0.004 matched +0.009 z   0.9 p 0.368
+  small        post n  143 matched  119 | naive +0.022 reg +0.010 matched -0.001 z  -0.3 p 0.751
+  large        post n  134 matched   81 | naive +0.014 reg +0.009 matched +0.010 z   1.1 p 0.289
+  moving       post n  662 matched  553 | naive +0.055 reg +0.033 matched +0.030 z   6.1 p 0.005
+  dir_pos      post n  105 matched   54 | naive +0.023 reg +0.007 matched +0.012 z   1.1 p 0.294
+  large        post n  143 matched  115 | naive +0.020 reg +0.008 matched -0.011 z  -1.4 p 0.174
+  all          pre  n  254 matched  222 | naive +0.002 reg -0.006 matched -0.008 z  -1.6 p 0.124
+  dir_neg      post n  164 matched  111 | naive +0.008 reg +0.007 matched +0.009 z   1.2 p 0.229
+AnimalRB23_261029_1704 done in 11 s
+  quiet        post n   29 matched   27 | naive +0.024 reg +0.020 matched +0.018 z   1.4 p 0.164
+  quiet        pre  n   29 matched   22 | naive +0.024 reg +0.010 matched -0.000 z  -0.1 p 0.955
+  dir_pos      post n  121 matched   97 | naive +0.033 reg +0.017 matched +0.003 z   0.1 p 0.915
+  small        post n  389 matched  325 | naive +0.038 reg +0.023 matched +0.017 z   3.1 p 0.005
+  dir_neg      post n  165 matched  136 | naive +0.012 reg +0.003 matched -0.009 z  -1.6 p 0.119
+AnimalRB23_261023_1642 done in 34 s
+  moving       post n  222 matched  193 | naive +0.006 reg +0.001 matched -0.003 z  -0.5 p 0.657
+  all          post n  340 matched   53 | naive +0.092 reg +0.065 matched +0.014 z   1.0 p 0.274
+  small        post n  127 matched  112 | naive +0.014 reg +0.008 matched +0.001 z   0.0 p 0.965
+  all          pre  n  340 matched   64 | naive +0.086 reg +0.071 matched +0.011 z   0.8 p 0.453
+  all          post n 1166 matched  174 | naive +0.252 reg +0.225 matched +0.099 z   6.4 p 0.005
+  quiet        post n   47 matched   29 | naive +0.023 reg +0.027 matched -0.007 z  -0.4 p 0.667
+  quiet        pre  n   47 matched   27 | naive +0.019 reg +0.018 matched -0.001 z  -0.0 p 0.955
+  large        post n  388 matched  311 | naive +0.053 reg +0.037 matched +0.035 z   6.7 p 0.005
+  moving       post n  254 matched   43 | naive +0.105 reg +0.072 matched +0.024 z   1.6 p 0.109
+  all          post n  344 matched  326 | naive +0.020 reg +0.012 matched +0.011 z   2.1 p 0.035
+  large        post n  127 matched  109 | naive +0.002 reg -0.002 matched -0.002 z  -0.3 p 0.756
+  small        post n  170 matched   47 | naive +0.094 reg +0.067 matched +0.004 z   0.3 p 0.726
+  large        post n  170 matched   46 | naive +0.090 reg +0.064 matched +0.018 z   1.2 p 0.239
+  dir_pos      post n   63 matched   49 | naive +0.032 reg +0.005 matched +0.001 z   0.0 p 0.995
+  dir_pos      post n  153 matched   45 | naive +0.092 reg +0.068 matched +0.015 z   1.0 p 0.348
+  dir_neg      post n  187 matched   48 | naive +0.092 reg +0.064 matched -0.004 z  -0.2 p 0.816
+AnimalRB24_261027_1456 done in 7 s
+  dir_pos      post n  324 matched  256 | naive +0.020 reg +0.008 matched +0.006 z   1.1 p 0.303
+  all          pre  n 1166 matched  236 | naive +0.227 reg +0.212 matched +0.075 z   4.6 p 0.005
+  dir_neg      post n  191 matched  171 | naive +0.000 reg +0.002 matched -0.001 z   0.1 p 0.945
+AnimalRB23_261030_1546 done in 24 s
+  all          pre  n  344 matched  319 | naive +0.006 reg -0.005 matched -0.007 z  -1.1 p 0.224
+  quiet        post n  219 matched  101 | naive +0.093 reg +0.126 matched +0.018 z   0.6 p 0.587
+  quiet        post n   52 matched   47 | naive +0.014 reg +0.032 matched +0.023 z   1.8 p 0.075
+  quiet        pre  n   52 matched   46 | naive +0.016 reg +0.009 matched +0.019 z   1.5 p 0.154
+  quiet        pre  n  219 matched  142 | naive +0.108 reg +0.125 matched +0.026 z   1.2 p 0.249
+  all          post n 1164 matched  152 | naive +0.084 reg +0.071 matched -0.001 z   0.2 p 0.846
+  dir_neg      post n  453 matched  378 | naive +0.064 reg +0.045 matched +0.039 z   7.9 p 0.005
+AnimalRB22_261027_1138 done in 62 s
+  all          post n  470 matched  258 | naive +0.197 reg +0.097 matched +0.045 z   2.9 p 0.005
+  moving       post n  290 matched  279 | naive +0.021 reg +0.008 matched +0.008 z   1.5 p 0.124
+  all          post n  144 matched  123 | naive +0.128 reg +0.065 matched +0.042 z   3.0 p 0.005
+  moving       post n  918 matched  145 | naive +0.289 reg +0.249 matched +0.109 z   6.1 p 0.005
+  all          pre  n 1164 matched  163 | naive +0.091 reg +0.082 matched +0.004 z   0.4 p 0.692
+  all          pre  n  144 matched  117 | naive +0.092 reg +0.043 matched +0.031 z   2.1 p 0.050
+  quiet        post n   39 matched   33 | naive -0.000 reg +0.014 matched -0.009 z  -0.4 p 0.662
+  small        post n  172 matched  165 | naive +0.018 reg +0.009 matched +0.009 z   1.3 p 0.209
+  all          pre  n  470 matched  278 | naive +0.169 reg +0.084 matched +0.040 z   2.3 p 0.015
+  quiet        pre  n   39 matched   27 | naive -0.002 reg +0.013 matched +0.003 z   0.0 p 0.965
+  quiet        post n   59 matched   57 | naive +0.043 reg +0.057 matched +0.010 z   0.5 p 0.582
+  quiet        post n  285 matched   94 | naive +0.062 reg +0.070 matched -0.012 z  -1.4 p 0.154
+  quiet        pre  n   59 matched   53 | naive +0.033 reg +0.024 matched -0.016 z  -0.6 p 0.627
+  moving       post n  104 matched   90 | naive +0.176 reg +0.085 matched +0.062 z   3.9 p 0.005
+  small        post n  583 matched  154 | naive +0.263 reg +0.232 matched +0.085 z   4.5 p 0.005
+  small        post n   72 matched   65 | naive +0.113 reg +0.061 matched +0.035 z   2.0 p 0.050
+  large        post n  172 matched  161 | naive +0.021 reg +0.015 matched +0.013 z   1.5 p 0.134
+  quiet        pre  n  285 matched  134 | naive +0.075 reg +0.081 matched -0.006 z  -0.8 p 0.408
+  large        post n   72 matched   58 | naive +0.144 reg +0.070 matched +0.029 z   1.7 p 0.119
+  dir_pos      post n   40 matched   37 | naive +0.113 reg +0.076 matched +0.051 z   2.3 p 0.035
+  moving       post n  364 matched  213 | naive +0.222 reg +0.103 matched +0.054 z   3.0 p 0.005
+  dir_pos      post n  122 matched  114 | naive +0.012 reg -0.014 matched -0.007 z  -0.9 p 0.383
+  dir_neg      post n  104 matched   86 | naive +0.134 reg +0.061 matched +0.035 z   2.3 p 0.025
+AnimalRB24_261030_1744 done in 11 s
+  large        post n  583 matched  159 | naive +0.241 reg +0.218 matched +0.094 z   5.0 p 0.005
+  small        post n  235 matched  170 | naive +0.203 reg +0.092 matched +0.040 z   2.0 p 0.060
+  moving       post n  854 matched  145 | naive +0.091 reg +0.072 matched -0.005 z  -0.4 p 0.711
+  large        post n  235 matched  181 | naive +0.192 reg +0.102 matched +0.050 z   2.6 p 0.030
+  dir_neg      post n  222 matched  212 | naive +0.024 reg +0.026 matched +0.023 z   3.8 p 0.005
+AnimalRB23_261112_1746 done in 37 s
+  dir_pos      post n  511 matched  161 | naive +0.264 reg +0.244 matched +0.109 z   6.7 p 0.005
+  dir_pos      post n  168 matched  135 | naive +0.205 reg +0.113 matched +0.061 z   3.5 p 0.005
+  small        post n  582 matched  144 | naive +0.089 reg +0.075 matched -0.009 z  -0.8 p 0.418
+  all          post n   96 matched   11 | naive +0.379 reg -0.115 matched +0.107 z   0.8 p 0.493
+  dir_neg      post n  302 matched  215 | naive +0.193 reg +0.088 matched +0.030 z   2.1 p 0.050
+AnimalRB24_261029_1752 done in 22 s
+  all          pre  n   96 matched    8 | naive +0.283 reg -0.087 matched +0.010 z   0.1 p 0.925
+  moving       post n   93 matched   10 | naive +0.394 reg -0.133 matched +0.129 z   0.8 p 0.468
+  small        post n   48 matched    8 | naive +0.407 reg -0.075 matched -0.034 z  -0.3 p 0.841
+  large        post n  582 matched  144 | naive +0.079 reg +0.068 matched -0.015 z  -1.4 p 0.169
+  large        post n   48 matched    3 | naive +0.351 reg -0.156 matched +0.610 z   3.7 p 0.005
+  dir_pos      post n   31 matched    3 | naive +0.436 reg +0.015 matched +0.739 z   4.1 p 0.005
+  dir_neg      post n  655 matched  153 | naive +0.242 reg +0.211 matched +0.087 z   5.1 p 0.005
+AnimalRB24_261023_1538 done in 37 s
+  dir_neg      post n   65 matched    8 | naive +0.352 reg -0.177 matched -0.130 z  -0.9 p 0.408
+AnimalRB24_261104_1651 done in 5 s
+  dir_pos      post n  500 matched  143 | naive +0.091 reg +0.073 matched -0.006 z  -0.4 p 0.667
+  all          post n  203 matched  121 | naive +0.228 reg +0.144 matched +0.029 z   1.1 p 0.279
+  dir_neg      post n  664 matched  144 | naive +0.079 reg +0.070 matched -0.004 z  -0.2 p 0.841
+AnimalRB24_261027_1534 done in 31 s
+  all          pre  n  203 matched  106 | naive +0.176 reg +0.115 matched -0.011 z  -0.4 p 0.816
+  quiet        post n   26 matched   17 | naive -0.019 reg +0.104 matched +0.016 z   0.3 p 0.721
+  all          post n  305 matched  175 | naive +0.085 reg +0.063 matched +0.043 z   2.3 p 0.030
+  quiet        pre  n   26 matched   14 | naive -0.044 reg +0.088 matched -0.019 z  -0.4 p 0.701
+  moving       post n  173 matched  104 | naive +0.265 reg +0.150 matched +0.029 z   1.2 p 0.249
+  all          pre  n  305 matched  179 | naive +0.044 reg +0.037 matched +0.025 z   1.4 p 0.174
+  small        post n  102 matched   56 | naive +0.260 reg +0.160 matched +0.025 z   0.8 p 0.418
+  quiet        post n   65 matched   37 | naive +0.007 reg +0.043 matched +0.050 z   1.6 p 0.095
+  large        post n  101 matched   70 | naive +0.196 reg +0.128 matched +0.019 z   0.5 p 0.652
+  quiet        pre  n   65 matched   41 | naive -0.015 reg +0.023 matched +0.026 z   0.9 p 0.308
+  all          post n  992 matched  306 | naive +0.142 reg +0.117 matched +0.066 z   5.2 p 0.005
+  dir_pos      post n   83 matched   55 | naive +0.192 reg +0.139 matched +0.023 z   0.7 p 0.483
+  moving       post n  234 matched  155 | naive +0.107 reg +0.069 matched +0.051 z   2.5 p 0.020
+  dir_neg      post n  120 matched   71 | naive +0.252 reg +0.147 matched +0.031 z   1.2 p 0.234
+AnimalRB24_261105_1549 done in 11 s
+  small        post n  153 matched   96 | naive +0.093 reg +0.071 matched +0.046 z   2.2 p 0.035
+  large        post n  152 matched   97 | naive +0.078 reg +0.055 matched +0.041 z   1.9 p 0.070
+  dir_pos      post n  112 matched   68 | naive +0.073 reg +0.063 matched +0.050 z   2.2 p 0.040
+  all          post n  703 matched  529 | naive +0.107 reg +0.087 matched +0.083 z   5.9 p 0.005
+  dir_neg      post n  193 matched  125 | naive +0.092 reg +0.064 matched +0.043 z   2.3 p 0.010
+AnimalRB24_261105_1520 done in 15 s
+  all          pre  n  992 matched  309 | naive +0.122 reg +0.102 matched +0.068 z   5.9 p 0.005
+  all          post n  364 matched  125 | naive +0.008 reg +0.006 matched +0.002 z   0.1 p 0.945
+  quiet        post n  262 matched  189 | naive +0.070 reg +0.086 matched +0.048 z   3.2 p 0.005
+  all          pre  n  364 matched  130 | naive -0.001 reg +0.000 matched +0.001 z  -0.0 p 0.995
+  quiet        post n   79 matched   47 | naive +0.017 reg -0.016 matched +0.011 z   0.8 p 0.458
+  all          post n  520 matched   40 | naive +0.010 reg +0.005 matched +0.009 z   0.7 p 0.433
+  quiet        pre  n   79 matched   44 | naive +0.003 reg -0.005 matched +0.014 z   0.9 p 0.398
+  all          pre  n  520 matched   41 | naive +0.002 reg +0.004 matched +0.013 z   0.8 p 0.388
+  quiet        pre  n  262 matched  199 | naive +0.070 reg +0.080 matched +0.045 z   3.2 p 0.010
+  quiet        post n  110 matched   26 | naive +0.010 reg +0.015 matched +0.013 z   0.8 p 0.413
+  all          pre  n  703 matched  520 | naive +0.056 reg +0.056 matched +0.046 z   3.7 p 0.005
+  moving       post n  284 matched  115 | naive +0.005 reg +0.013 matched +0.003 z   0.2 p 0.831
+  quiet        pre  n  110 matched   31 | naive +0.008 reg +0.010 matched +0.009 z   0.5 p 0.527
+  moving       post n  379 matched   37 | naive +0.010 reg +0.002 matched +0.020 z   1.3 p 0.194
+  small        post n  182 matched   99 | naive +0.002 reg +0.003 matched -0.001 z   0.1 p 0.930
+  small        post n  260 matched   36 | naive +0.008 reg +0.004 matched +0.015 z   1.1 p 0.279
+  large        post n  260 matched   39 | naive +0.011 reg +0.007 matched +0.017 z   1.0 p 0.313
+  large        post n  182 matched  105 | naive +0.013 reg +0.010 matched +0.016 z   1.3 p 0.169
+  quiet        post n  182 matched  134 | naive +0.027 reg +0.079 matched +0.088 z   4.2 p 0.005
+  dir_pos      post n  147 matched   30 | naive +0.014 reg +0.000 matched +0.017 z   1.2 p 0.259
+  dir_pos      post n   94 matched   47 | naive +0.019 reg +0.014 matched +0.024 z   2.0 p 0.080
+  dir_neg      post n  373 matched   38 | naive +0.008 reg +0.007 matched +0.016 z   1.1 p 0.368
+AnimalRB24_261106_1604 done in 11 s
+  dir_neg      post n  270 matched  119 | naive +0.004 reg +0.004 matched +0.004 z   0.4 p 0.662
+AnimalRB24_261106_1529 done in 16 s
+  quiet        pre  n  182 matched  127 | naive -0.008 reg +0.033 matched +0.007 z   0.3 p 0.756
+  moving       post n  727 matched  270 | naive +0.168 reg +0.128 matched +0.065 z   4.9 p 0.005
+  small        post n  496 matched  251 | naive +0.143 reg +0.119 matched +0.057 z   4.5 p 0.005
+  moving       post n  521 matched  406 | naive +0.135 reg +0.090 matched +0.084 z   6.0 p 0.005
+  small        post n  352 matched  279 | naive +0.106 reg +0.078 matched +0.066 z   4.8 p 0.005
+  large        post n  496 matched  259 | naive +0.141 reg +0.115 matched +0.062 z   4.7 p 0.005
+  large        post n  351 matched  273 | naive +0.108 reg +0.097 matched +0.099 z   6.5 p 0.005
+  dir_pos      post n  381 matched  240 | naive +0.152 reg +0.136 matched +0.076 z   5.7 p 0.005
+  dir_pos      post n  277 matched  216 | naive +0.094 reg +0.099 matched +0.096 z   6.8 p 0.005
+  dir_neg      post n  611 matched  269 | naive +0.136 reg +0.105 matched +0.051 z   4.6 p 0.005
+AnimalRB24_261104_1540 done in 61 s
+  dir_neg      post n  426 matched  335 | naive +0.116 reg +0.080 matched +0.071 z   5.0 p 0.005
+AnimalRB24_261105_1423 done in 59 s
+  all          post n  251 matched  199 | naive +0.072 reg +0.072 matched +0.076 z   4.2 p 0.005
+  all          pre  n  251 matched  202 | naive +0.040 reg +0.040 matched +0.045 z   2.4 p 0.025
+  quiet        post n   75 matched   66 | naive +0.093 reg +0.089 matched +0.101 z   4.1 p 0.005
+  quiet        pre  n   75 matched   68 | naive +0.048 reg +0.046 matched +0.062 z   2.4 p 0.015
+  moving       post n  175 matched  163 | naive +0.063 reg +0.065 matched +0.073 z   3.7 p 0.005
+  all          post n  795 matched  415 | naive +0.037 reg +0.035 matched +0.022 z   1.5 p 0.174
+  small        post n  126 matched  112 | naive +0.066 reg +0.065 matched +0.078 z   3.6 p 0.005
+  large        post n  125 matched  118 | naive +0.079 reg +0.079 matched +0.088 z   3.9 p 0.005
+  dir_pos      post n   66 matched   59 | naive +0.110 reg +0.108 matched +0.131 z   5.7 p 0.005
+  dir_neg      post n  185 matched  171 | naive +0.059 reg +0.059 matched +0.065 z   3.5 p 0.005
+AnimalRB24_261112_1408 done in 26 s
+  all          pre  n  795 matched  418 | naive +0.022 reg +0.021 matched +0.018 z   1.2 p 0.244
+  quiet        post n  223 matched  188 | naive +0.015 reg +0.012 matched +0.015 z   0.6 p 0.532
+  quiet        pre  n  223 matched  192 | naive -0.002 reg -0.003 matched -0.014 z  -0.7 p 0.468
+  all          post n 1627 matched 1065 | naive +0.060 reg +0.062 matched +0.049 z   6.0 p 0.005
+  moving       post n  566 matched  387 | naive +0.045 reg +0.044 matched +0.029 z   2.0 p 0.030
+  small        post n  398 matched  340 | naive +0.026 reg +0.026 matched +0.011 z   0.7 p 0.498
+  all          post n 1426 matched 1193 | naive +0.017 reg +0.009 matched +0.004 z   0.6 p 0.582
+  large        post n  397 matched  334 | naive +0.047 reg +0.044 matched +0.023 z   1.6 p 0.124
+  dir_pos      post n  246 matched  201 | naive +0.057 reg +0.055 matched +0.042 z   2.2 p 0.040
+  all          post n 1213 matched 1024 | naive +0.046 reg +0.042 matched +0.036 z   4.2 p 0.005
+  dir_neg      post n  549 matched  394 | naive +0.028 reg +0.026 matched +0.013 z   0.9 p 0.363
+AnimalRB24_261111_1626 done in 84 s
+  all          pre  n 1627 matched 1052 | naive +0.040 reg +0.039 matched +0.024 z   3.0 p 0.015
+  quiet        post n  435 matched  329 | naive +0.037 reg +0.069 matched +0.061 z   5.4 p 0.005
+  quiet        pre  n  435 matched  346 | naive +0.025 reg +0.035 matched +0.024 z   1.9 p 0.075
+  all          pre  n 1426 matched 1201 | naive +0.007 reg +0.006 matched -0.002 z  -0.5 p 0.652
+  quiet        post n  265 matched  196 | naive +0.009 reg +0.018 matched +0.009 z   0.6 p 0.627
+  quiet        pre  n  265 matched  209 | naive +0.008 reg +0.013 matched +0.012 z   0.9 p 0.388
+  moving       post n 1188 matched  976 | naive +0.068 reg +0.060 matched +0.049 z   5.4 p 0.005
+  all          pre  n 1213 matched 1036 | naive +0.031 reg +0.030 matched +0.021 z   2.4 p 0.020
+  quiet        post n  283 matched  228 | naive +0.056 reg +0.051 matched +0.034 z   2.7 p 0.020
+  quiet        pre  n  283 matched  239 | naive +0.025 reg +0.026 matched +0.014 z   0.9 p 0.383
+  small        post n  814 matched  688 | naive +0.061 reg +0.060 matched +0.047 z   5.0 p 0.005
+  moving       post n  924 matched  796 | naive +0.043 reg +0.039 matched +0.036 z   4.1 p 0.005
+  large        post n  813 matched  622 | naive +0.058 reg +0.064 matched +0.054 z   6.3 p 0.005
+  small        post n  607 matched  537 | naive +0.047 reg +0.045 matched +0.034 z   3.3 p 0.005
+  dir_pos      post n  589 matched  472 | naive +0.068 reg +0.085 matched +0.070 z   8.4 p 0.005
+  large        post n  606 matched  495 | naive +0.045 reg +0.039 matched +0.033 z   3.0 p 0.010
+  dir_pos      post n  316 matched  257 | naive +0.064 reg +0.055 matched +0.040 z   3.1 p 0.010
+  dir_neg      post n 1038 matched  838 | naive +0.055 reg +0.050 matched +0.040 z   5.0 p 0.005
+AnimalRB24_261109_1506 done in 2518 s
+  moving       post n 1161 matched 1001 | naive +0.020 reg +0.007 matched +0.001 z   0.2 p 0.801
+  small        post n  713 matched  628 | naive +0.007 reg +0.002 matched -0.001 z  -0.0 p 0.970
+  dir_neg      post n  897 matched  771 | naive +0.039 reg +0.037 matched +0.030 z   3.7 p 0.005
+AnimalRB24_261111_1452 done in 2548 s
+  large        post n  713 matched  575 | naive +0.028 reg +0.017 matched +0.013 z   1.7 p 0.109
+  dir_pos      post n  414 matched  308 | naive +0.027 reg +0.010 matched +0.015 z   1.6 p 0.104
+  dir_neg      post n 1012 matched  894 | naive +0.014 reg +0.009 matched +0.004 z   0.5 p 0.572
+AnimalRB24_261106_1317 done in 2656 s
+SACC_DONE

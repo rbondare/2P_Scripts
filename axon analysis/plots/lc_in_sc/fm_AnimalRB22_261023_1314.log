@@ -1,0 +1,37 @@
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+_261023_1314 [band]: 57 accepted (15 signal-like), 13737 frames | held-out R2 (median, signal-like) by k: 0.00 0.20 0.59 0.65 0.74 0.80 0.82 0.82 0.83 -> k* = 6
+   variance share of the factors (all ROIs / signal-like): [0.25 0.19 0.11 0.06 0.05 0.04] / [0.39 0.24 0.06 0.02 0.1  0.04] | PC1 share of signal-like ROIs 0.45
+   factor 1: r with PC1 -0.89 | behaviour ridge R2 0.18 | max |r| beh face +0.39 whisk +0.36 pupil +0.27 | nuisance r rigid shift -0.04 mean neuropil +0.27 rejected-ROI PC1 -0.23
+   factor 2: r with PC1 -0.40 | behaviour ridge R2 0.37 | max |r| beh face +0.55 whisk +0.57 pupil +0.26 | nuisance r rigid shift -0.05 mean neuropil +0.26 rejected-ROI PC1 -0.20
+   factor 3: r with PC1 +0.09 | behaviour ridge R2 0.29 | max |r| beh face -0.14 whisk -0.49 pupil -0.08 | nuisance r rigid shift +0.15 mean neuropil +0.53 rejected-ROI PC1 -0.58
+   factor 4: r with PC1 +0.10 | behaviour ridge R2 0.02 | max |r| beh face -0.20 whisk -0.02 pupil -0.09 | nuisance r rigid shift -0.05 mean neuropil +0.44 rejected-ROI PC1 -0.46
+   factor 5: r with PC1 +0.06 | behaviour ridge R2 0.03 | max |r| beh face +0.11 whisk -0.01 pupil +0.08 | nuisance r rigid shift -0.00 mean neuropil +0.17 rejected-ROI PC1 -0.17
+   factor 6: r with PC1 -0.09 | behaviour ridge R2 -0.04 | max |r| beh face +0.11 whisk +0.07 pupil +0.16 | nuisance r rigid shift -0.13 mean neuropil +0.07 rejected-ROI PC1 -0.02
+   split-half subspace cosines [0.99 0.97 0.95 0.93 0.88 0.03] (random [0.53 0.42 0.31 0.21 0.12 0.04], p95 [0.63 0.51 0.39 0.29 0.21 0.1 ])
+   leave-one-ROI-out residual still shows upward transients (V3 asymmetry test): signal-like 8 / 15, noise-like 13 / 42 | rejected noise pool 0 / 7, other rejected 125 / 376
+   residual skewness (positive = upward transients): signal-like median 0.20, noise-like 0.05 | rejected noise pool -0.06, other rejected 0.34
+   rejected ROIs: R2 on factor 1 alone > 0.3: 6 (noise pool 0) | extra R2 from factors >= 2 (partial) > 0.1: 245 (noise pool 5)
+   rejected ROIs held-out R2 on the factors: noise pool median 0.11, p95 0.47 | others median 0.20, p95 0.66; > 0.3: 142 of 383 (noise pool 2)

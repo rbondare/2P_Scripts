@@ -1,0 +1,50 @@
+sessions 31
+ALL post pooled 0.227 [0.133, 0.329] (SD units) 21 sessions, positive in 20
+post - pre pooled 0.074 [0.037, 0.108] 21 sessions
+stratum all      pooled 0.227 [0.133, 0.329] sessions 21 positive 20
+stratum quiet    pooled 0.121 [-0.019, 0.269] sessions 19 positive 14
+stratum moving   pooled 0.248 [0.138, 0.359] sessions 21 positive 20
+stratum small    pooled 0.221 [0.132, 0.337] sessions 21 positive 20
+stratum large    pooled 0.214 [0.102, 0.330] sessions 21 positive 17
+stratum dir_pos  pooled 0.243 [0.099, 0.387] sessions 21 positive 19
+stratum dir_neg  pooled 0.203 [0.107, 0.298] sessions 21 positive 17
+robustness: 21 clean unflagged recordings with the shift-matched variant
+variant default      post pooled +0.227 [+0.133, +0.329] SD, 21 recordings, positive 20, median matched share 0.78
+variant default      pre  pooled +0.153 [+0.080, +0.232] SD, 21 recordings, positive 19, median matched share 0.78
+variant pupilin_dyn  post pooled +0.187 [+0.082, +0.316] SD, 21 recordings, positive 18, median matched share 0.64
+variant shiftm       post pooled +0.167 [+0.097, +0.237] SD, 21 recordings, positive 18, median matched share 0.61
+variant shiftm       pre  pooled +0.084 [+0.016, +0.148] SD, 21 recordings, positive 17, median matched share 0.63
+saved C_saccades
+
+session | n sacc | all post m(SD) z | pre m | quiet n / m | rate
+RB22 10-23 1314 | 471 | +0.09 z 1.3 | +0.06 | 59 / +0.36 | 9.8
+RB22 10-27 1138 | 777 | +0.31 z 6.4 | +0.15 | 86 / +0.00 | 12.9
+RB22 10-28 1539 | 413 | +0.13 z 1.4 | +0.13 | 40 / +0.17 | 11.7
+RB22 10-28 1631 | 254 | +0.12 z 1.3 | +0.11 | 36 / -0.31 | 10.9
+RB23 10-21 1747 | 171 | +0.78 z 6.2 | +0.59 | 24 / +0.69 | 5.0
+RB23 10-22 1908 | 166 | +0.22 z 2.4 | +0.18 | 15 / +0.14 | 4.2
+RB23 10-23 1642 | 286 | +0.07 z 1.0 | -0.04 | 51 / +0.14 | 4.7
+RB23 10-27 1306 | 144 | +0.01 z 0.1 | +0.04 | 26 / -0.01 | 3.5
+RB23 10-27 1423 | 121 | +0.11 z 1.0 | +0.03 | 29 / +0.17 | 5.7
+RB23 10-28 1714 | 246 | +0.25 z 2.3 | +0.18 | 28 / +0.14 | 6.7
+RB23 10-29 1704 | 269 | +0.07 z 0.8 | +0.02 | 23 / -0.24 | 8.6
+RB23 10-30 1546 | 254 | -0.05 z -0.7 | -0.08 | 29 / +0.23 | 4.0
+RB23 11-12 1746 | 344 | +0.12 z 2.1 | -0.07 | 52 / +0.25 | 7.5
+RB24 10-21 1630 | 141 | +0.40 z 5.5 | +0.24 | 3 / - | 4.2
+RB24 10-23 1538 | 1166 | +0.39 z 6.0 | +0.33 | 219 / +0.05 | 22.9
+RB24 10-27 1456 | 340 | +0.22 z 2.3 | +0.16 | 47 / -0.11 | 15.7
+RB24 10-27 1534 | 1164 | +0.01 z 0.3 | +0.05 | 285 / -0.06 | 27.5
+RB24 10-29 1752 | 470 | +0.33 z 4.4 | +0.22 | 59 / +0.08 | 9.5
+RB24 10-30 1744 | 144 | +0.22 z 3.0 | +0.17 | 39 / -0.05 | 3.5
+RB24 11-04 1540 | 992 | +0.39 z 5.6 | +0.39 | 261 / +0.29 | 20.9
+RB24 11-04 1651 | 96 | +0.40 z 1.7 | +0.24 | 3 / - | 6.6
+RB24 11-05 1423 | 703 | +0.42 z 6.5 | +0.25 | 182 / +0.35 | 13.2
+RB24 11-05 1520 | 305 | +0.21 z 2.2 | +0.07 | 65 / +0.04 | 13.3
+RB24 11-05 1549 | 203 | +0.19 z 2.7 | +0.07 | 26 / -0.08 | 9.8
+RB24 11-06 1317 | 1426 | +0.05 z 1.0 | -0.02 | 265 / +0.07 | 13.9
+RB24 11-06 1529 | 364 | -0.06 z -0.5 | +0.10 | 79 / +0.19 | 17.1
+RB24 11-06 1604 | 520 | +0.21 z 1.1 | +0.19 | 110 / +0.27 | 26.2
+RB24 11-09 1506 | 1627 | +0.31 z 6.0 | +0.19 | 435 / +0.34 | 17.5
+RB24 11-11 1452 | 1213 | +0.21 z 4.2 | +0.14 | 283 / +0.27 | 13.7
+RB24 11-11 1626 | 795 | +0.17 z 2.2 | +0.11 | 223 / +0.05 | 17.2
+RB24 11-12 1408 | 251 | +0.58 z 4.2 | +0.34 | 75 / +0.76 | 19.0

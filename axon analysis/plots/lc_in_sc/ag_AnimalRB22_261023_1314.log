@@ -1,0 +1,14 @@
+AnimalRB22_261023_1314: 57 accepted (15 sig / 41 noise / 1 neuropil), 383 rejected (0 hidden constituents), 48.0 min, 0.155 um/px, 4.6% frames masked (shift)
+  [pc1] n=13737 frames, PC1 share 0.45, residual variance left median 0.92, null |z| 99.9% 3.15 (Gaussian 3.29), 1e-6 tail 6.40
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\axon_groups\ag_run.py", line 68, in <module>
+    for nm in args: run(nm, level=level, validate='--validate' in sys.argv, refresh='--refresh' in sys.argv, n_rep=nrep)
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\axon_groups\ag_run.py", line 29, in run
+    thr, hd = homog_threshold(U, P, refresh=refresh, n_rep=n_rep)
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\axon_groups\ag_run.py", line 20, in homog_threshold
+    thr, table, rtab, succ = av.calibrate_homogeneity(U, P, n_rep=n_rep); d = dict(table=table, rtab=rtab, success=succ)
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\axon_groups\ag_validate.py", line 70, in calibrate_homogeneity
+    sim = Sim(U, P, seed); table = {}; rtab = {}; success = {}
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\axon_groups\ag_validate.py", line 37, in __init__
+    if len(pool) < 10: raise ValueError('noise pool too small (%d) for simulation' % len(pool))
+ValueError: noise pool too small (7) for simulation

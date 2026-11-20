@@ -1,0 +1,27 @@
+AnimalRB24_261105_1549 default
+  flash              n  16 valid  16 matched  10 | naive +0.205 reg +0.062 matched +0.058 (shift z 0.8 p 0.355 | behaviour-only bench +0.007 z 0.5 p 0.592) | max|SMD| 0.60 -> 0.12
+  loom_expand        n  10 valid  10 matched   8 | naive +0.131 reg +0.088 matched -0.021 (shift z -0.2 p 0.847 | behaviour-only bench -0.007 z -0.2 p 0.871) | max|SMD| 0.22 -> 0.04
+  4 s
+AnimalRB22_261023_1314 default
+  flash              n  32 valid  32 matched  14 | naive +0.013 reg -0.016 matched -0.053 (shift z -2.1 p 0.053 | behaviour-only bench -0.014 z -0.9 p 0.338) | max|SMD| 0.49 -> 0.05
+  loom_expand        n  15 valid  14 matched  14 | naive +0.050 reg +0.039 matched -0.034 (shift z -0.9 p 0.346 | behaviour-only bench +0.001 z -1.3 p 0.224) | max|SMD| 0.22 -> 0.02
+  loom_recede        n  15 valid  15 matched  15 | naive +0.034 reg +0.005 matched -0.023 (shift z -0.9 p 0.402 | behaviour-only bench -0.000 z -0.8 p 0.398) | max|SMD| 0.47 -> 0.02
+  expand_vs_recede   n  15 valid  14 matched  10 | naive +0.016 reg +0.010 matched +0.040 (shift z nan p nan | behaviour-only bench -0.001 z 1.2 p 0.209) | max|SMD| 0.25 -> 0.04
+  8 s
+AnimalRB22_261028_1631 default
+  flash              n  19 valid  18 matched  11 | naive +0.009 reg +0.002 matched -0.002 (shift z -0.3 p 0.721 | behaviour-only bench -0.002 z -0.0 p 0.995) | max|SMD| 0.38 -> 0.09
+  bar                n  24 valid  24 matched  24 | naive +0.006 reg +0.006 matched +0.005 (shift z 0.6 p 0.528 | behaviour-only bench -0.001 z 0.7 p 0.498) | max|SMD| 0.16 -> 0.10
+  4 s
+AnimalRB23_261021_1747 default
+  flash              n  45 valid  45 matched  36 | naive +0.017 reg +0.010 matched +0.001 (shift z -0.1 p 0.920 | behaviour-only bench +0.002 z -0.0 p 0.965) | max|SMD| 0.98 -> 0.16
+  bar                n  48 valid  48 matched  44 | naive +0.008 reg +0.010 matched +0.040 (shift z 1.2 p 0.229 | behaviour-only bench +0.006 z 1.3 p 0.164) | max|SMD| 0.15 -> 0.02
+  loom_expand        n  15 valid  15 matched  14 | naive +0.043 reg +0.031 matched +0.061 (shift z 1.4 p 0.179 | behaviour-only bench -0.004 z 1.7 p 0.090) | max|SMD| 0.36 -> 0.02
+  8 s
+AnimalRB23_261022_1908 default
+  flash              n  51 valid  51 matched  34 | naive +0.026 reg -0.003 matched -0.105 (shift z -6.7 p 0.003 | behaviour-only bench -0.008 z -3.2 p 0.005) | max|SMD| 0.36 -> 0.08
+  6 s
+AnimalRB24_261104_1540 default
+  cue                n  90 valid  90 matched  89 | naive -0.007 reg +0.005 matched -0.007 (shift z -0.5 p 0.588 | behaviour-only bench +0.001 z -0.5 p 0.627) | max|SMD| 0.14 -> 0.02
+  post               n  90 valid  90 matched  86 | naive +0.035 reg +0.028 matched +0.014 (shift z 1.0 p 0.339 | behaviour-only bench -0.000 z 0.7 p 0.468) | max|SMD| 0.21 -> 0.05
+  17 s
+MB_DONE

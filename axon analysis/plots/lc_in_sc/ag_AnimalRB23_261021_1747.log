@@ -1,0 +1,7 @@
+AnimalRB23_261021_1747: 81 accepted (23 sig / 58 noise / 0 neuropil), 171 rejected (0 hidden constituents), 34.3 min, 0.165 um/px, 3.2% frames masked (shift)
+  [pc1] n=9948 frames, PC1 share 0.68, residual variance left median 0.87, null |z| 99.9% 3.18 (Gaussian 3.29), 1e-6 tail 4.77
+  rank-1 thresholds (95th pct of simulated homogeneous units): {4: 0.47, 5: 0.68, 6: 1.06}
+  grouping [pc1]: 81 accepted ROIs -> 30 units (15 with >= 2 members, sizes [10, 8, 7, 6, 5, 4, 4, 4, 4, 3, 3, 2]), 23 clusters; ROIs in tiers {'A': 8, 'B': 58, 'C': 3, 'D': 12}
+  attach: rejected ROIs {'high': 18, 'medium': 83, 'low': 39, 'none': 31} | hidden constituents (overlap their parent, so the parent is left out of the unit trace; descriptive only) {'high': 0, 'medium': 0, 'low': 0, 'none': 0} | orphans 1
+  noise reference: pool 12 blobs, top-20 matched (standardised mean difference to the group members: {'log F0': np.float64(-1.49), 'log npix': np.float64(1.39), 'log Fneu/F': np.float64(-1.19)})
+  done AnimalRB23_261021_1747 in 166 s

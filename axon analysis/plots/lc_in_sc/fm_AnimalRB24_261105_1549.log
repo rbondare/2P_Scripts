@@ -1,0 +1,46 @@
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+_261105_1549 [band]: 68 accepted (46 signal-like), 5708 frames | held-out R2 (median, signal-like) by k: 0.00 0.74 0.81 0.82 0.82 0.82 0.82 0.83 0.83 -> k* = 3
+   variance share of the factors (all ROIs / signal-like): [0.55 0.08 0.06] / [0.66 0.08 0.05] | PC1 share of signal-like ROIs 0.68
+   factor 1: r with PC1 -0.99 | behaviour ridge R2 -0.36 | max |r| beh face +0.64 whisk +0.66 pupil +0.66 loco +0.53 | nuisance r rigid shift +0.15 mean neuropil +0.46 rejected-ROI PC1 +0.59
+   factor 2: r with PC1 -0.08 | behaviour ridge R2 0.11 | max |r| beh face +0.31 whisk +0.48 pupil +0.15 loco +0.64 | nuisance r rigid shift +0.03 mean neuropil +0.26 rejected-ROI PC1 +0.64
+   factor 3: r with PC1 -0.07 | behaviour ridge R2 -1.26 | max |r| beh face +0.20 whisk +0.07 pupil +0.07 loco -0.11 | nuisance r rigid shift +0.17 mean neuropil -0.25 rejected-ROI PC1 -0.41
+   split-half subspace cosines [0.98 0.9  0.71] (random [0.31 0.16 0.05], p95 [0.47 0.27 0.13])
+   leave-one-ROI-out residual still shows upward transients (V3 asymmetry test): signal-like 24 / 46, noise-like 17 / 22 | rejected noise pool 18 / 21, other rejected 225 / 266
+   residual skewness (positive = upward transients): signal-like median 0.24, noise-like 0.63 | rejected noise pool 0.51, other rejected 0.71
+   rejected ROIs: R2 on factor 1 alone > 0.3: 32 (noise pool 0) | extra R2 from factors >= 2 (partial) > 0.1: 135 (noise pool 7)
+   rejected ROIs held-out R2 on the factors: noise pool median 0.17, p95 0.32 | others median 0.21, p95 0.71; > 0.3: 123 of 287 (noise pool 3)

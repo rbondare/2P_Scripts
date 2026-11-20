@@ -1,0 +1,19 @@
+sessions with master axons {'RB24_261021_1630': 18, 'RB24_261023_1538': 10, 'RB24_261027_1456': 8, 'RB24_261027_1534': 7, 'RB24_261029_1752': 8, 'RB24_261030_1744': 8, 'RB24_261104_1540': 62, 'RB24_261104_1651': 50, 'RB24_261105_1423': 39, 'RB24_261105_1520': 38, 'RB24_261105_1549': 44}
+units/ROIs per session: [('RB22_261027_1138', 33, 27), ('RB22_261028_1631', 37, 21), ('RB23_261021_1747', 81, 30), ('RB23_261022_1908', 64, 19), ('RB23_261023_1642', 56, 14), ('RB23_261027_1423', 33, 18), ('RB24_261021_1630', 27, 14), ('RB24_261023_1538', 14, 11), ('RB24_261027_1456', 11, 11), ('RB24_261027_1534', 11, 11), ('RB24_261029_1752', 12, 11), ('RB24_261030_1744', 11, 9), ('RB24_261104_1540', 122, 31), ('RB24_261104_1651', 103, 31), ('RB24_261105_1423', 63, 20), ('RB24_261105_1520', 85, 25), ('RB24_261105_1549', 68, 22)]
+median ratio units/ROIs 0.52
+factor model k*: [('RB22_261023_1314', 6, 0.25), ('RB22_261027_1138', 1, 0.44), ('RB22_261028_1631', 1, 0.48), ('RB23_261021_1747', 2, 0.54), ('RB23_261022_1908', 3, 0.35), ('RB23_261023_1642', 6, 0.22), ('RB23_261027_1423', 2, 0.44), ('RB24_261021_1630', 2, 0.72), ('RB24_261023_1538', 5, 0.63), ('RB24_261027_1456', 4, 0.65), ('RB24_261027_1534', 3, 0.46), ('RB24_261029_1752', 1, 0.58), ('RB24_261030_1744', 3, 0.69), ('RB24_261104_1651', 1, 0.51), ('RB24_261105_1423', 4, 0.4), ('RB24_261105_1520', 3, 0.29), ('RB24_261105_1549', 3, 0.55)]
+pairs: {('1104_1540', '1104_1651'): 33, ('1104_1540', '1105_1423'): 23, ('1104_1540', '1105_1520'): 20, ('1104_1540', '1105_1549'): 20, ('1104_1651', '1105_1423'): 19, ('1104_1651', '1105_1520'): 15, ('1104_1651', '1105_1549'): 19, ('1105_1423', '1105_1520'): 25, ('1105_1423', '1105_1549'): 24, ('1105_1520', '1105_1549'): 23}
+face   matched rho mean 0.53 (range 0.30..0.81), nearest-different-axon rho mean 0.29, pairs significant (perm p<0.05): 7 / 10
+   face   partial rho (controlling SNR and brightness of both ROIs) mean 0.54 (range 0.28..0.80)
+whisk  matched rho mean 0.54 (range 0.31..0.84), nearest-different-axon rho mean 0.27, pairs significant (perm p<0.05): 7 / 10
+   whisk  partial rho (controlling SNR and brightness of both ROIs) mean 0.56 (range 0.39..0.82)
+pupil  matched rho mean 0.47 (range 0.00..0.77), nearest-different-axon rho mean 0.34, pairs significant (perm p<0.05): 6 / 10
+   pupil  partial rho (controlling SNR and brightness of both ROIs) mean 0.48 (range 0.07..0.74)
+prof   matched rho mean 0.21 (range -0.38..0.49), nearest-different-axon rho mean 0.16, pairs significant (perm p<0.05): 2 / 10
+   prof   partial rho (controlling SNR and brightness of both ROIs) mean 0.30 (range -0.29..0.62)
+amp    matched rho mean 0.12 (range -0.15..0.51), nearest-different-axon rho mean 0.16, pairs significant (perm p<0.05): 1 / 6
+   amp    partial rho (controlling SNR and brightness of both ROIs) mean 0.01 (range -0.19..0.33)
+tercile 0: n=148, median r(face) of the same axon in the other session 0.43
+tercile 1: n=146, median r(face) of the same axon in the other session 0.54
+tercile 2: n=148, median r(face) of the same axon in the other session 0.58
+saved D_axon_heterogeneity

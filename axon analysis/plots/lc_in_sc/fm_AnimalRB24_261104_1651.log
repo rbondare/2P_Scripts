@@ -1,0 +1,9 @@
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\axon_factors\fm_fit.py:102: RuntimeWarning: Mean of empty slice
+  npil = np.nanmean(U.Fng[acc], 0); nuis['mean neuropil'] = (xc.bandpass(npil[None], ap.BP_LO, ap.BP_HI)[0] if domain == 'band' else npil)[pos]
+_261104_1651 [band]: 103 accepted (50 signal-like), 4334 frames | held-out R2 (median, signal-like) by k: 0.00 0.88 0.88 0.90 0.93 0.93 0.94 0.94 0.94 -> k* = 1
+   variance share of the factors (all ROIs / signal-like): [0.51] / [0.79] | PC1 share of signal-like ROIs 0.80
+   factor 1: r with PC1 -1.00 | behaviour ridge R2 0.10 | max |r| beh face +0.62 whisk +0.63 pupil +0.56 loco +0.59 | nuisance r rigid shift +0.31 mean neuropil +0.48 rejected-ROI PC1 +0.59
+   split-half subspace cosines [0.96] (random [0.08], p95 [0.2])
+   leave-one-ROI-out residual still shows upward transients (V3 asymmetry test): signal-like 19 / 50, noise-like 21 / 53 | rejected noise pool 48 / 107, other rejected 166 / 290
+   residual skewness (positive = upward transients): signal-like median 0.15, noise-like 0.21 | rejected noise pool 0.10, other rejected 0.24
+   rejected ROIs held-out R2 on the factors: noise pool median 0.15, p95 0.33 | others median 0.24, p95 0.70; > 0.3: 96 of 397 (noise pool 8)

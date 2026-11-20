@@ -1,0 +1,19 @@
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\sklearn\decomposition\_factor_analysis.py:296: ConvergenceWarning: FactorAnalysis did not converge. You might want to increase the number of iterations.
+  warnings.warn(
+_261021_1747 [band]: 81 accepted (23 signal-like), 9948 frames | held-out R2 (median, signal-like) by k: 0.00 0.68 0.76 0.76 0.77 0.78 0.83 0.91 0.91 -> k* = 2
+   variance share of the factors (all ROIs / signal-like): [0.54 0.08] / [0.64 0.08] | PC1 share of signal-like ROIs 0.68
+   factor 1: r with PC1 -0.97 | behaviour ridge R2 0.49 | max |r| beh face +0.71 whisk +0.55 pupil +0.36 | nuisance r rigid shift +0.13 mean neuropil +0.47 rejected-ROI PC1 -0.60
+   factor 2: r with PC1 -0.19 | behaviour ridge R2 -0.03 | max |r| beh face +0.19 whisk +0.08 pupil -0.08 | nuisance r rigid shift +0.24 mean neuropil +0.40 rejected-ROI PC1 -0.22
+   split-half subspace cosines [0.99 0.89] (random [0.19 0.06], p95 [0.32 0.14])
+   leave-one-ROI-out residual still shows upward transients (V3 asymmetry test): signal-like 11 / 23, noise-like 28 / 58 | rejected noise pool 27 / 67, other rejected 60 / 104
+   residual skewness (positive = upward transients): signal-like median 0.20, noise-like 0.16 | rejected noise pool 0.01, other rejected 0.10
+   rejected ROIs: R2 on factor 1 alone > 0.3: 24 (noise pool 2) | extra R2 from factors >= 2 (partial) > 0.1: 33 (noise pool 7)
+   rejected ROIs held-out R2 on the factors: noise pool median 0.05, p95 0.31 | others median 0.05, p95 0.68; > 0.3: 33 of 171 (noise pool 4)

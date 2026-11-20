@@ -1,0 +1,39 @@
+AnimalRB22_261028_1631 done in 28 s
+AnimalRB22_261028_1539 done in 39 s
+AnimalRB23_261021_1747 done in 25 s
+AnimalRB22_261023_1314 done in 61 s
+AnimalRB23_261022_1908 done in 27 s
+AnimalRB22_261027_1138 done in 67 s
+AnimalRB23_261027_1306 done in 8 s
+AnimalRB23_261027_1423 done in 9 s
+AnimalRB23_261028_1714 done in 16 s
+AnimalRB23_261030_1546 done in 21 s
+AnimalRB23_261029_1704 done in 36 s
+AnimalRB24_261027_1456 done in 9 s
+AnimalRB24_261027_1534 done in 12 s
+AnimalRB24_261023_1538 done in 32 s
+AnimalRB23_261023_1642 done in 80 s
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_ref_checks.py:87: RuntimeWarning: Mean of empty slice
+  b = np.nanmean(C[:, :, (relv >= sr.BWIN[key][0]) & (relv < sr.BWIN[key][1])], 2, keepdims=True); C = C - b
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_ref_checks.py:88: RuntimeWarning: Mean of empty slice
+  aw = (relv >= sr.AWIN[key][0]) & (relv < sr.AWIN[key][1]); A.append(np.nanmean(np.nanmean(C[:, :, aw], 2), 1))
+AnimalRB23_261112_1746 done in 52 s
+AnimalRB24_261029_1752 done in 21 s
+AnimalRB24_261030_1744 done in 20 s
+AnimalRB24_261104_1651 done in 18 s
+AnimalRB24_261105_1549 done in 24 s
+AnimalRB24_261105_1520 done in 33 s
+AnimalRB24_261104_1540 done in 74 s
+AnimalRB24_261105_1423 done in 71 s
+AnimalRB24_261106_1529 done in 36 s
+AnimalRB24_261106_1604 done in 13 s
+AnimalRB24_261111_1626 done in 74 s
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_ref_checks.py:87: RuntimeWarning: Mean of empty slice
+  b = np.nanmean(C[:, :, (relv >= sr.BWIN[key][0]) & (relv < sr.BWIN[key][1])], 2, keepdims=True); C = C - b
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_ref_checks.py:88: RuntimeWarning: Mean of empty slice
+  aw = (relv >= sr.AWIN[key][0]) & (relv < sr.AWIN[key][1]); A.append(np.nanmean(np.nanmean(C[:, :, aw], 2), 1))
+AnimalRB24_261112_1408 done in 44 s
+AnimalRB24_261106_1317 done in 175 s
+AnimalRB24_261109_1506 done in 142 s
+AnimalRB24_261111_1452 done in 147 s
+REF_DONE

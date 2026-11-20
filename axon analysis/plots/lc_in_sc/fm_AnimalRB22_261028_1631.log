@@ -1,0 +1,7 @@
+_261028_1631 [band]: 37 accepted (15 signal-like), 6779 frames | held-out R2 (median, signal-like) by k: 0.00 0.67 0.67 0.72 0.76 0.76 0.79 0.80 0.80 -> k* = 1
+   variance share of the factors (all ROIs / signal-like): [0.48] / [0.6] | PC1 share of signal-like ROIs 0.62
+   factor 1: r with PC1 +0.99 | behaviour ridge R2 0.67 | max |r| beh face +0.68 whisk +0.80 pupil +0.44 | nuisance r rigid shift +0.23 mean neuropil -0.09 rejected-ROI PC1 -0.99
+   split-half subspace cosines [0.94] (random [0.13], p95 [0.31])
+   leave-one-ROI-out residual still shows upward transients (V3 asymmetry test): signal-like 7 / 15, noise-like 12 / 22 | rejected noise pool 137 / 310, other rejected 188 / 309
+   residual skewness (positive = upward transients): signal-like median 0.17, noise-like 0.13 | rejected noise pool 0.04, other rejected 0.17
+   rejected ROIs held-out R2 on the factors: noise pool median 0.61, p95 0.84 | others median 0.74, p95 0.90; > 0.3: 508 of 619 (noise pool 242)

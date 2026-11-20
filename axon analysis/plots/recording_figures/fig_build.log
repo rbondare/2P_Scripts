@@ -1,0 +1,37 @@
+pages AnimalRB22_261023_1314 4
+pages AnimalRB22_261027_1138 4
+pages AnimalRB22_261028_1539 5
+pages AnimalRB22_261028_1631 4
+pages AnimalRB23_261021_1747 4
+pages AnimalRB23_261022_1908 4
+pages AnimalRB23_261023_1642 4
+pages AnimalRB23_261027_1306 4
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\recording_figures\rec_figures.py:329: RuntimeWarning: Mean of empty slice
+  if d.get('res_mv') is not None: a.plot(rel, np.nanmean(d['res_mv'], 0), color=fr.C_TEAL, lw=0.9, ls='--', label='movement removed')
+pages AnimalRB23_261027_1423 4
+pages AnimalRB23_261028_1714 5
+pages AnimalRB23_261029_1704 5
+pages AnimalRB23_261030_1546 5
+pages AnimalRB23_261112_1746 5
+pages AnimalRB24_261021_1630 4
+pages AnimalRB24_261023_1538 4
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\recording_figures\rec_figures.py:329: RuntimeWarning: Mean of empty slice
+  if d.get('res_mv') is not None: a.plot(rel, np.nanmean(d['res_mv'], 0), color=fr.C_TEAL, lw=0.9, ls='--', label='movement removed')
+pages AnimalRB24_261027_1456 4
+pages AnimalRB24_261027_1534 4
+pages AnimalRB24_261029_1752 5
+pages AnimalRB24_261030_1744 5
+pages AnimalRB24_261104_1540 5
+pages AnimalRB24_261104_1651 4
+pages AnimalRB24_261105_1423 5
+pages AnimalRB24_261105_1520 5
+pages AnimalRB24_261105_1549 4
+pages AnimalRB24_261106_1317 5
+pages AnimalRB24_261106_1529 4
+pages AnimalRB24_261106_1604 4
+pages AnimalRB24_261109_1506 5
+pages AnimalRB24_261111_1452 5
+pages AnimalRB24_261111_1626 5
+pages AnimalRB24_261112_1408 4
+combined pdf 138 pages
+FIG_DONE

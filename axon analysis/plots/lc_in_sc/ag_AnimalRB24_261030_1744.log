@@ -1,0 +1,11 @@
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\axon_groups\ag_group.py:155: RuntimeWarning: Mean of empty slice
+  self.unit_dff = np.array([np.nanmean(U.dff[g], 0) for g in units]) if units else np.zeros((0, U.T))
+C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\axon_groups\ag_run.py:52: RuntimeWarning: Mean of empty slice
+  unit_dff = np.array([np.nanmean(U.dff[g], 0) for g in G.units]); np.savez(os.path.join(CACHE, '%s_units.npz' % name), t=U.t, unit_dff=unit_dff, unit_members_suite2p=np.array([[int(U.idx[i]) for i in g] for g in G.units], dtype=object),
+AnimalRB24_261030_1744: 11 accepted (8 sig / 3 noise / 0 neuropil), 147 rejected (4 hidden constituents), 41.0 min, 0.278 um/px, 13.2% frames masked (shift)
+  [pc1] n=10682 frames, PC1 share 0.80, residual variance left median 0.74, null |z| 99.9% 2.98 (Gaussian 3.29), 1e-6 tail 4.46
+  rank-1 thresholds (95th pct of simulated homogeneous units): {4: 0.46, 5: 0.81, 6: 0.86}
+  grouping [pc1]: 11 accepted ROIs -> 9 units (2 with >= 2 members, sizes [2, 2]), 6 clusters; ROIs in tiers {'B': 4, 'C': 5, 'D': 2}
+  attach: rejected ROIs {'high': 6, 'medium': 58, 'low': 7, 'none': 72} | hidden constituents (overlap their parent, so the parent is left out of the unit trace; descriptive only) {'high': 2, 'medium': 1, 'low': 1, 'none': 0} | orphans 36
+  noise reference: pool 26 blobs, top-20 matched (standardised mean difference to the group members: {'log F0': np.float64(0.14), 'log npix': np.float64(0.27), 'log Fneu/F': np.float64(0.09)})
+  done AnimalRB24_261030_1744 in 67 s

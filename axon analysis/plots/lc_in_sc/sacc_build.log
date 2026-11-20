@@ -1,0 +1,397 @@
+  all          post n  254 matched  170 | naive +0.028 reg +0.021 matched +0.007 z   1.3 p 0.194
+  all          pre  n  254 matched  182 | naive +0.023 reg +0.017 matched +0.006 z   1.1 p 0.284
+  all          post n  413 matched  222 | naive +0.028 reg +0.015 matched +0.009 z   1.4 p 0.164
+  quiet        post n   36 matched   33 | naive -0.009 reg -0.004 matched -0.017 z  -2.0 p 0.050
+  quiet        pre  n   36 matched   33 | naive +0.001 reg +0.001 matched -0.002 z  -0.3 p 0.731
+  moving       post n  201 matched  155 | naive +0.035 reg +0.025 matched +0.011 z   1.8 p 0.085
+  all          pre  n  413 matched  250 | naive +0.023 reg +0.016 matched +0.009 z   1.6 p 0.124
+  small        post n  127 matched  107 | naive +0.032 reg +0.023 matched +0.007 z   1.0 p 0.274
+  quiet        post n   40 matched   32 | naive +0.017 reg +0.019 matched +0.012 z   1.2 p 0.274
+  quiet        pre  n   40 matched   33 | naive +0.016 reg +0.024 matched +0.017 z   1.4 p 0.174
+  large        post n  127 matched  111 | naive +0.025 reg +0.018 matched +0.005 z   0.8 p 0.418
+  dir_pos      post n  119 matched   96 | naive +0.033 reg +0.024 matched +0.009 z   1.4 p 0.154
+  dir_neg      post n  135 matched  121 | naive +0.024 reg +0.018 matched +0.005 z   0.9 p 0.373
+AnimalRB22_261028_1631 done in 14 s
+  all          post n  471 matched  410 | naive +0.057 reg +0.031 matched +0.014 z   1.3 p 0.229
+  moving       post n  326 matched  209 | naive +0.030 reg +0.014 matched +0.007 z   0.9 p 0.368
+  small        post n  207 matched  161 | naive +0.034 reg +0.021 matched +0.014 z   2.2 p 0.025
+  large        post n  206 matched  166 | naive +0.022 reg +0.008 matched -0.000 z  -0.0 p 0.980
+  dir_pos      post n  194 matched  153 | naive +0.035 reg +0.021 matched +0.014 z   2.2 p 0.020
+  all          post n  171 matched  112 | naive +0.214 reg +0.148 matched +0.142 z   6.2 p 0.005
+  all          pre  n  471 matched  410 | naive +0.027 reg +0.028 matched +0.010 z   0.8 p 0.443
+  dir_neg      post n  219 matched  171 | naive +0.022 reg +0.010 matched -0.000 z  -0.1 p 0.920
+AnimalRB22_261028_1539 done in 23 s
+  all          pre  n  171 matched  120 | naive +0.168 reg +0.109 matched +0.107 z   5.3 p 0.005
+  quiet        post n   59 matched   52 | naive +0.012 reg +0.057 matched +0.053 z   2.3 p 0.020
+  quiet        post n   24 matched   21 | naive +0.100 reg +0.119 matched +0.126 z   3.0 p 0.015
+  quiet        pre  n   24 matched   18 | naive +0.108 reg +0.078 matched +0.051 z   1.1 p 0.239
+  quiet        pre  n   59 matched   49 | naive +0.001 reg +0.034 matched +0.036 z   1.6 p 0.119
+  moving       post n  131 matched   91 | naive +0.234 reg +0.153 matched +0.146 z   6.3 p 0.005
+  small        post n   86 matched   65 | naive +0.221 reg +0.157 matched +0.161 z   6.4 p 0.005
+  large        post n   85 matched   50 | naive +0.205 reg +0.137 matched +0.129 z   4.9 p 0.005
+  dir_pos      post n   74 matched   45 | naive +0.224 reg +0.142 matched +0.146 z   6.0 p 0.005
+  all          post n  777 matched  690 | naive +0.046 reg +0.030 matched +0.029 z   6.4 p 0.005
+  dir_neg      post n   97 matched   69 | naive +0.205 reg +0.153 matched +0.131 z   5.6 p 0.005
+AnimalRB23_261021_1747 done in 15 s
+  moving       post n  395 matched  359 | naive +0.064 reg +0.028 matched +0.009 z   0.9 p 0.393
+  all          post n  166 matched  146 | naive +0.064 reg +0.038 matched +0.026 z   2.4 p 0.025
+  all          pre  n  166 matched  144 | naive +0.042 reg +0.029 matched +0.022 z   1.9 p 0.090
+  small        post n  236 matched  208 | naive +0.060 reg +0.031 matched +0.011 z   0.8 p 0.478
+  quiet        post n   15 matched   11 | naive +0.043 reg +0.030 matched +0.016 z   0.6 p 0.557
+  quiet        pre  n   15 matched   12 | naive -0.010 reg -0.004 matched -0.010 z  -0.4 p 0.677
+  large        post n  235 matched  208 | naive +0.054 reg +0.031 matched +0.016 z   1.2 p 0.259
+  moving       post n  144 matched  135 | naive +0.067 reg +0.039 matched +0.027 z   2.2 p 0.030
+  small        post n   83 matched   72 | naive +0.050 reg +0.027 matched +0.007 z   0.3 p 0.766
+  large        post n   83 matched   74 | naive +0.078 reg +0.049 matched +0.040 z   2.3 p 0.030
+  dir_pos      post n  231 matched  200 | naive +0.036 reg +0.017 matched -0.003 z  -0.2 p 0.841
+  dir_pos      post n   56 matched   46 | naive +0.090 reg +0.041 matched +0.022 z   1.1 p 0.249
+  dir_neg      post n  110 matched  100 | naive +0.051 reg +0.036 matched +0.022 z   2.0 p 0.050
+AnimalRB23_261022_1908 done in 21 s
+  dir_neg      post n  240 matched  213 | naive +0.076 reg +0.045 matched +0.028 z   2.0 p 0.050
+AnimalRB22_261023_1314 done in 45 s
+  all          post n  121 matched   82 | naive +0.025 reg +0.023 matched +0.011 z   1.0 p 0.338
+  all          post n  286 matched  254 | naive +0.021 reg +0.017 matched +0.007 z   1.0 p 0.363
+  all          pre  n  121 matched   82 | naive +0.019 reg +0.014 matched +0.003 z   0.1 p 0.896
+  all          pre  n  777 matched  706 | naive +0.018 reg +0.022 matched +0.014 z   3.4 p 0.005
+  all          post n  144 matched  135 | naive -0.000 reg -0.002 matched +0.001 z   0.1 p 0.881
+  quiet        post n   29 matched   22 | naive -0.009 reg +0.023 matched +0.017 z   1.0 p 0.284
+  quiet        pre  n   29 matched   20 | naive +0.018 reg +0.014 matched +0.014 z   0.9 p 0.368
+  quiet        post n   86 matched   85 | naive -0.025 reg +0.005 matched +0.000 z   0.0 p 0.985
+  moving       post n   76 matched   60 | naive +0.038 reg +0.022 matched +0.013 z   1.0 p 0.358
+  small        post n   61 matched   44 | naive +0.036 reg +0.030 matched +0.030 z   2.9 p 0.010
+  quiet        pre  n   86 matched   85 | naive -0.034 reg -0.011 matched -0.010 z  -1.2 p 0.244
+  all          pre  n  144 matched  137 | naive +0.001 reg -0.001 matched +0.003 z   0.3 p 0.766
+  large        post n   60 matched   38 | naive +0.015 reg +0.016 matched -0.009 z  -0.8 p 0.413
+  quiet        post n   26 matched   24 | naive -0.005 reg -0.010 matched -0.000 z  -0.0 p 1.000
+  dir_pos      post n   36 matched   19 | naive +0.068 reg +0.049 matched +0.040 z   2.6 p 0.020
+  quiet        pre  n   26 matched   26 | naive -0.016 reg -0.024 matched -0.018 z  -1.0 p 0.338
+  dir_neg      post n   85 matched   63 | naive +0.008 reg +0.012 matched +0.003 z   0.1 p 0.935
+AnimalRB23_261027_1423 done in 8 s
+  moving       post n  116 matched  111 | naive +0.001 reg -0.001 matched +0.001 z   0.1 p 0.935
+  all          pre  n  286 matched  244 | naive -0.000 reg -0.000 matched -0.003 z  -0.4 p 0.687
+  small        post n   72 matched   66 | naive -0.004 reg -0.006 matched +0.001 z   0.2 p 0.856
+  quiet        post n   51 matched   49 | naive +0.009 reg +0.023 matched +0.013 z   0.9 p 0.348
+  large        post n   72 matched   69 | naive +0.003 reg +0.002 matched +0.001 z   0.1 p 0.925
+  quiet        pre  n   51 matched   50 | naive +0.003 reg +0.001 matched -0.002 z  -0.2 p 0.891
+  all          post n  246 matched  190 | naive +0.027 reg +0.025 matched +0.024 z   2.3 p 0.010
+  dir_pos      post n   61 matched   57 | naive -0.008 reg -0.010 matched -0.003 z  -0.3 p 0.756
+  dir_neg      post n   83 matched   78 | naive +0.005 reg +0.004 matched +0.006 z   0.7 p 0.502
+AnimalRB23_261027_1306 done in 15 s
+  all          pre  n  246 matched  199 | naive +0.016 reg +0.017 matched +0.017 z   1.7 p 0.090
+  quiet        post n   28 matched   26 | naive -0.003 reg +0.004 matched +0.014 z   0.6 p 0.547
+  quiet        pre  n   28 matched   25 | naive -0.017 reg -0.014 matched -0.007 z  -0.3 p 0.756
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 39, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB23_261029_1704_task.mat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_saccade.py", line 35, in run
+    mb.get_contrasts(R)                                        # sets R.allon (stimulus / task-square onsets) as the matched analyses do
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\matched_behaviour.py", line 228, in get_contrasts
+    T = load_task(name); sq = np.asarray(T['on_t'], float); sq = sq[np.isfinite(sq)]
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\task_engagement.py", line 39, in load_task
+    d = sio.loadmat(os.path.join(xc.XS_DIR, name + '_task.mat'), squeeze_me=True)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 225, in loadmat
+    with _open_file_context(file_name, appendmat) as f:
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 17, in _open_file_context
+    f, opened = _open_file(file_like, appendmat, mode)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 45, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB23_261029_1704_task.mat'
+AnimalRB23_261029_1704 done in 3 s  ERROR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB23_261029_1704_task.mat'
+  moving       post n  226 matched  205 | naive +0.024 reg +0.015 matched +0.005 z   0.7 p 0.493
+  moving       post n  188 matched  164 | naive +0.031 reg +0.028 matched +0.027 z   2.5 p 0.025
+  small        post n  123 matched   95 | naive +0.027 reg +0.019 matched +0.020 z   1.6 p 0.119
+  small        post n  143 matched  129 | naive +0.022 reg +0.017 matched +0.007 z   0.9 p 0.368
+  large        post n  123 matched   95 | naive +0.027 reg +0.030 matched +0.031 z   2.8 p 0.010
+  dir_pos      post n  102 matched   79 | naive +0.032 reg +0.021 matched +0.029 z   2.3 p 0.025
+  large        post n  143 matched  125 | naive +0.020 reg +0.016 matched +0.006 z   0.7 p 0.468
+  dir_neg      post n  144 matched  111 | naive +0.023 reg +0.027 matched +0.025 z   2.3 p 0.035
+AnimalRB23_261028_1714 done in 16 s
+  dir_pos      post n  121 matched  105 | naive +0.033 reg +0.026 matched +0.016 z   1.8 p 0.070
+  all          post n  254 matched  242 | naive +0.008 reg +0.003 matched -0.004 z  -0.7 p 0.453
+  moving       post n  662 matched  622 | naive +0.055 reg +0.034 matched +0.033 z   6.9 p 0.005
+  dir_neg      post n  165 matched  150 | naive +0.012 reg +0.010 matched -0.001 z  -0.3 p 0.816
+AnimalRB23_261023_1642 done in 44 s
+  all          pre  n  254 matched  237 | naive +0.002 reg -0.007 matched -0.006 z  -1.3 p 0.204
+  quiet        post n   29 matched   28 | naive +0.024 reg +0.020 matched +0.017 z   1.2 p 0.219
+  quiet        pre  n   29 matched   28 | naive +0.024 reg +0.010 matched +0.010 z   0.8 p 0.468
+  small        post n  389 matched  358 | naive +0.038 reg +0.023 matched +0.019 z   3.4 p 0.005
+  moving       post n  222 matched  214 | naive +0.006 reg +0.001 matched -0.007 z  -1.1 p 0.254
+  all          post n 1166 matched  195 | naive +0.252 reg +0.225 matched +0.100 z   6.0 p 0.005
+  small        post n  127 matched  122 | naive +0.014 reg +0.008 matched -0.004 z  -0.7 p 0.522
+  all          post n  344 matched  326 | naive +0.020 reg +0.012 matched +0.011 z   2.1 p 0.035
+  large        post n  388 matched  352 | naive +0.053 reg +0.038 matched +0.036 z   7.2 p 0.005
+  large        post n  127 matched  121 | naive +0.002 reg -0.002 matched -0.004 z  -0.7 p 0.473
+  dir_pos      post n   63 matched   60 | naive +0.032 reg +0.005 matched -0.008 z  -1.1 p 0.294
+  all          pre  n 1166 matched  272 | naive +0.227 reg +0.210 matched +0.085 z   4.8 p 0.005
+  dir_pos      post n  324 matched  290 | naive +0.020 reg +0.009 matched +0.006 z   0.9 p 0.348
+  all          pre  n  344 matched  319 | naive +0.006 reg -0.005 matched -0.007 z  -1.1 p 0.224
+  quiet        post n   52 matched   47 | naive +0.014 reg +0.032 matched +0.023 z   1.8 p 0.075
+  dir_neg      post n  191 matched  183 | naive +0.000 reg +0.002 matched -0.002 z  -0.3 p 0.796
+AnimalRB23_261030_1546 done in 31 s
+  quiet        post n  219 matched  125 | naive +0.093 reg +0.124 matched +0.012 z   0.3 p 0.791
+  quiet        pre  n   52 matched   46 | naive +0.016 reg +0.009 matched +0.019 z   1.5 p 0.154
+  all          post n  340 matched   56 | naive +0.092 reg +0.066 matched +0.029 z   2.3 p 0.040
+  all          pre  n  340 matched   72 | naive +0.086 reg +0.070 matched +0.021 z   1.5 p 0.129
+  quiet        pre  n  219 matched  175 | naive +0.108 reg +0.127 matched +0.032 z   1.5 p 0.144
+  quiet        post n   47 matched   40 | naive +0.023 reg +0.026 matched -0.015 z  -0.9 p 0.383
+  quiet        pre  n   47 matched   38 | naive +0.019 reg +0.019 matched -0.014 z  -0.8 p 0.463
+  moving       post n  254 matched   44 | naive +0.105 reg +0.074 matched +0.046 z   3.0 p 0.005
+  small        post n  170 matched   55 | naive +0.094 reg +0.068 matched +0.005 z   0.5 p 0.572
+  moving       post n  290 matched  279 | naive +0.021 reg +0.008 matched +0.008 z   1.5 p 0.124
+  dir_neg      post n  453 matched  420 | naive +0.064 reg +0.045 matched +0.040 z   8.2 p 0.005
+AnimalRB22_261027_1138 done in 99 s
+  large        post n  170 matched   49 | naive +0.090 reg +0.065 matched +0.019 z   1.4 p 0.159
+  dir_pos      post n  153 matched   50 | naive +0.092 reg +0.067 matched +0.034 z   2.4 p 0.015
+  dir_neg      post n  187 matched   53 | naive +0.092 reg +0.065 matched +0.005 z   0.5 p 0.607
+AnimalRB24_261027_1456 done in 9 s
+  moving       post n  918 matched  150 | naive +0.289 reg +0.249 matched +0.125 z   6.6 p 0.005
+  small        post n  172 matched  165 | naive +0.018 reg +0.009 matched +0.009 z   1.3 p 0.209
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 39, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261029_1752_task.mat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_saccade.py", line 35, in run
+    mb.get_contrasts(R)                                        # sets R.allon (stimulus / task-square onsets) as the matched analyses do
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\matched_behaviour.py", line 228, in get_contrasts
+    T = load_task(name); sq = np.asarray(T['on_t'], float); sq = sq[np.isfinite(sq)]
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\task_engagement.py", line 39, in load_task
+    d = sio.loadmat(os.path.join(xc.XS_DIR, name + '_task.mat'), squeeze_me=True)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 225, in loadmat
+    with _open_file_context(file_name, appendmat) as f:
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 17, in _open_file_context
+    f, opened = _open_file(file_like, appendmat, mode)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 45, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261029_1752_task.mat'
+AnimalRB24_261029_1752 done in 2 s  ERROR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261029_1752_task.mat'
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 39, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261030_1744_task.mat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_saccade.py", line 35, in run
+    mb.get_contrasts(R)                                        # sets R.allon (stimulus / task-square onsets) as the matched analyses do
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\matched_behaviour.py", line 228, in get_contrasts
+    T = load_task(name); sq = np.asarray(T['on_t'], float); sq = sq[np.isfinite(sq)]
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\task_engagement.py", line 39, in load_task
+    d = sio.loadmat(os.path.join(xc.XS_DIR, name + '_task.mat'), squeeze_me=True)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 225, in loadmat
+    with _open_file_context(file_name, appendmat) as f:
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 17, in _open_file_context
+    f, opened = _open_file(file_like, appendmat, mode)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 45, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261030_1744_task.mat'
+AnimalRB24_261030_1744 done in 1 s  ERROR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261030_1744_task.mat'
+  large        post n  172 matched  161 | naive +0.021 reg +0.015 matched +0.013 z   1.5 p 0.134
+  small        post n  583 matched  178 | naive +0.263 reg +0.232 matched +0.122 z   6.4 p 0.005
+  all          post n 1164 matched  173 | naive +0.084 reg +0.071 matched +0.001 z   0.3 p 0.687
+  dir_pos      post n  122 matched  114 | naive +0.012 reg -0.014 matched -0.007 z  -0.9 p 0.383
+  dir_neg      post n  222 matched  212 | naive +0.024 reg +0.026 matched +0.023 z   3.8 p 0.005
+AnimalRB23_261112_1746 done in 44 s
+  large        post n  583 matched  171 | naive +0.241 reg +0.218 matched +0.106 z   5.6 p 0.005
+  all          pre  n 1164 matched  190 | naive +0.091 reg +0.082 matched +0.007 z   0.8 p 0.418
+  all          post n   96 matched   23 | naive +0.379 reg -0.116 matched +0.204 z   1.7 p 0.075
+  quiet        post n  285 matched  114 | naive +0.062 reg +0.070 matched -0.008 z  -1.1 p 0.294
+  all          pre  n   96 matched   26 | naive +0.283 reg -0.078 matched +0.125 z   1.1 p 0.269
+  moving       post n   93 matched   22 | naive +0.394 reg -0.133 matched +0.219 z   1.7 p 0.090
+  dir_pos      post n  511 matched  178 | naive +0.264 reg +0.243 matched +0.107 z   6.4 p 0.005
+  small        post n   48 matched   15 | naive +0.407 reg -0.082 matched +0.179 z   1.2 p 0.274
+  large        post n   48 matched   11 | naive +0.351 reg -0.149 matched +0.405 z   3.0 p 0.005
+  dir_pos      post n   31 matched   10 | naive +0.436 reg +0.039 matched +0.446 z   3.0 p 0.010
+  dir_neg      post n   65 matched   16 | naive +0.352 reg -0.189 matched +0.174 z   1.4 p 0.139
+AnimalRB24_261104_1651 done in 7 s
+  quiet        pre  n  285 matched  155 | naive +0.075 reg +0.081 matched -0.011 z  -1.2 p 0.254
+  dir_neg      post n  655 matched  169 | naive +0.242 reg +0.211 matched +0.112 z   6.7 p 0.005
+AnimalRB24_261023_1538 done in 49 s
+  moving       post n  854 matched  154 | naive +0.091 reg +0.071 matched +0.003 z   0.4 p 0.701
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 39, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261105_1423_task.mat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_saccade.py", line 35, in run
+    mb.get_contrasts(R)                                        # sets R.allon (stimulus / task-square onsets) as the matched analyses do
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\matched_behaviour.py", line 228, in get_contrasts
+    T = load_task(name); sq = np.asarray(T['on_t'], float); sq = sq[np.isfinite(sq)]
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\task_engagement.py", line 39, in load_task
+    d = sio.loadmat(os.path.join(xc.XS_DIR, name + '_task.mat'), squeeze_me=True)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 225, in loadmat
+    with _open_file_context(file_name, appendmat) as f:
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 17, in _open_file_context
+    f, opened = _open_file(file_like, appendmat, mode)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 45, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261105_1423_task.mat'
+AnimalRB24_261105_1423 done in 7 s  ERROR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261105_1423_task.mat'
+  all          post n  992 matched  361 | naive +0.142 reg +0.117 matched +0.071 z   5.6 p 0.005
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 39, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261105_1520_task.mat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_saccade.py", line 35, in run
+    mb.get_contrasts(R)                                        # sets R.allon (stimulus / task-square onsets) as the matched analyses do
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\matched_behaviour.py", line 228, in get_contrasts
+    T = load_task(name); sq = np.asarray(T['on_t'], float); sq = sq[np.isfinite(sq)]
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\task_engagement.py", line 39, in load_task
+    d = sio.loadmat(os.path.join(xc.XS_DIR, name + '_task.mat'), squeeze_me=True)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 225, in loadmat
+    with _open_file_context(file_name, appendmat) as f:
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 17, in _open_file_context
+    f, opened = _open_file(file_like, appendmat, mode)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 45, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261105_1520_task.mat'
+AnimalRB24_261105_1520 done in 4 s  ERROR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261105_1520_task.mat'
+  small        post n  582 matched  161 | naive +0.089 reg +0.075 matched +0.008 z   1.1 p 0.294
+  all          post n  203 matched  156 | naive +0.228 reg +0.143 matched +0.068 z   2.7 p 0.005
+  large        post n  582 matched  165 | naive +0.079 reg +0.067 matched -0.009 z  -0.9 p 0.383
+  all          pre  n  203 matched  146 | naive +0.176 reg +0.114 matched +0.024 z   0.9 p 0.403
+  quiet        post n   26 matched   23 | naive -0.019 reg +0.103 matched -0.029 z  -0.4 p 0.701
+  quiet        pre  n   26 matched   19 | naive -0.044 reg +0.087 matched -0.027 z  -0.4 p 0.672
+  all          pre  n  992 matched  386 | naive +0.121 reg +0.102 matched +0.071 z   5.6 p 0.005
+  dir_pos      post n  500 matched  164 | naive +0.091 reg +0.073 matched +0.006 z   0.8 p 0.418
+  moving       post n  173 matched  135 | naive +0.265 reg +0.150 matched +0.072 z   2.6 p 0.005
+  small        post n  102 matched   74 | naive +0.260 reg +0.156 matched +0.100 z   2.8 p 0.010
+  large        post n  101 matched   89 | naive +0.196 reg +0.131 matched +0.009 z   0.3 p 0.711
+  quiet        post n  261 matched  215 | naive +0.069 reg +0.085 matched +0.054 z   3.6 p 0.005
+  dir_pos      post n   83 matched   68 | naive +0.192 reg +0.143 matched +0.064 z   1.9 p 0.070
+  dir_neg      post n  664 matched  162 | naive +0.079 reg +0.069 matched -0.006 z  -0.5 p 0.602
+AnimalRB24_261027_1534 done in 42 s
+  dir_neg      post n  120 matched   95 | naive +0.252 reg +0.144 matched +0.036 z   1.4 p 0.189
+AnimalRB24_261105_1549 done in 17 s
+  quiet        pre  n  261 matched  230 | naive +0.070 reg +0.079 matched +0.045 z   3.2 p 0.005
+  all          post n  520 matched   41 | naive +0.010 reg +0.006 matched +0.015 z   1.1 p 0.289
+  all          post n  364 matched  142 | naive +0.008 reg +0.006 matched -0.005 z  -0.5 p 0.657
+  all          pre  n  520 matched   44 | naive +0.002 reg +0.003 matched +0.013 z   0.8 p 0.383
+  quiet        post n  110 matched   27 | naive +0.010 reg +0.019 matched +0.019 z   1.2 p 0.204
+  all          pre  n  364 matched  143 | naive -0.001 reg +0.000 matched +0.008 z   0.6 p 0.537
+  quiet        pre  n  110 matched   38 | naive +0.008 reg +0.011 matched +0.014 z   0.9 p 0.368
+  moving       post n  728 matched  322 | naive +0.168 reg +0.129 matched +0.081 z   6.0 p 0.005
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 39, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261106_1317_task.mat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_saccade.py", line 35, in run
+    mb.get_contrasts(R)                                        # sets R.allon (stimulus / task-square onsets) as the matched analyses do
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\matched_behaviour.py", line 228, in get_contrasts
+    T = load_task(name); sq = np.asarray(T['on_t'], float); sq = sq[np.isfinite(sq)]
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\task_engagement.py", line 39, in load_task
+    d = sio.loadmat(os.path.join(xc.XS_DIR, name + '_task.mat'), squeeze_me=True)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 225, in loadmat
+    with _open_file_context(file_name, appendmat) as f:
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 17, in _open_file_context
+    f, opened = _open_file(file_like, appendmat, mode)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 45, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261106_1317_task.mat'
+AnimalRB24_261106_1317 done in 28 s  ERROR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261106_1317_task.mat'
+  quiet        post n   79 matched   52 | naive +0.017 reg -0.017 matched +0.015 z   1.0 p 0.318
+  moving       post n  379 matched   37 | naive +0.010 reg +0.002 matched +0.022 z   1.4 p 0.164
+  quiet        pre  n   79 matched   65 | naive +0.003 reg -0.004 matched +0.021 z   1.3 p 0.194
+  small        post n  260 matched   41 | naive +0.008 reg +0.005 matched +0.007 z   0.5 p 0.567
+  large        post n  260 matched   40 | naive +0.011 reg +0.007 matched +0.030 z   1.9 p 0.055
+  dir_pos      post n  147 matched   38 | naive +0.014 reg +0.005 matched +0.014 z   1.0 p 0.338
+  moving       post n  284 matched  134 | naive +0.005 reg +0.013 matched +0.002 z   0.1 p 0.950
+  dir_neg      post n  373 matched   41 | naive +0.008 reg +0.007 matched +0.019 z   1.3 p 0.184
+AnimalRB24_261106_1604 done in 16 s
+  small        post n  182 matched  124 | naive +0.002 reg +0.003 matched -0.005 z  -0.3 p 0.761
+  large        post n  182 matched  119 | naive +0.013 reg +0.010 matched +0.006 z   0.5 p 0.587
+  small        post n  496 matched  305 | naive +0.143 reg +0.119 matched +0.071 z   5.6 p 0.005
+  dir_pos      post n   94 matched   64 | naive +0.019 reg +0.014 matched +0.024 z   1.9 p 0.080
+  dir_neg      post n  270 matched  139 | naive +0.004 reg +0.004 matched -0.004 z  -0.4 p 0.741
+AnimalRB24_261106_1529 done in 24 s
+  large        post n  496 matched  316 | naive +0.141 reg +0.115 matched +0.072 z   5.4 p 0.005
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 39, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261109_1506_task.mat'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\lc_in_sc\lc_saccade.py", line 35, in run
+    mb.get_contrasts(R)                                        # sets R.allon (stimulus / task-square onsets) as the matched analyses do
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\matched_behaviour.py", line 228, in get_contrasts
+    T = load_task(name); sq = np.asarray(T['on_t'], float); sq = sq[np.isfinite(sq)]
+  File "c:\Users\rbondarenko\projects\2P_Scripts\axon analysis\cross_session\task_engagement.py", line 39, in load_task
+    d = sio.loadmat(os.path.join(xc.XS_DIR, name + '_task.mat'), squeeze_me=True)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 225, in loadmat
+    with _open_file_context(file_name, appendmat) as f:
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\contextlib.py", line 119, in __enter__
+    return next(self.gen)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 17, in _open_file_context
+    f, opened = _open_file(file_like, appendmat, mode)
+  File "C:\Users\rbondarenko\miniforge3\envs\suite2p_venv\lib\site-packages\scipy\io\matlab\_mio.py", line 45, in _open_file
+    return open(file_like, mode), True
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261109_1506_task.mat'
+AnimalRB24_261109_1506 done in 20 s  ERROR FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\rbondarenko\\2P_cache\\xs_rb24\\AnimalRB24_261109_1506_task.mat'
+  dir_pos      post n  381 matched  297 | naive +0.152 reg +0.135 matched +0.087 z   6.6 p 0.005
+  all          post n  251 matched  199 | naive +0.072 reg +0.072 matched +0.076 z   4.2 p 0.005
+  dir_neg      post n  611 matched  319 | naive +0.136 reg +0.106 matched +0.065 z   5.4 p 0.005
+AnimalRB24_261104_1540 done in 82 s
+  all          pre  n  251 matched  202 | naive +0.040 reg +0.040 matched +0.045 z   2.4 p 0.025
+  all          post n  795 matched  466 | naive +0.037 reg +0.035 matched +0.033 z   2.2 p 0.035
+  quiet        post n   75 matched   66 | naive +0.093 reg +0.089 matched +0.101 z   4.1 p 0.005
+  quiet        pre  n   75 matched   68 | naive +0.048 reg +0.046 matched +0.062 z   2.4 p 0.015
+  moving       post n  175 matched  163 | naive +0.063 reg +0.065 matched +0.073 z   3.7 p 0.005
+  small        post n  126 matched  112 | naive +0.066 reg +0.065 matched +0.078 z   3.6 p 0.005
+  large        post n  125 matched  118 | naive +0.079 reg +0.079 matched +0.088 z   3.9 p 0.005
+  dir_pos      post n   66 matched   59 | naive +0.110 reg +0.108 matched +0.131 z   5.7 p 0.005
+  dir_neg      post n  185 matched  171 | naive +0.059 reg +0.059 matched +0.065 z   3.5 p 0.005
+AnimalRB24_261112_1408 done in 27 s
+  all          pre  n  795 matched  470 | naive +0.022 reg +0.022 matched +0.023 z   1.5 p 0.124
+  quiet        post n  223 matched  200 | naive +0.015 reg +0.013 matched +0.010 z   0.4 p 0.687
+  quiet        pre  n  223 matched  208 | naive -0.002 reg -0.003 matched -0.015 z  -0.7 p 0.488
+  moving       post n  566 matched  432 | naive +0.045 reg +0.044 matched +0.037 z   2.6 p 0.010
+  small        post n  398 matched  369 | naive +0.026 reg +0.026 matched +0.018 z   1.1 p 0.279
+  large        post n  397 matched  361 | naive +0.047 reg +0.045 matched +0.025 z   1.8 p 0.085
+  dir_pos      post n  246 matched  224 | naive +0.057 reg +0.057 matched +0.042 z   2.3 p 0.015
+  dir_neg      post n  549 matched  440 | naive +0.028 reg +0.026 matched +0.012 z   0.9 p 0.378
+AnimalRB24_261111_1626 done in 143 s
+  all          post n 1213 matched 1125 | naive +0.046 reg +0.043 matched +0.035 z   4.2 p 0.005
+  all          pre  n 1213 matched 1111 | naive +0.031 reg +0.030 matched +0.023 z   2.8 p 0.015
+  quiet        post n  283 matched  252 | naive +0.056 reg +0.051 matched +0.045 z   3.4 p 0.005
+  quiet        pre  n  283 matched  256 | naive +0.025 reg +0.027 matched +0.027 z   1.8 p 0.060
+  moving       post n  924 matched  875 | naive +0.043 reg +0.040 matched +0.034 z   4.0 p 0.005
+  small        post n  607 matched  577 | naive +0.047 reg +0.046 matched +0.042 z   4.2 p 0.005
+  large        post n  606 matched  554 | naive +0.045 reg +0.040 matched +0.026 z   2.5 p 0.030
+  dir_pos      post n  316 matched  287 | naive +0.064 reg +0.057 matched +0.049 z   3.9 p 0.005
+  dir_neg      post n  897 matched  845 | naive +0.039 reg +0.038 matched +0.032 z   3.9 p 0.005
+AnimalRB24_261111_1452 done in 580 s
+SACC_DONE
