@@ -1,0 +1,6 @@
+,whisk box,"pad box (""face motion"")",whisker shafts on the arc,eye-region displacement,forepaw motion
+whisk box,1.0,-0.581,0.884,-0.515,0.001
+"pad box (""face motion"")",-0.581,1.0,-0.537,0.813,-0.011
+whisker shafts on the arc,0.884,-0.537,1.0,-0.446,-0.04
+eye-region displacement,-0.515,0.813,-0.446,1.0,-0.035
+forepaw motion,0.001,-0.011,-0.04,-0.035,1.0

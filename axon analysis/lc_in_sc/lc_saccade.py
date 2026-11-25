@@ -41,10 +41,10 @@ def saccade_table(X):
     """onset times, amplitude (deg, 100 ms displacement) and horizontal direction (sign of the azimuth change) of every detected saccade"""
     from scipy.ndimage import median_filter
     tc = np.asarray(X['tcam'], float); ae = np.asarray(X['PupilAzElRaw'], float); bad = np.asarray(X['PupilBad'], float) > 0
-    ts, thr = et.detect_saccades(tc, ae[0], ae[1], bad)
+    ts, thr, t0 = et.detect_saccades(tc, ae[0], ae[1], bad, return_window=True)       # ts = onset, t0 = start of the 100 ms window that crossed the threshold
     fs = 1 / np.median(np.diff(tc)); k = max(1, int(round(0.1 * fs)))
     a = median_filter(np.where(np.isfinite(ae[0]), ae[0], np.nanmedian(ae[0])), 5); e = median_filter(np.where(np.isfinite(ae[1]), ae[1], np.nanmedian(ae[1])), 5)
-    i = np.clip(np.searchsorted(tc, ts), 0, len(tc) - k - 1); da = a[i + k] - a[i]; de = e[i + k] - e[i]
+    i = np.clip(np.searchsorted(tc, t0), 0, len(tc) - k - 1); da = a[i + k] - a[i]; de = e[i + k] - e[i]
     return ts, np.hypot(da, de), np.sign(da), float(thr)
 
 

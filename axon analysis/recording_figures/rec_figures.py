@@ -3,7 +3,7 @@ usage: python rec_figures.py [session ...]      (default: every usable recording
 Output: plots/recording_figures/<animal>_<date>_<time>/<n>_<page>.png + the same pages in <session>.pdf; plots/recording_figures/INDEX.md; all_recordings.pdf (contact copy, 1500 px wide pages)
 
 Pages per recording (same recipes and colours as the summary figures; nothing is pooled across recordings):
-  1 overview       raster + behaviour + ROI x ROI correlation + axon-behaviour cross-correlation + per-ROI sign (Fig 1 / 2 / 9)
+  1 overview       raster + behaviour + ROI x ROI correlation + axon-behaviour cross-correlation (grey = time-shifted behaviour) + per-ROI sign (Fig 1 / 2 / 9)
   2 outlines       FOV with EVERY suite2p ROI outline (accepted by class, rejected grey), accepted ROIs numbered, per-ROI coupling map, ROI table, PCA / distance, tuning (Fig 4 / 3)
   3 events         bouts of face motion / whisking, pupil dilations, locomotion onsets, saccade-like eye movements: SINGLE EVENTS as heatmaps, average + shift null, behaviour, ROI x time, response per event (Fig 3)
   4 stimuli        every stimulus type: SINGLE TRIALS as heatmaps (axon mean, face motion), ROI x time, mean raw / movement removed, behaviour, ROI x trial response (Fig 5 / 10)
@@ -120,8 +120,8 @@ def page1(Rc, F, vmax, extra, ttl):
     task = Rc['meta']['group'].startswith('lick')
     fig, cell, H = frame(Rc, F, extra, ttl, body_mm=96 + 9 + 55 + 8, foot_mm=14)
     g = cell.subgridspec(3, 1, height_ratios=[96 if task else 103, 9, 55], hspace=0.04)
-    fr.traces(fig, g[0], Rc, vmax); fr.corr_panels(fig, g[2], Rc)
-    footer(fig, 'dF/F = BestDFF recipe (Fc = F - 0.5 Fneu, running 10th-percentile baseline +-60 s); signal-like = V3 criterion; correlations on a 0.2 s grid; null = circular shifts; whisking = continuous index (codec-calibrated).\n'
+    fr.traces(fig, g[0], Rc, vmax); fr.corr_panels(fig, g[2], Rc, control='shift')
+    footer(fig, 'dF/F = BestDFF recipe (Fc = F - 0.5 Fneu, running 10th-percentile baseline +-60 s); signal-like = V3 criterion; correlations on a 0.2 s grid; whisking = continuous index (codec-calibrated).  c: grey = the same axon mean against the behaviour shifted by >= 120 s (1000 shifts); d: grey = rejected ROIs.\n'
                 'Behaviour colours: face black, jaw purple, whisking green, pupil magenta, ball brown, licks gold.  Video gaps (10-16 s at block ends) are blank in the behaviour rows.', H)
     return fig
 

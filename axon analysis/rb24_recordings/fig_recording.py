@@ -11,7 +11,7 @@ Page layout (same conventions as the summary figures: signal-like axons blue, no
   e  event-locked dF/F.  Non-task recordings: every stimulus type (blue = raw, teal dashed = after removing face / whisking / ball movement; strip = behaviour z).  Lick-task recordings: spontaneous lick in the
      wait, spontaneous lick in the grey break, hit (square onset and first lick), miss (square onset): raw dF/F + behaviour + lick rate + the movement-matched difference (lick_classes.py)
 """
-import sys, os, pickle, glob, numpy as np
+import sys, os, pickle, glob, zlib, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rb24_common as _rc           # adds the paper_figures folder to sys.path
 from fig_common import *            # style + colours (paper_figures)
@@ -113,7 +113,33 @@ def traces(fig, spec, R, vmax):
 
 
 # ------------------------------------------------------------------ b, c, d: correlations
-def corr_panels(fig, spec, R):
+N_SHIFT, MIN_SHIFT_S = 1000, 120.0
+
+
+def lag_pearson(x, y):
+    """Pearson r of x[t] with y[t + k] for every circular offset k, each over the samples where both are finite (one set of FFTs instead of one corrcoef per offset)"""
+    n = len(x); mx, my = np.isfinite(x), np.isfinite(y)
+    x0 = np.where(mx, x - np.mean(x[mx]), 0.0); y0 = np.where(my, y - np.mean(y[my]), 0.0)
+    cc = lambda a, b: np.fft.irfft(np.conj(np.fft.rfft(a)) * np.fft.rfft(b), n)          # sum_t a[t] b[t + k]
+    N = np.maximum(np.round(cc(mx * 1.0, my * 1.0)), 1); sx, sy = cc(x0, my * 1.0), cc(mx * 1.0, y0)
+    cov = cc(x0, y0) - sx * sy / N; vx = cc(x0 ** 2, my * 1.0) - sx ** 2 / N; vy = cc(mx * 1.0, y0 ** 2) - sy ** 2 / N
+    return cov / np.sqrt(np.maximum(vx * vy, 1e-30))
+
+
+def shift_control(R, b, d):
+    """chance level of panel c: the axon mean against the behaviour circularly shifted by >= MIN_SHIFT_S (N_SHIFT random shifts), same band-pass and lags as the observed curve.
+    -> lo / mid / hi (2.5 / 50 / 97.5 % of the shifted r at every lag), peak95 and p of the observed peak |r| against the highest |r| (over all lags) of every shift.
+    The observed peak of that test is computed exactly like the shifted ones (the drawn blue curve, from state_signal, normalises a little differently: <= 0.04)."""
+    full = lag_pearson(xc.bandpass(R['P'].astype(float)), xc.bandpass(R['beh'][b].astype(float))); n = len(full)
+    lags = np.round(np.asarray(d['lags_s']) / DT).astype(int); sep = int(round(MIN_SHIFT_S / DT)) + int(np.abs(lags).max())        # no lag of the window comes closer than MIN_SHIFT_S
+    rng = np.random.default_rng(zlib.crc32((R['name'] + b).encode()))
+    null = full[(rng.integers(sep, n - sep, N_SHIFT)[:, None] + lags[None, :]) % n]                     # shifts x lags
+    lo, mid, hi = np.percentile(null, [2.5, 50, 97.5], axis=0); peak = np.abs(null).max(1)
+    return dict(lo=lo, mid=mid, hi=hi, peak95=float(np.percentile(peak, 95)), p=float((1 + (peak >= np.abs(full[lags % n]).max()).sum()) / (1 + N_SHIFT)))
+
+
+def corr_panels(fig, spec, R, control='rejected'):
+    """control = the grey of panel c: 'rejected' (mean +- 2 SD of random sets of rejected ROIs) or 'shift' (the same axon mean against time-shifted behaviour)"""
     gs = spec.subgridspec(1, 3, width_ratios=[1.0, 2.15, 1.0], wspace=0.34)
     # b
     a = fig.add_subplot(gs[0]); K = R['corr']; C = K['C']; n = len(C)
@@ -140,19 +166,24 @@ def corr_panels(fig, spec, R):
         if d is None:
             a.text(0.5, 0.5, 'not available' + ('\n(ball not used)' if b == 'loco' else ''), transform=a.transAxes, ha='center', va='center', fontsize=5.4, color=MUTED); a.set_xticks([]); a.set_yticks([]); continue
         lg = d['lags_s']
-        if d.get('r_rej_curves') is not None:
+        null95, p = d['null95'], d['p']
+        if control == 'shift':
+            sc = shift_control(R, b, d); null95, p = sc['peak95'], sc['p']
+            a.fill_between(lg, sc['lo'], sc['hi'], color=C_REJ, alpha=0.35, lw=0); a.plot(lg, sc['mid'], color=C_REJ, lw=0.7)
+        elif d.get('r_rej_curves') is not None:
             Rc = np.asarray(d['r_rej_curves']); m = Rc.mean(0); s = Rc.std(0); a.fill_between(lg, m - 2 * s, m + 2 * s, color=C_REJ, alpha=0.35, lw=0); a.plot(lg, m, color=C_REJ, lw=0.7)
         if d.get('r_noise') is not None: a.plot(lg, d['r_noise'], color=C_NOISE, lw=0.7)
-        a.plot(lg, d['r'], color=C_SIG, lw=1.2); a.axhline(d['null95'], color=MUTED, lw=0.4, ls='--'); a.axhline(0, color=MUTED, lw=0.4); a.axvline(0, color=MUTED, lw=0.4, ls=':')
+        a.plot(lg, d['r'], color=C_SIG, lw=1.2); a.axhline(null95, color=MUTED, lw=0.4, ls='--'); a.axhline(0, color=MUTED, lw=0.4); a.axvline(0, color=MUTED, lw=0.4, ls=':')
         a.plot([d['peak_lag_s']], [d['peak_r']], 'o', ms=2.8, mfc=cmap[b], mec='white', mew=0.4, zorder=5)
         a.set_xlim(-10, 10); a.set_ylim(-0.45, 1.0)
-        a.text(0.97, 0.97, 'peak r %.2f\nat %+.1f s%s' % (d['peak_r'], d['peak_lag_s'], '' if d['p'] < 0.01 else '  (n.s.)'), transform=a.transAxes, fontsize=5.2, ha='right', va='top', color=INK)
+        a.text(0.97, 0.97, 'peak r %.2f\nat %+.1f s%s' % (d['peak_r'], d['peak_lag_s'], '' if p < 0.01 else '  (n.s.)'), transform=a.transAxes, fontsize=5.2, ha='right', va='top', color=INK)
         if j // 3 == 1 or True: a.tick_params(labelsize=5)
         if j % 3: a.tick_params(labelleft=False)
         else: a.set_ylabel('r', fontsize=5.5, labelpad=1)
         if j // 3: a.set_xlabel('lag (s), behaviour later  →', fontsize=5.2, labelpad=1)
     a = fig.add_subplot(sub[1, 2]); a.axis('off')
-    rg = R['state'].get('ridge'); lines = ['blue: axon mean (%d ROIs)' % R['n_pop'], 'amber: noise-like ROIs', 'grey: rejected-ROI sets', '(mean ± 2 SD)', 'dashed: 95% of shift null']
+    grey = ['grey: behaviour shifted', '(95%% of %d shifts' % N_SHIFT, 'at every lag)', 'dashed: 95% of the', 'highest |r| of a shift'] if control == 'shift' else ['grey: rejected-ROI sets', '(mean ± 2 SD)', 'dashed: 95% of shift null']
+    rg = R['state'].get('ridge'); lines = ['blue: axon mean (%d ROIs)' % R['n_pop'], 'amber: noise-like ROIs'] + grey
     if rg and rg.get('sig'):
         rj = [v for v in rg.get('rej', []) if np.isfinite(v)]
         lines += ['', 'ridge R²: %.2f' % rg['sig']['full']] + (['(rejected sets %.2f)' % np.median(rj)] if rj else [])

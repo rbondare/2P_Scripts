@@ -94,7 +94,9 @@ mot_r_thr       = 0.15;   % an ROI is flagged motion-coupled if |r(dFF, motion)|
 corr_max_lag_s   = 3;     % ROI-behaviour correlation: best lag searched within +- this many s
 corr_min_epoch_s = 30;    % epochs (spontaneous, one per stimulus type) with less data than this are not correlated
 sp_beh          = {'PupilArea', 'WhiskIndex', 'LocSpeed'};   % section 10b (spontaneous block): behaviours drawn with the raw traces and correlated
-n_perm          = 200;    % shuffles for the null distributions
+n_perm          = 200;    % shuffles for the null distributions of the motion check, the FOV-wide events and the trial reliability
+n_shift_beh     = 1000;   % circular shifts of the behaviour behind the p-values of the ROI-behaviour correlations (sections 10 and 10b)
+shift_min_beh_s = 120;    % smallest shift (s) of those; an epoch shorter than 4 x this uses a quarter of its own length instead
 n_boot          = 1000;   % bootstrap / permutation draws in sections 12-16
 grp_r_thr       = 0.8;    % ROIs of the selection whose smoothed dF/F correlates above this are one group in sections 12-16 (average linkage)
 whisk_bout_gap_s = 1.5;   % a whisking bout is 'isolated' when whisking was off for this long before its onset
@@ -1381,7 +1383,8 @@ end
 %% 10. Correlation of ROI activity with behaviour
 % Epochs: the spontaneous block and each stimulus type (all its blocks). Behaviour: pupil, whisking, face motion, eyelid, locomotion (if the ball log is usable).
 % 1 s smoothing, 5 Hz. Per ROI and behaviour: r at lag 0, and r at the best lag within +- corr_max_lag_s (positive lag = ROI follows the behaviour).
-% Null: behaviour circularly shifted by >= 30 s (or a quarter of the epoch if shorter); p = rank of |r_best| among the max |r| over lags per shuffle.
+% Null: n_shift_beh circular shifts of the behaviour by >= shift_min_beh_s (or a quarter of the epoch if shorter); p = rank of |r_best| among the max |r| over lags per shift.
+% Shifting the behaviour alone is enough: only the offset between the two traces enters r.
 % Computed for all ROIs (so the check that flat ROIs follow the behaviour too still works); the figure shows sel_roi.
 ep_names = unique(b_type, 'stable');
 if any(strcmp(ep_names, 'spontaneous')); ep_names = [{'spontaneous'}; ep_names(~strcmp(ep_names, 'spontaneous'))]; end
@@ -1410,7 +1413,7 @@ for e = 1:nEp
     ep_ok(e) = true;
     Xe = Xs(:, ix_all);  Xe = (Xe - mean(Xe, 2)) ./ std(Xe, 0, 2);
     Ye = Y5(:, ix_all);
-    shift_min = min(round(30 * fs5), floor(0.25 * n_e));
+    shift_min = min(round(shift_min_beh_s * fs5), floor(0.25 * n_e));
     for si = 1:nBeh
         y = Ye(si, :);
         if mean(isfinite(y)) < 0.7; continue; end
@@ -1418,12 +1421,15 @@ for e = 1:nEp
         obs = xc_lags(Xe, y, seg, lags);
         [~, bi] = max(abs(obs), [], 2);
         coup_r(:, si, e) = obs(sub2ind(size(obs), (1:nROI)', bi));  coup_lag(:, si, e) = lags(bi) / fs5;  coup_r0(:, si, e) = obs(:, lags == 0);
-        nul = zeros(nROI, n_perm);
-        for p = 1:n_perm; nul(:, p) = max(abs(xc_lags(Xe, circshift(y, randi([shift_min, n_e - shift_min])), seg, lags)), [], 2); end
-        coup_p(:, si, e) = (1 + sum(nul >= abs(coup_r(:, si, e)), 2)) / (n_perm + 1);
+        nul = xc_shift_null(Xe, y, randi([shift_min, n_e - shift_min], 1, n_shift_beh), seg, lags);
+        coup_p(:, si, e) = (1 + sum(nul >= abs(coup_r(:, si, e)), 2)) / (n_shift_beh + 1);
     end
     beh_cc(:, :, e) = corrcoef(Ye', 'Rows', 'pairwise');
 end
+cut_ep = find(ep_ok & 0.25 * ep_len < shift_min_beh_s)';
+cut_txt = 'none';
+if ~isempty(cut_ep); cut_txt = strjoin(arrayfun(@(e) sprintf('%s (%.0f s)', ep_names{e}, 0.25 * ep_len(e)), cut_ep, 'UniformOutput', false), ', '); end
+fprintf('\n10 coupling: p from %d circular shifts of the behaviour, smallest shift %g s; epochs too short for that (smallest shift = quarter of the epoch): %s\n', n_shift_beh, shift_min_beh_s, cut_txt);
 chk = addchk(chk, 'coupling: epochs analysed', grade(all(ep_ok), 1), sprintf('%d/%d epochs with >= %g s of data (%s); behaviour: %s', sum(ep_ok), nEp, corr_min_epoch_s, strjoin(ep_names(ep_ok), ', '), strjoin(bn, ', ')));
 nl_ = noise_like & ~bad_F;
 e_sp = find(strcmp(ep_names, sp_name), 1);
@@ -1582,7 +1588,7 @@ else
             ii = find(t5 >= sp_win(k, 1) & t5 <= sp_win(k, 2));
             if numel(ii) > 2 * L + 5; seg(end+1, :) = [numel(ix) + 1, numel(ix) + numel(ii)];  ix = [ix, ii]; end %#ok<AGROW>
         end
-        n_e = numel(ix);  shift_min = min(round(30 * fs5), floor(0.25 * n_e));
+        n_e = numel(ix);  shift_min = min(round(shift_min_beh_s * fs5), floor(0.25 * n_e));
         Xg5 = movmean(grp_mean, round(fs), 2);  Xg5 = Xg5(:, 1:ds_:end);
         U = [mean(Xs(sel_roi, ix), 1); Xg5(:, ix)];  U = (U - mean(U, 2)) ./ std(U, 0, 2);               % row 1 = mean of the selected ROIs, then the ROI groups
         sp_units = [{'mean of selected ROIs'}, grp_lab];  nU = size(U, 1);
@@ -1598,12 +1604,8 @@ else
             obs = xc_lags(U, y, seg, lags);
             [~, bi] = max(abs(obs), [], 2);
             rb(:, b) = obs(sub2ind(size(obs), (1:nU)', bi));  lagb(:, b) = lags(bi)' / fs5;  r0(:, b) = obs(:, lags == 0);
-            nulmax = zeros(nU, n_perm);  ncurve = zeros(nLg, n_perm);
-            for p = 1:n_perm
-                rn = xc_lags(U, circshift(y, randi([shift_min, n_e - shift_min])), seg, lags);
-                nulmax(:, p) = max(abs(rn), [], 2);  ncurve(:, p) = rn(1, :)';
-            end
-            pb(:, b) = (1 + sum(nulmax >= abs(rb(:, b)), 2)) / (n_perm + 1);
+            [nulmax, ncurve] = xc_shift_null(U, y, randi([shift_min, n_e - shift_min], 1, n_shift_beh), seg, lags);
+            pb(:, b) = (1 + sum(nulmax >= abs(rb(:, b)), 2)) / (n_shift_beh + 1);
             xc_obs{b} = obs;  nul_curve{b} = ncurve;
             % partial r at lag 0: the other available behaviours regressed out of the dF/F and of this behaviour
             oth = setdiff(okb, b);
@@ -1611,16 +1613,16 @@ else
                 Zr = [ones(n_e, 1), Yz(oth, :)'];
                 ry = y' - Zr * (Zr \ y');  Rx = U' - Zr * (Zr \ U');
                 rp(:, b) = corr(Rx, ry);
-                npart = zeros(nU, n_perm);
-                for p = 1:n_perm; npart(:, p) = corr(Rx, circshift(ry, randi([shift_min, n_e - shift_min]))); end
-                pp(:, b) = (1 + sum(abs(npart) >= abs(rp(:, b)), 2)) / (n_perm + 1);
+                sh_ = randi([shift_min, n_e - shift_min], 1, n_shift_beh);
+                npart = corr(Rx, ry(mod((0:n_e-1)' - sh_, n_e) + 1));          % column j = ry circularly shifted by sh_(j)
+                pp(:, b) = (1 + sum(abs(npart) >= abs(rp(:, b)), 2)) / (n_shift_beh + 1);
             end
         end
         [Ui, Bi] = ndgrid(1:nU, 1:nSpB);  vv_ = ok_b(Bi(:));  vv_ = vv_(:);
         su_ = sp_units(:);  sn_ = sp_names(:);
         sp_tbl = table(string(su_(Ui(vv_))), string(sn_(Bi(vv_))), r0(vv_), rb(vv_), lagb(vv_), pb(vv_), rp(vv_), pp(vv_), ...
             'VariableNames', {'unit', 'behaviour', 'r_lag0', 'r_best', 'lag_s', 'p_best', 'r_partial_lag0', 'p_partial'});
-        fprintf('\n10b spontaneous activity (%s, %.0f s): correlation with %s; p from %d circular shifts, lag > 0 = dF/F follows the behaviour\n', sp_name, n_e / fs5, strjoin(sp_names(ok_b), ', '), n_perm);
+        fprintf('\n10b spontaneous activity (%s, %.0f s): correlation with %s; p from %d circular shifts (smallest %.0f s), lag > 0 = dF/F follows the behaviour\n', sp_name, n_e / fs5, strjoin(sp_names(ok_b), ', '), n_shift_beh, shift_min / fs5);
         disp(sp_tbl);
 
         fh = newfig('Spontaneous activity: correlations', 18, 12);
@@ -2427,6 +2429,23 @@ for li = 1:numel(lags)
         acc = acc + xa * ya';
     end
     r(:, li) = acc / (n - 1);
+end
+end
+
+function [nul, curve] = xc_shift_null(X, y, shifts, seg, lags)
+% the statistic of xc_lags for y circularly shifted by every value of shifts, with one matrix product per lag instead of one call per shift:
+% nul [rows of X x shifts] = max |r| over the lags;  curve [lags x shifts] = r of the first row of X at every lag
+n = sum(seg(:, 2) - seg(:, 1) + 1);  ne = numel(y);
+Ys = y(mod((0:ne-1)' - shifts(:)', ne) + 1);                    % [samples x shifts], column j = circshift(y, shifts(j))
+nul = zeros(size(X, 1), numel(shifts));  curve = zeros(numel(lags), numel(shifts));
+for li = 1:numel(lags)
+    lg = lags(li);  acc = 0;
+    for s = 1:size(seg, 1)
+        a = seg(s, 1);  b = seg(s, 2);
+        if lg >= 0; acc = acc + X(:, a+lg:b) * Ys(a:b-lg, :); else; acc = acc + X(:, a:b+lg) * Ys(a-lg:b, :); end
+    end
+    r = acc / (n - 1);
+    nul = max(nul, abs(r));  curve(li, :) = r(1, :);
 end
 end
 

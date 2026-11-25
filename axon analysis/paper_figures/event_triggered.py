@@ -112,8 +112,10 @@ def coh_spectrum(P, b, seg_s=120.0, hop_s=60.0, rng=None, shift=False):
     return f, np.abs(Sxy) ** 2 / (Sxx * Syy), ns
 
 
-def detect_saccades(tc, az, el, bad):
-    """saccade onsets from the 50 Hz eye position: displacement over 100 ms of the median-filtered (5 samples) position above max(4 deg, 8 x MAD of that displacement), blink / bad-pupil frames excluded; refractory 0.5 s"""
+def detect_saccades(tc, az, el, bad, return_window=False):
+    """saccade onsets from the 50 Hz eye position: displacement over 100 ms of the median-filtered (5 samples) position above max(4 deg, 8 x MAD of that displacement), blink / bad-pupil frames excluded; refractory 0.5 s
+    onset = first frame in which the eye has moved: the fastest frame-to-frame step inside the 100 ms window that crossed the threshold, walked back while the step stays >= 25 % of that fastest one
+    (until 2026-11-25 the START of that window was returned, ~100 ms before the movement).  return_window=True also returns those window starts: use them to measure amplitude / direction over the window."""
     from scipy.ndimage import median_filter
     fs = 1 / np.median(np.diff(tc)); a = median_filter(np.where(np.isfinite(az), az, np.nanmedian(az)), 5); e = median_filter(np.where(np.isfinite(el), el, np.nanmedian(el)), 5); k = max(1, int(round(0.1 * fs)))
     d = np.hypot(a[k:] - a[:-k], e[k:] - e[:-k]); d = np.concatenate([d, np.zeros(k)]); mad = 1.4826 * np.median(np.abs(d - np.median(d))); thr = max(4.0, np.median(d) + 8 * mad)
@@ -121,7 +123,14 @@ def detect_saccades(tc, az, el, bad):
     cand = np.where((d[1:] >= thr) & (d[:-1] < thr) & ~badm[1:])[0] + 1; keep = []; last = -1e9
     for c in cand:
         if tc[c] - last >= 0.5: keep.append(c); last = tc[c]
-    return tc[np.array(keep, int)] if keep else np.array([]), thr
+    v = np.concatenate([[0.0], np.hypot(np.diff(a), np.diff(e))]); onset = []       # v[j] = movement from frame j-1 to frame j
+    for c in keep:
+        j = c + 1 + int(np.argmax(v[c + 1:c + k + 1])); peak = v[j]
+        while j - 1 > c and v[j - 1] >= 0.25 * peak: j -= 1
+        onset.append(j)
+    ts = tc[np.array(onset, int)] if onset else np.array([])
+    if return_window: return ts, thr, tc[np.array(keep, int)] if keep else np.array([])
+    return ts, thr
 
 
 def analyse(name, st):

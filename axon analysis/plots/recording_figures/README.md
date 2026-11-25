@@ -7,7 +7,7 @@ One folder per usable RB22 / RB23 / RB24 recording (31, the same list as `plots/
 
 | page | content | summary figure |
 |---|---|---|
-| 1 overview | raster of all accepted ROIs + face / whisking / jaw / pupil / ball / licks, ROI x ROI correlation, axon-behaviour cross-correlation with shift null, per-ROI sign | Fig 1, 2, 9 |
+| 1 overview | raster of all accepted ROIs + face / whisking / jaw / pupil / ball / licks, ROI x ROI correlation, axon-behaviour cross-correlation against time-shifted behaviour (panel c, changed 2026-11-25: grey = 95% of 1000 shifts of >= 120 s at every lag, dashed = 95% of the highest \|r\| of a shift; before, grey was random sets of rejected ROIs), per-ROI sign (panel d, grey = rejected ROIs) | Fig 1, 2, 9 |
 | 2 outlines | FOV with **every suite2p ROI outline** (accepted: blue signal-like, amber noise-like, purple Fc <= 0; other ROIs thin grey), max projection with the accepted ROIs numbered, ROIs coloured by their coupling with face motion, ROI table (r with face / whisking / pupil, class), r vs distance, PCA, tuning curves | Fig 3 (tuning), 4, 12 |
 | 3 events | face-motion bouts, whisking bouts, pupil dilations, locomotion onsets (ball), saccade-like eye movements: **every single event as a heatmap**, the behaviour that defines it (heatmap), mean +- SEM with circular-shift null, all behaviours, ROI x time average, response per event vs time in the recording | Fig 3 |
 | 4 stimuli | each stimulus type present (flash, full-field flash, bar, expanding / receding loom, square): **every single trial as a heatmap** (axon mean) and the same trials of face motion, ROI x time, mean raw / movement removed, behaviour, ROI x trial response matrix, trial-by-trial scatter of axon response vs evoked behaviour | Fig 5, 10 |
