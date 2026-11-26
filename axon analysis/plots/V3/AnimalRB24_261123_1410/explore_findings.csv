@@ -1,0 +1,85 @@
+analysis,statistic,value,ci_or_p,n
+"13c dose-response, ROI 7,11,32,46","extra dF/F of a flash at equal whisking",-0.18,"[-0.67, 0.41]",58
+"13c dose-response, ROI 7,11,32,46","extra dF/F of a looming trial at equal whisking",-0.244,"[-0.59, 0.16]",58
+"13c dose-response, ROI 6,26,41","extra dF/F of a flash at equal whisking",-0.445,"[-0.82, -0.11]",58
+"13c dose-response, ROI 6,26,41","extra dF/F of a looming trial at equal whisking",-0.381,"[-0.76, -0.02]",58
+"13c dose-response, ROI 5,36","extra dF/F of a flash at equal whisking",-0.404,"[-0.84, 0.04]",58
+"13c dose-response, ROI 5,36","extra dF/F of a looming trial at equal whisking",-0.267,"[-0.73, 0.13]",58
+"13c dose-response, ROI 8","extra dF/F of a flash at equal whisking",-0.319,"[-0.84, 0.11]",58
+"13c dose-response, ROI 8","extra dF/F of a looming trial at equal whisking",-0.509,"[-0.96, -0.13]",58
+"13c dose-response, ROI 13","extra dF/F of a flash at equal whisking",-0.0835,"[-0.44, 0.38]",58
+"13c dose-response, ROI 13","extra dF/F of a looming trial at equal whisking",-0.259,"[-0.54, 0.05]",58
+"13c dose-response, ROI 17","extra dF/F of a flash at equal whisking",-0.237,"[-0.64, 0.13]",58
+"13c dose-response, ROI 17","extra dF/F of a looming trial at equal whisking",-0.202,"[-0.60, 0.18]",58
+"13c dose-response, ROI 23","extra dF/F of a flash at equal whisking",-0.823,"[-1.87, 0.08]",58
+"13c dose-response, ROI 23","extra dF/F of a looming trial at equal whisking",-0.374,"[-1.43, 0.41]",58
+"13c dose-response, ROI 24","extra dF/F of a flash at equal whisking",-0.696,"[-1.18, -0.27]",58
+"13c dose-response, ROI 24","extra dF/F of a looming trial at equal whisking",-0.753,"[-1.16, -0.39]",58
+"13c dose-response, ROI 25","extra dF/F of a flash at equal whisking",0.0479,"[-0.33, 0.54]",58
+"13c dose-response, ROI 25","extra dF/F of a looming trial at equal whisking",0.271,"[-0.16, 0.75]",58
+"13c dose-response, ROI 27","extra dF/F of a flash at equal whisking",-0.3,"[-0.59, 0.02]",58
+"13c dose-response, ROI 27","extra dF/F of a looming trial at equal whisking",-0.315,"[-0.81, 0.01]",58
+"13c dose-response, ROI 28","extra dF/F of a flash at equal whisking",-0.339,"[-0.71, 0.10]",58
+"13c dose-response, ROI 28","extra dF/F of a looming trial at equal whisking",-0.106,"[-0.48, 0.33]",58
+"13c dose-response, ROI 29","extra dF/F of a flash at equal whisking",-0.12,"[-0.56, 0.26]",58
+"13c dose-response, ROI 29","extra dF/F of a looming trial at equal whisking",-0.0284,"[-0.42, 0.32]",58
+"13c dose-response, ROI 30","extra dF/F of a flash at equal whisking",-0.241,"[-0.63, 0.23]",58
+"13c dose-response, ROI 30","extra dF/F of a looming trial at equal whisking",-0.24,"[-0.51, 0.08]",58
+"13c dose-response, ROI 40","extra dF/F of a flash at equal whisking",-0.336,"[-0.79, 0.02]",58
+"13c dose-response, ROI 40","extra dF/F of a looming trial at equal whisking",-0.339,"[-0.68, -0.03]",58
+"13c dose-response, ROI 43","extra dF/F of a flash at equal whisking",-0.139,"[-0.45, 0.21]",58
+"13c dose-response, ROI 43","extra dF/F of a looming trial at equal whisking",-0.0489,"[-0.36, 0.28]",58
+"13c flash trials without detectable whisking, ROI 7,11,32,46","mean peak dF/F vs quiet-time reference",0.642,"ref 0.58+-0.42, rank-sum p=0.54",12
+"13c flash trials without detectable whisking, ROI 6,26,41","mean peak dF/F vs quiet-time reference",0.761,"ref 0.17+-0.51, rank-sum p=0.0028",12
+"13c looming trials without detectable whisking, ROI 7,11,32,46","mean peak dF/F vs quiet-time reference",0.728,"ref 0.58+-0.42, rank-sum p=0.29",15
+"13c looming trials without detectable whisking, ROI 6,26,41","mean peak dF/F vs quiet-time reference",0.785,"ref 0.17+-0.51, rank-sum p=0.00032",15
+"13b latency ROI - whisking, spontaneous bout","median lag (s)",-0.0434,"[-0.32, 0.27]",10
+"13b latency ROI - whisking, looming","median lag (s)",0.0678,"[-0.02, 0.25]",7
+"13d encoding model, ROI 7,11,32,46","held-out R2 gain from stimulus kernels, looming blocks",-0.00268,"null -0.008+-0.004, p=0.10",5
+"13d encoding model, ROI 7,11,32,46","held-out R2 gain from stimulus kernels, flash blocks",-2.63,"null +0.231+-0.693, p=1.00",1
+"13d encoding model, ROI 6,26,41","held-out R2 gain from stimulus kernels, looming blocks",-0.0125,"null -0.004+-0.013, p=0.76",5
+"13d encoding model, ROI 6,26,41","held-out R2 gain from stimulus kernels, flash blocks",0.959,"null +0.402+-1.284, p=0.33",1
+"13d encoding model, ROI 5,36","held-out R2 gain from stimulus kernels, looming blocks",0.00351,"null -0.006+-0.004, p=0.05",5
+"13d encoding model, ROI 5,36","held-out R2 gain from stimulus kernels, flash blocks",1.21,"null +0.076+-0.230, p=0.05",1
+"13d encoding model, ROI 8","held-out R2 gain from stimulus kernels, looming blocks",-0.00061,"null -0.010+-0.008, p=0.10",5
+"13d encoding model, ROI 8","held-out R2 gain from stimulus kernels, flash blocks",-1.13,"null +0.021+-0.371, p=1.00",1
+"13d encoding model, ROI 13","held-out R2 gain from stimulus kernels, looming blocks",-0.00343,"null -0.004+-0.003, p=0.48",5
+"13d encoding model, ROI 13","held-out R2 gain from stimulus kernels, flash blocks",-0.243,"null +0.014+-0.150, p=0.95",1
+"13d encoding model, ROI 17","held-out R2 gain from stimulus kernels, looming blocks",-0.00591,"null -0.005+-0.004, p=0.57",5
+"13d encoding model, ROI 17","held-out R2 gain from stimulus kernels, flash blocks",-0.0948,"null -0.003+-0.022, p=1.00",1
+"13d encoding model, ROI 23","held-out R2 gain from stimulus kernels, looming blocks",0.015,"null -0.008+-0.008, p=0.05",5
+"13d encoding model, ROI 23","held-out R2 gain from stimulus kernels, flash blocks",-1.14,"null -0.036+-0.113, p=1.00",1
+"13d encoding model, ROI 24","held-out R2 gain from stimulus kernels, looming blocks",0.00377,"null -0.003+-0.007, p=0.10",5
+"13d encoding model, ROI 24","held-out R2 gain from stimulus kernels, flash blocks",-1.41,"null +0.133+-0.464, p=1.00",1
+"13d encoding model, ROI 25","held-out R2 gain from stimulus kernels, looming blocks",-0.0112,"null -0.003+-0.005, p=0.95",5
+"13d encoding model, ROI 25","held-out R2 gain from stimulus kernels, flash blocks",0.56,"null +0.057+-0.223, p=0.05",1
+"13d encoding model, ROI 27","held-out R2 gain from stimulus kernels, looming blocks",0.00221,"null -0.002+-0.003, p=0.10",5
+"13d encoding model, ROI 27","held-out R2 gain from stimulus kernels, flash blocks",0.755,"null +0.014+-0.196, p=0.05",1
+"13d encoding model, ROI 28","held-out R2 gain from stimulus kernels, looming blocks",-0.00564,"null -0.004+-0.006, p=0.57",5
+"13d encoding model, ROI 28","held-out R2 gain from stimulus kernels, flash blocks",0.913,"null +0.150+-0.464, p=0.14",1
+"13d encoding model, ROI 29","held-out R2 gain from stimulus kernels, looming blocks",-0.00162,"null -0.003+-0.002, p=0.19",5
+"13d encoding model, ROI 29","held-out R2 gain from stimulus kernels, flash blocks",-0.122,"null -0.005+-0.044, p=0.95",1
+"13d encoding model, ROI 30","held-out R2 gain from stimulus kernels, looming blocks",0.00176,"null -0.004+-0.003, p=0.05",5
+"13d encoding model, ROI 30","held-out R2 gain from stimulus kernels, flash blocks",-1.28,"null +0.090+-0.296, p=1.00",1
+"13d encoding model, ROI 40","held-out R2 gain from stimulus kernels, looming blocks",-0.00547,"null -0.005+-0.004, p=0.43",5
+"13d encoding model, ROI 40","held-out R2 gain from stimulus kernels, flash blocks",-0.146,"null +0.028+-0.092, p=1.00",1
+"13d encoding model, ROI 43","held-out R2 gain from stimulus kernels, looming blocks",-0.00751,"null -0.003+-0.004, p=0.90",5
+"13d encoding model, ROI 43","held-out R2 gain from stimulus kernels, flash blocks",0.04,"null +0.100+-0.227, p=0.57",1
+"14b flash kinetics, dF/F bundle","onset latency (s) / 10-90% rise (s)",NaN,"rise 0.40 s [0.36, 1.90]",15
+"14b flash kinetics, dF/F other selected","onset latency (s) / 10-90% rise (s)",NaN,"rise NaN s [0.30, 1.56]",15
+"14b flash kinetics, dF/F flat ROIs","onset latency (s) / 10-90% rise (s)",NaN,"rise 0.12 s [0.07, 1.73]",15
+"14b flash kinetics, F bundle","onset latency (s) / 10-90% rise (s)",1.81,"rise 1.82 s [0.36, 1.82]",15
+"14b flash kinetics, Fneu bundle","onset latency (s) / 10-90% rise (s)",0.21,"rise 0.22 s [0.08, 0.38]",15
+"14b flash kinetics, F flat ROIs","onset latency (s) / 10-90% rise (s)",NaN,"rise NaN s [0.10, 1.68]",15
+"14b flash kinetics, whisking","onset latency (s) / 10-90% rise (s)",1.51,"rise 0.42 s [0.08, 1.82]",15
+"14b flash kinetics, face motion","onset latency (s) / 10-90% rise (s)",NaN,"rise 0.26 s [0.03, 1.06]",15
+"14b flash kinetics, pupil (inverted)","onset latency (s) / 10-90% rise (s)",0.35,"rise 0.50 s [0.48, 0.54]",15
+"14b flash kinetics, nose speed (DLC)","onset latency (s) / 10-90% rise (s)",NaN,"rise NaN s [NaN, NaN]",15
+"14b flash kinetics, pinna speed (DLC)","onset latency (s) / 10-90% rise (s)",NaN,"rise NaN s [0.03, 1.28]",15
+"14b flash kinetics, whisker follicle speed (DLC)","onset latency (s) / 10-90% rise (s)",NaN,"rise NaN s [0.02, 1.86]",15
+"14b flash kinetics, rigid shift","onset latency (s) / 10-90% rise (s)",NaN,"rise NaN s [0.42, 0.88]",15
+"14c flash change vs baseline, F","slope of change in counts against baseline counts",0.0202,"[-0.00, 0.04]",50
+"14c flash change vs baseline, Fneu","slope of change in counts against baseline counts",0.0014,"[-0.01, 0.01]",50
+"14d flash response by evoked whisking, bundle","dF/F low vs high whisking flashes",0.11,"lo 0.08+-0.06 hi 0.19+-0.11, rho 0.37",15
+"14d flash response by evoked whisking, other selected","dF/F low vs high whisking flashes",0.000113,"lo 0.10+-0.06 hi 0.10+-0.06, rho 0.07",15
+"14d flash response by evoked whisking, flat ROIs","dF/F low vs high whisking flashes",0.033,"lo 0.06+-0.03 hi 0.09+-0.04, rho 0.26",15

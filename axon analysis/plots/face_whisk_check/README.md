@@ -154,3 +154,23 @@ So in these recordings the axons go up with the face box and down with the whisk
 - Code: `axon analysis/face_whisk_check/face_whisk_check.py` (commands `survey`, `rest`, `rest-summary`, `maps`, `scan`; usage at the top of the file). Run in the `dlc-tf` environment.
 - Here: `box_survey.csv`, `rest_test.csv`, `scan_*.csv/.png`, `maps_*.png`. Per-frame caches: `C:\Users\rbondarenko\2P_cache\face_whisk_check`.
 - Sections 2, 3c, the export check, the noise regression, the ball check and the frame strip came from one-off scripts that are not kept in the repo.
+
+## 8. Blind rating test (RB22_261027_1138, 32 different clips, 4 repeated)
+
+Definitions used by the rater: **whisking** = active back-and-forth sweeping of the whiskers, including pad skin that moves because of it. **Face movement** = nose and jaw movements, not the whisker pad.
+
+| finding | numbers (rank correlation: 1 = same order, 0 = no relation) |
+|---|---|
+| Current "face motion" box (pad) does not measure the face score | -0.05 |
+| Current whisking index follows the whisker score moderately | 0.52 (95% interval 0.15 to 0.78) |
+| The on level is too high for this definition | of 23 clips scored 2-3 the code called 9 off; a level near 1.24 instead of 1.76 gives 3 errors instead of 11 (fitted to these clips) |
+| A level near 1.24 would change much of the session | share of time called whisking 46% -> 76%; resting index is about 1.2 |
+| Lower whisker fans do not follow the whisker score better than the current box | front-lower 0.20, under chin 0.42, current box 0.53 |
+| No box of motion energy follows the face score positively | nose box 0.12, jaw box -0.56 |
+| Tracked nose-tip movement relative to the head does | 0.58 (0.30 to 0.76) |
+
+Cautions: one recording; many regions and measures were tried on the same clips, so the best ones look better than they are; the repeated clips got the same score in 2 of 4 cases (largest difference 1); eye-region (head) movement alone follows the whisker score at 0.68, so part of every whisker correlation is general activity.
+
+Files: `rating_AnimalRB22_261027_1138.txt/.png/.csv` (`rating_test.py score`), `regions_*` (`region_test.py`), `nose_track_*.csv` (`nose_track_test.py`). Ratings: `C:\Users\rbondarenko\DLC\rating_AnimalRB22_261027_1138\my_ratings_2026-11-25.csv`.
+
+![regions](regions_map_AnimalRB22_261027_1138.png)

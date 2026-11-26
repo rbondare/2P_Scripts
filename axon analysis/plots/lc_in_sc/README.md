@@ -27,16 +27,29 @@ Code: `axon analysis/lc_in_sc/` (`make_all.py` rebuilds; each `lc_*.py` caches p
 * **Expanding vs receding**: behaviour-matched difference -0.002 [-0.038, 0.040] (4 pooled recordings): no shape specificity (matched flash +0.01, expanding +0.037, receding +0.034).
 * Flagged earlier idea dropped: comparing "quiet" trials with quiet pseudo-onsets is biased (conditioning on behaviour <= median selects falling-behaviour windows in the null); replaced by the regression residual.
 
-## C  Saccade-like eye movements (behaviour-matched; `lc_saccade.py`)
-Saccade = eye displacement > 4 deg in 100 ms (detection-limited, 100-1300 per recording). Every saccade window (0-1.6 s after onset) is paired with control windows of the same recording that have the same face motion, whisking, ball speed and
-pre-window pupil state and contain no saccade / stimulus (Hungarian matching, caliper 0.5 SD; null = all events circularly shifted; effect in SD of the axon mean).
-* **Default matching**: +0.227 SD [0.133, 0.329] (21 clean unflagged recordings, 3 animals), positive in 20 of 21; 78 % of the saccades find a match. The window BEFORE the saccade is also elevated (+0.153 [0.080, 0.232], 19 / 21), post - pre = +0.074 [0.037, 0.108]:
+## C  Saccade-like eye movements (behaviour-matched; `lc_saccade.py`, `lc_saccade_resid.py`, `lc_fig_C2.py`)
+**Re-run 2026-11-25** with corrected onsets (`detect_saccades` returned times ~100 ms early); previous caches and figure C: `C:\Users\rbondarenko\2P_cache\backup_sacc_20261125`.
+**Detector check** (experimenter, blind, one recording: RB24 11-05 1423): 47 / 48 detected events are real saccades in short clips and 36 / 37 in continuous video; onset matches the hand mark (median 0 ms); it finds 36 of 48 marked saccades (75 %; misses = below ~4 deg, or within 0.5 s of a detected one).
+Other recordings are not checked.
+
+Saccade = eye displacement > 4 deg in 100 ms (100-1600 per recording). Every saccade window (0-1.6 s after onset) is paired with control windows of the same recording that have the same face motion, whisking, ball speed and
+pre-window pupil state and contain no detected saccade / stimulus (Hungarian matching, caliper 0.5 SD; null = all events circularly shifted; effect in SD of the axon mean).
+* **Default matching**: +0.231 SD [0.137, 0.334] (21 clean unflagged recordings, 3 animals), positive in 20 of 21; 76 % of the saccades find a match. The window BEFORE the saccade is also elevated (+0.151 [0.076, 0.235], 19 / 21), post - pre = +0.080 [0.037, 0.118]:
   most of it is a state around the saccade, a smaller part follows it.
-* **Stricter matching**: also matching the pupil inside the window and within-window dynamics: +0.187 [0.082, 0.316] (18 / 21, 64 % matched). **Brain shift is larger in saccade windows than in controls** in about two thirds of the recordings (0.1-0.77 SD of the shift,
-  `lc_saccade_shift.py`; RB24 1630 +0.77, 1549 +0.65, RB23 1747 +0.69, none in 1540 / 1506 / 1520); matching on the shift as well: +0.167 [0.097, 0.237] (18 / 21, 61 % matched), window before +0.084 [0.016, 0.148]: the part that survives is mostly AFTER the saccade.
-* **By type**: small and large saccades, both horizontal directions, give the same effect (0.20-0.25); saccades during quiet face / whisking (below the session median) +0.121 [-0.019, 0.269] (14 / 19 positive, few events, not distinguishable from 0 nor from the other strata).
-* Reading: LC axon activity in the SC is higher around saccades than the measured behaviour and brain motion predict, with a post-saccadic component that survives all the controls tried. Not excluded: unmeasured arousal (e.g. head / body movement not in the face-pad ROI), axial motion,
-  eye-tracking errors that correlate with pupil size. Needs saccade detection that is independent of pupil size (eye-camera corneal reflex or a second tracker) before it is called a saccade signal.
+* **Stricter matching**: also matching the pupil inside the window and within-window dynamics: +0.196 [0.097, 0.324] (18 / 21, 62 % matched). **Brain shift is larger in saccade windows than in controls** in 19 of 31 recordings (up to 0.76 SD of the shift,
+  `lc_saccade_shift.py`); matching on the shift as well: +0.190 [0.108, 0.277] (19 / 21, 62 % matched), window before +0.091 [0.030, 0.151].
+* **By type**: small and large saccades, both horizontal directions, give the same effect (0.21-0.23); saccades during quiet face / whisking (below the session median) +0.108 [-0.006, 0.240] (13 / 19 positive, few events, not distinguishable from 0 nor from the other strata).
+* **Time course** (`C2_saccade_timecourse.png`, 0.2 s bins): a slow elevation builds over ~1.5 s before onset, then a quicker rise at onset, largest ~0.4 s after it. The matched controls still leave face motion higher right at onset (+0.14 z).
+* **Behaviour time course regressed out as well** (face, whisking, ball, pupil, brain shift at lags -2..+2 s; ridge; R2 median 0.45; same pairs): left over before +0.043 [-0.005, 0.090], after +0.112 [0.043, 0.181] (17 / 21);
+  change across onset (+0.2..+0.6 minus -0.6..-0.2 s) +0.085 [0.037, 0.123] (20 / 21; RB22 +0.05, RB23 +0.12, RB24 +0.09), against +0.027 [0.001, 0.057] for the same-length change just before; onset-specific part +0.059 [0.007, 0.101] (17 / 21).
+  **Exploratory**: these windows were chosen after seeing the time course.
+* **Body movement** (`lc_body_motion.py`: frame-to-frame change of the body video, eye masked; `lc_saccade_body.py`, `C3_saccade_body_movement.png`; tests fixed before the body data were looked at):
+  * The body does move with saccades: a short pause just before, movement resuming after (whole frame, rise across onset +0.115 z [0.040, 0.190], 18 / 21; mainly chest / forelimb and ball surface), and a one-frame jump in ear and neck at onset (not checked by eye).
+  * Adding body-region motion and 30 motion-SVD components to the regression (held-out predictions): rise across onset +0.085 -> +0.052 [0.022, 0.076] (19 / 21, all 3 mice); onset-specific part +0.061 -> +0.026 [-0.006, 0.060].
+  * Saccades of the stillest third (whole-frame motion flat across onset, +0.009 z): axon rise +0.109 [0.024, 0.199] measured, +0.055 [0.004, 0.129] after regression; same as in the most-moving third (+0.101 measured). Per mouse (measured) RB22 +0.16, RB23 +0.02, RB24 +0.14.
+  * **Calibration failed**: at movement bursts without a saccade the regression removes only part of the axon rise (+0.35 -> +0.21 [-0.02, 0.53]), so a left-over after regression is not proof of a non-movement signal.
+* Reading: LC axon activity is higher around saccades; much of it goes with movement. A small rise at onset (~0.05-0.1 SD) is not explained by visible body movement (it persists in still saccades), but it is weak in one mouse and cannot be separated from movement the camera does not see
+  (e.g. isometric neck force under head fixation). **Not enough to claim a saccade-specific response.** 0.2 s bins and the calcium indicator cannot tell activity just before onset from just after. Acar & Smith (J Neurosci 2026, monkey LC spikes) saw saccade-locked LC activity only for task-relevant saccades, none of which exist here.
 
 ## D  Heterogeneity
 * **Independent units** (axon_groups, residual correlation after PC1, footprints <= 5 um): accepted ROIs -> units, median ratio 0.52 over 17 recordings. The ratio depends on ROI density: recordings with >= 50 accepted ROIs (56-122 ROIs) give 14-31 units (1423 63 -> 20, 1520 85 -> 25, 1540 122 -> 31, 1651 103 -> 31),

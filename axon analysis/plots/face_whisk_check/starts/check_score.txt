@@ -1,0 +1,19 @@
+84 of 84 clips answered
+repeated clips: same answer on 2 of 4
+
+MOVEMENT STARTS (the events the axon analysis would use)
+                      still whiskers     nose    mouth      paw     head   unsure  marked already moving | right
+RB24_261021_1630          0        8        0        1        0        0        1                      0 | 8 of 9  PASS   (what moves, ignoring the mark: 8 of 9)
+RB24_261027_1456          0       10        0        0        0        0        0                      0 | 10 of 10  PASS   (what moves, ignoring the mark: 10 of 10)
+RB24_261105_1549          0        9        0        0        0        1        0                      0 | 9 of 10  PASS   (what moves, ignoring the mark: 9 of 10)
+RB24_261023_1538          0       10        0        0        0        0        0                      0 | 10 of 10  PASS   (what moves, ignoring the mark: 10 of 10)
+RB22_261023_1314          0        6        2        1        0        1        0                      0 | 8 of 10  PASS   (what moves, ignoring the mark: 8 of 10)
+all together              0       43        2        2        0        2        1                      0 | 45 of 49  PASS   (what moves, ignoring the mark: 45 of 49)
+
+QUIET clips (right = still): 5 of 15  FAIL
+   your answers: nose 9, still 5, head 1
+
+CHEWING clips (right = mouth or paw / grooming): 13 of 15  PASS
+   your answers: paw 11, mouth 2, whiskers 2
+
+Clips were picked by what the rule called them: this says how often the rule is right when it makes a call, not how many starts it misses.

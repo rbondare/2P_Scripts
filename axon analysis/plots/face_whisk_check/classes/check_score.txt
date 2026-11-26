@@ -1,0 +1,45 @@
+84 of 84 clips answered
+repeated clips: same answer on 3 of 4
+
+== both recordings   (rows: the rule, columns: your answer)
+                 quiet    twitch  whisking     other      nose    unsure    right (of those you could tell)
+quiet               16         1         0         0         3         0    16 of 20  PASS
+  quiet with 3 nose-movement clips: counted as wrong (line above) 16 of 20  PASS; left out 16 of 17  PASS
+twitch               1         6         1         0        12         0    6 of 20  FAIL
+whisking             0         0        14         1         5         0    14 of 20  FAIL
+other                0         0        10         9         1         0    9 of 20  FAIL
+  you saw "quiet" in 1 clips the rule put elsewhere (twitch 1)
+  you saw "twitch" in 1 clips the rule put elsewhere (quiet 1)
+  you saw "active whisking" in 11 clips the rule put elsewhere (other 10, twitch 1)
+  you saw "chewing / grooming / pawing" in 1 clips the rule put elsewhere (whisking 1)
+  you saw "nose movement, no whisking" in 21 clips the rule put elsewhere (twitch 12, whisking 5, quiet 3, other 1)
+
+== RB22_261027_1138   (rows: the rule, columns: your answer)
+                 quiet    twitch  whisking     other      nose    unsure    right (of those you could tell)
+quiet                7         1         0         0         2         0    7 of 10  FAIL
+  quiet with 2 nose-movement clips: counted as wrong (line above) 7 of 10  FAIL; left out 7 of 8  PASS
+  -> pass or fail depends on whether nose movement may be part of "quiet": your call
+twitch               0         2         0         0         8         0    2 of 10  FAIL
+whisking             0         0         5         0         5         0    5 of 10  FAIL
+other                0         0         6         3         1         0    3 of 10  FAIL
+  you saw "twitch" in 1 clips the rule put elsewhere (quiet 1)
+  you saw "active whisking" in 6 clips the rule put elsewhere (other 6)
+  you saw "nose movement, no whisking" in 16 clips the rule put elsewhere (twitch 8, whisking 5, quiet 2, other 1)
+
+== RB24_261105_1549   (rows: the rule, columns: your answer)
+                 quiet    twitch  whisking     other      nose    unsure    right (of those you could tell)
+quiet                9         0         0         0         1         0    9 of 10  PASS
+  quiet with 1 nose-movement clips: counted as wrong (line above) 9 of 10  PASS; left out 9 of 9  PASS
+twitch               1         4         1         0         4         0    4 of 10  FAIL
+whisking             0         0         9         1         0         0    9 of 10  PASS
+other                0         0         4         6         0         0    6 of 10  FAIL
+  you saw "quiet" in 1 clips the rule put elsewhere (twitch 1)
+  you saw "active whisking" in 5 clips the rule put elsewhere (other 4, twitch 1)
+  you saw "chewing / grooming / pawing" in 1 clips the rule put elsewhere (whisking 1)
+  you saw "nose movement, no whisking" in 5 clips the rule put elsewhere (twitch 4, quiet 1)
+
+chewing / grooming / pawing clips by what triggered the rule:
+  jaw        19 clips, you agreed on  8   chewing 7, licking 1
+  jaw+paw     1 clips, you agreed on  1   grooming 1
+
+Pass mark: 8 of 10 per class.  Clips were chosen per rule class, so these shares say how often the rule is right when it makes a call, not how much it misses overall.

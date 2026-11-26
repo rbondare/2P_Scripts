@@ -54,6 +54,8 @@ class Session:
     def __init__(self, name):
         self.name = name
         d = os.path.join(ROOT, name.split('_')[0], name)
+        if not os.path.isdir(d):                                # a few recordings (e.g. RB24_261021_1630) live in ...\Camera
+            d = os.path.join(os.path.dirname(ROOT), 'Camera', name)
         self.video = glob.glob(os.path.join(d, '*.mp4'))[0]
         t = pd.read_csv(os.path.join(d, 'whisker_results', name + '_whisker.csv'))
         info = json.load(open(os.path.join(d, 'whisker_results', name + '_whisker.json')))

@@ -1,0 +1,4 @@
+session,minutes,lick_sensor,jaw_tracked,percent_moving,percent_other,percent_quiet,twitch_onsets,whisking_onsets,other_onsets,other_onsets_from_rest,quiet_periods
+AnimalRB22_261027_1138,57.8,0.0,1.0,89.0,2.6,11.1,53.0,30.0,67.0,1.0,36.0
+AnimalRB24_261105_1423,53.0,1.0,1.0,90.0,52.0,9.7,12.0,3.0,914.0,89.0,14.0
+AnimalRB24_261105_1549,19.7,0.0,1.0,62.0,4.9,37.7,56.0,30.0,29.0,1.0,53.0

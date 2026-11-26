@@ -1,0 +1,40 @@
+AnimalRB22_261027_1138: 36 of 36 clips scored (0 "cannot judge" or empty)
+your repeatability (4 clips shown twice): same score on 2 (whiskers), 2 (snout); largest difference 1 / 1
+
+rank agreement (Spearman rho, 95% bootstrap interval), 32 different clips
+  your WHISKER score   vs whisking index  +0.52  [+0.15, +0.78]
+  your WHISKER score   vs snout trace     +0.47  [+0.14, +0.71]
+  your SNOUT score     vs whisking index  -0.52  [-0.78, -0.21]
+  your SNOUT score     vs snout trace     -0.05  [-0.39, +0.28]
+  your WHISKER score   vs box: whole front fan, incl. below the nose    +0.53  [+0.16, +0.78]
+  your WHISKER score   vs box: below the snout (jaw + lower whiskers)   +0.40  [+0.03, +0.72]
+
+trace values by your score (median, lowest - highest)
+  whisk    score 0: n= 4  whisking index 1.18 (1.14 - 1.22)
+  whisk    score 1: n= 5  whisking index 1.23 (1.16 - 2.42)
+  whisk    score 2: n=13  whisking index 1.52 (1.21 - 3.60)
+  whisk    score 3: n=10  whisking index 1.94 (1.51 - 2.51)
+  snout    score 0: n=11  snout trace 2.40 (0.66 - 2.97)
+  snout    score 1: n= 9  snout trace 2.18 (0.82 - 2.59)
+  snout    score 2: n= 9  snout trace 2.33 (1.66 - 3.16)
+  snout    score 3: n= 3  snout trace 2.20 (2.19 - 2.37)
+
+on / off definitions
+  "whisking" = your score >= 1 (28 of 32 clips): current rule wrong on 12 (12 missed, 0 false); best cut on the clip-mean index 1.23 -> 3 wrong
+  "whisking" = your score >= 2 (23 of 32 clips): current rule wrong on 11 (9 missed, 2 false); best cut on the clip-mean index 1.24 -> 3 wrong
+  "snout moving" = your score >= 1 (21 of 32): best cut on the snout trace 2.03 -> 12 wrong, balanced accuracy 0.56
+  "snout moving" = your score >= 2 (11 of 32): best cut on the snout trace 2.03 -> 16 wrong, balanced accuracy 0.58
+  rest: you scored 1 clips as rest (both 0); the code calls 16 clips "not whisking"; of those, you saw whiskers moving in 12 and the snout moving in 14
+
+The cuts are fitted to these clips, so their error counts are optimistic; check them on new clips before using them.
+
+clips to look at again (current whisking rule disagrees with score >= 2 or score = 0)
+  clip_25: you whiskers 2 snout 1 | index 1.33 (off) snout trace 2.46 | at 1824 s
+  clip_27: you whiskers 2 snout 2 | index 1.21 (off) snout trace 2.76 | at 1254 s
+  clip_05: you whiskers 2 snout 2 | index 1.25 (off) snout trace 3.07 | at 1698 s
+  clip_09: you whiskers 2 snout 2 | index 1.38 (off) snout trace 3.16 | at 3003 s
+  clip_06: you whiskers 2 snout 2 | index 1.47 (off) snout trace 1.84 | at 130 s
+  clip_01: you whiskers 3 snout 2 | index 1.51 (off) snout trace 2.40 | at 192 s
+  clip_28: you whiskers 2 snout 2 | index 1.52 (off) snout trace 2.14 | at 660 s
+  clip_33: you whiskers 3 snout 1 | index 1.57 (off) snout trace 2.56 | at 398 s
+  clip_10: you whiskers 2 snout 0 | index 1.47 (off) snout trace 2.91 | at 2265 s
