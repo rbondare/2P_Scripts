@@ -1,0 +1,77 @@
+15:34 vs 14:56.  Recording: no measure got worse (gain, brightness, noise, contrast, detail, motion).
+SNR of the shared axons 0.91 x  =  recording part 1.07 x  times  signal part 0.84 x
+
+shift 15:34 -> 14:56: -1, 0 px (sub-pixel -0.99, -0.43)
+axons: 14 (both 8, only 14:56 3, only 15:34 3); on the bright blob: 1
+raw-frame blocks: 20 / 18; per-block gain 55.07 +- 1.08 / 55.60 +- 0.73
+per-axon SNR factors (shared axons 1, 2, 3, 4, 5, 6, 7, 8): recording 1.05 1.05 1.08 1.07 1.03 1.08 1.09 1.09 | signal 0.64 0.65 0.83 0.79 0.92 0.93 0.85 0.90
+
+14:56: frames data.bin = F.npy = 2P time base = 38860; mean image vs suite2p meanImg r = 1.0000; my ROI traces vs F.npy r median 0.931 (min 0.807); my rings vs Fneu.npy r median 0.561, level ratio 1.01; my copy of the pipeline dF/F vs the aggregated one r = 1.000, 1.000, 1.000
+15:34: frames data.bin = F.npy = 2P time base = 76125; mean image vs suite2p meanImg r = 1.0000; my ROI traces vs F.npy r median 0.898 (min 0.686); my rings vs Fneu.npy r median 0.431, level ratio 0.99; my copy of the pipeline dF/F vs the aggregated one r = 1.000, 1.000, 1.000
+surround ring pixels per axon: 352 - 503
+
+measure | 14:56 | 15:34 | spont | ratio | spread | differs
+setting: laser_pct | 60 | 60 |  |  |  | 
+setting: zoom | 1.9 | 1.9 |  |  |  | 
+setting: pixels_x | 512 | 512 |  |  |  | 
+setting: pixels_y | 512 | 512 |  |  |  | 
+setting: fov_x_um | 142.11 | 142.11 |  |  |  | 
+setting: fov_y_um | 142.11 | 142.11 |  |  |  | 
+setting: frame_rate | 30.0 | 30.01 |  |  |  | 
+setting: fastz_um | 145 | 145 |  |  |  | 
+setting: stage_xyz | [-4865.33, -43368.9, 8500] | [-4865.33, -43368.9, 8500] |  |  |  | 
+setting: n_slices | 1 | 1 |  |  |  | 
+setting: channel_offset | 35 | 34 |  |  |  | 
+setting: offset_subtracted | True | True |  |  |  | 
+setting: log_average | 1 | 1 |  |  |  | 
+setting: depth_power_factor | 1.0 | 1.0 |  |  |  | 
+setting: pmt_gain_logged | [[]] | [[]] |  |  |  | 
+minutes | 21.59 | 42.28 |  | 1.96 |  | 
+accepted ROIs | 11 | 11 |  | 1 |  | 
+signal-like ROIs (V3 criterion) | 10 | 8 |  | 0.8 |  | 
+dark level (counts) | -1 | -1 |  |  |  | 
+gain fit R2 | 0.9985 | 0.9977 |  |  |  | 
+detector gain (counts per photon) | 55.37 | 55.99 |  | 1.01 | 0.9538 | no
+background (counts above dark) [median of 5-min windows] | 9.133 | 10.19 | 10.44 | 1.12 | 0.203 | yes
+whole field mean (counts) [median of 5-min windows] | 15.66 | 16.94 |  | 1.08 | 0.3222 | yes
+brightest 5 % of pixels (counts) [median of 5-min windows] | 34.8 | 37.06 |  | 1.06 | 0.7004 | yes
+axon brightness (counts) [median of 5-min windows] | 25.6 | 28.86 | 28.74 | 1.13 | 1.087 | yes
+surround brightness (counts) [median of 5-min windows] | 18.91 | 20.37 | 20.77 | 1.08 | 0.3632 | yes
+axon contrast (ROI - surround) / surround [median of 5-min windows] | 0.3409 | 0.3383 | 0.3422 | 0.992 | 0.0163 | no
+baseline after neuropil subtraction F0 (counts) [median of 5-min windows] | 12.89 | 14.94 | 14.41 | 1.16 | 0.6354 | yes
+noise per frame (counts) [median of 5-min windows] | 2.083 | 2.189 | 2.229 | 1.05 | 0.05463 | no
+noise per frame / brightness [median of 5-min windows] | 0.09292 | 0.0857 | 0.08682 | 0.922 | 0.001812 | yes
+activity SD, noise removed (counts) [median of 5-min windows] | 1.686 | 1.533 | 1.943 | 0.909 | 0.252 | no
+activity SD / brightness [median of 5-min windows] | 0.06836 | 0.05331 | 0.0765 | 0.78 | 0.01047 | no
+activity shared between axons (covariance of dF/brightness) [median of 5-min windows] | 0.002029 | 0.001271 | 0.002622 | 0.626 | 0.0006491 | no
+largest transients, P99.9 + P0.1 (counts) [median of 5-min windows] | 1.634 | 1.921 | 2.24 | 1.18 | 0.9476 | no
+largest transients / brightness [median of 5-min windows] | 0.06551 | 0.06447 |  | 0.984 | 0.04196 | no
+transient size, P99 + P1 (counts) [median of 5-min windows] | 1.178 | 1.225 | 1.64 | 1.04 | 0.5933 | no
+transients per min [median of 5-min windows] | 0.7433 | 1.75 | 1.101 | 2.35 | 0.9953 | no
+fine-detail contrast of the mean image [median of 5-min windows] | 0.2289 | 0.2232 |  | 0.975 | 0.001884 | no
+motion jitter (px SD) [median of 5-min windows] | 0.7709 | 0.6435 |  | 0.835 | 0.05532 | yes
+photon-equivalents per ROI per frame [whole session, shared axons] | 159.3 | 177.4 | 179 | 1.11 |  | 
+noise of raw ROI mean F (counts) [whole session, shared axons] | 1.956 | 2.058 | 2.113 | 1.05 |  | 
+same, predicted from photon noise (counts) [whole session, shared axons] | 1.825 | 1.919 | 1.946 | 1.05 |  | 
+activity SD, noise removed (counts) [whole session, shared axons] | 1.678 | 1.566 | 1.943 | 0.933 |  | 
+largest transients (counts) [whole session, shared axons] | 4.261 | 2.508 | 2.24 | 0.589 |  | 
+fraction of frames with Fc <= 0 [whole session, shared axons] | 0 | 0 | 0 |  |  | 
+dF/F noise (V4 recipe) [whole session, shared axons] | 0.1853 | 0.163 | 0.1726 | 0.88 |  | 
+dF/F transient size (V4 recipe) [whole session, shared axons] | 0.1012 | 0.07234 | 0.1027 | 0.715 |  | 
+pipeline dF/F noise (noise-normalised units) [whole session, shared axons] | 0.6076 | 0.6483 | 0.595 | 1.07 |  | 
+pipeline dF/F transient size (noise-normalised units) [whole session, shared axons] | 0.4623 | 0.3942 | 0.254 | 0.853 |  | 
+activity shared between axons [whole session] | 0.002077 | 0.00137 | 0.002622 | 0.66 |  | 
+SNR factor from the recording (noise / brightness) [8 shared axons] | 1 | 1.072 |  | 1.072 |  | 
+SNR factor from the recording (noise / brightness) [without the blob: 7 axons] | 1 | 1.078 |  | 1.078 |  | 
+SNR factor from the signal (activity / brightness) [8 shared axons] | 1 | 0.8414 |  | 0.8414 |  | 
+SNR factor from the signal (activity / brightness) [without the blob: 7 axons] | 1 | 0.8514 |  | 0.8514 |  | 
+SNR factor total [8 shared axons] | 1 | 0.9106 |  | 0.9106 |  | 
+SNR factor total [without the blob: 7 axons] | 1 | 0.9245 |  | 0.9245 |  | 
+image match after local alignment: first 5 min vs reference | 0.9935 | 0.9855 |  |  |  | 
+image match: last 5 min vs reference | 0.9935 | 0.9617 |  |  |  | 
+image match: first vs last 5 min of the same recording | 0.9864 | 0.9717 |  |  |  | 
+image match: whole-session mean images | 0.9795 | 0.9795 |  |  |  | 
+fine-detail contrast, whole-session mean image | 0.2267 | 0.2209 |  | 0.974 |  | 
+face motion (median of 5-min windows) | 3.158 | 3.396 |  | 1.08 |  | 
+whisking fraction (median of windows) | 0.7939 | 0.9616 |  | 1.21 |  | 
+pupil area (median of windows) | 1060 | 868.9 |  | 0.82 |  | 

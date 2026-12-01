@@ -29,9 +29,6 @@ rima_root = fileparts(fileparts(cfg.OutputDir));  rima_root = [rima_root filesep
 if nargin < 1 || isempty(out_dir); out_dir = fullfile(rima_root, 'Recordings_DB', '_build'); end
 if ~isfolder(out_dir); mkdir(out_dir); end
 
-% DATA_2P folder name -> stimulus folder name when they differ (typo in the 2P folder name: recorded 2026-10-28, see fov_matching/fov_common.py)
-stim_override = containers.Map({'AnimalRB24_261021_1826'}, {'AnimalRB24_261028_1826'});
-
 d = dir(cfg.DATA_2P);  names = {d([d.isdir]).name};
 names = names(~cellfun(@isempty, regexp(names, '^AnimalRB2[234]_\d{6}_\d{4}$', 'once')));
 if ~isempty(p.Results.sessions); names = names(ismember(names, p.Results.sessions)); end
@@ -46,7 +43,7 @@ end
 rowsS = {};  rowsB = {};
 for i = 1:numel(names)
     nm = names{i};  t0 = tic;
-    sf = nm;  if isKey(stim_override, nm); sf = stim_override(nm); end
+    sf = nm;                                            % stimulus folder has the same name as the DATA_2P folder
     us = strfind(nm, '_');  animal = nm(1:us(1) - 1);
     stim_dir = fullfile(cfg.StimBasePath, animal, sf);
     agg_file = fullfile(cfg.OutputDir, [nm '_preprocessed.mat']);

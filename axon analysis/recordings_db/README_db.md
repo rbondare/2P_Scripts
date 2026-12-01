@@ -13,6 +13,14 @@ Master copy: `Z:\Group Members\Rima\Recordings_DB\`   Code: `2P_Scripts\axon ana
 | `animals.csv` | animal | genotype, sex, dates, indicator, virus: **hand-filled** |
 | `notes.csv` | session | **hand-edited**: `pool`, `flag_reason`, `curation`, `tags`, `quality`, `visible_activity`, `comments` + `notion_*` columns |
 | `fov\<session>.png` | session | mean image with accepted ROI outlines (cyan = signal-like, yellow = noise-like, red = neuropil-limited, green = not classified) |
+| `pages\<session>.png` | session | one page: mean image on one photon scale for all recordings and on its own contrast, the recording among all others (photons, noise, slow rises), dF/F of the mean and of the 8 ROIs that reach highest, face motion |
+| `traces\<session>_dff.mat` | session with ROIs | `dFF` (ROI x frame), `t` (s, 2P clock), `roi` (suite2p index as in `rois.csv`), `plane`, `roi_class`, `block_key`, `block_t0`, `block_t1`, `source`, `note` |
+
+**dF/F in `traces\`** is the pipeline `CaData.Ca_dFF`: copied from the aggregated file; for recordings without one, the same function (`estimate_continuous_dff`, same settings; time = frame / frame rate) on the suite2p traces of the accepted ROIs. It divides by the running median of (F - baseline), not by the baseline, so it is in noise-scaled units: noise looks the same size at any brightness.
+```matlab
+D = load('Z:\Group Members\Rima\Recordings_DB\traces\AnimalRB24_261027_1456_dff.mat');  plot(D.t / 60, mean(D.dFF, 1))
+```
+Both folders are written by `brightness_qc\save_outputs.py` (with `save_dff_traces.m`) during the build, only for new or changed recordings (`--no-files` skips it). The grey dots on a page are the recordings that were in the database when the page was drawn; `save_outputs.py --force` redraws everything.
 
 ## Stimuli: what is saved per block
 `blocks.csv` has `stim_desc` (full) and `stim_short` (what `sessions.stimuli` is built from) for every block, e.g.
@@ -43,8 +51,35 @@ sel = recdb.select(animal='RB24', has_block='loom_expand', min_rois=10, pool=Tru
 ```
 Filters: animal, status, task_type, pool, spout, level, tags / any_tags / exclude_tags, has_block (+ min_trials), min_rois, min_minutes, date_from / date_to, aggregated (Python also `where=lambda row: ...`).
 
+## Image and signal quality (in `sessions.csv`, added 2026-11-30)
+Measured by `..\brightness_qc\qc_all.py` to tell a worse recording from a weaker signal. Medians over accepted ROIs, all planes. "Photons" are photon-equivalents (raw counts / detector gain), scaled to the pixel dwell time of a 512-pixel line, so 512- and 1024-pixel recordings compare.
+| Column | Meaning |
+|---|---|
+| `det_gain`, `dark_counts` | detector counts per photon-equivalent (mean-variance of raw frames) and dark level |
+| `det_gain_512` | the same per 512-pixel dwell. ScanImage does not log the PMT gain; this measured value was ~31 on 10-17, ~55 on 10-21 to 10-27, ~95 on 10-28 to 10-30, 70-95 from 11-04 on |
+| `frames_summed`, `sample_hz` | raw frames added into one analysed frame (5 = five planes summed); analysed frames per second |
+| `img_counts`, `img_photons` | mean image above dark, per raw frame |
+| `n_roi_qc`, `roi_counts`, `roi_photons`, `roi_contrast` | ROIs measured; their brightness; (ROI - surround) / surround |
+| `roi_photons_frame` | photons one ROI collects in one analysed frame (what limits the noise) |
+| `noise_pct`, `noise_smooth_pct` | frame noise and the noise left after 0.25 s smoothing, % of ROI brightness |
+| `bumps_per_min`, `bumps_chance` | peaks rising at least 5 x the smoothed noise, per ROI; the same for pure noise |
+| `bump_size_pct` | median rise of those peaks, % of brightness |
+| `slow_rise_pct` | fluctuations of several seconds shared between ROIs (sqrt of the mean pairwise covariance), % of brightness, median of 5-min windows |
+| `roi_corr`, `motion_px` | median correlation between ROIs; registration jitter |
+| `face_still_pct`, `face_cut` | time with the face still, by the rule of `state_trends\quiet_cut.py` (1 s smoothed pad motion below min(1.65, 1.10 x pad contrast) grey levels), and the cut used |
+| `qc_note` | anything that makes the row special |
+
+Read with care:
+* **Compare signal with `slow_rise_pct`, not `bump_size_pct`.** Bump size follows noise by construction (the threshold is 5 x noise, so noisier recordings keep only bigger bumps; rank correlation 0.8 across recordings).
+* A change in `det_gain_512` changes counts, not the photons collected: compare brightness between days with the photon columns.
+* **Noise and bumps depend on the frame rate** (summed 5-plane and 2-plane recordings smooth fewer frames); compare within one kind.
+* A bigger ROI selection with more non-axon ROIs lowers the medians; uncurated recordings are noted.
+* The traces are suite2p's weighted `F` / `Fneu`. Percentages are about 1.3 x those of the pair analysis (`brightness_qc\events_pair.py`, plain ROI means from the movie); compare rows with each other.
+* `face_still_pct`: the cut is lowered where the face video is flat (1630, 1538, 11-09 1506, 11-12 1408); recordings that are not in the `quiet_check` survey use 1.65 and say so in `qc_note` (add one with `state_trends\quiet_check\video_survey.py <session>`, dlc-tf python, then rebuild).
+* A shared fluctuation can be activity or brain movement.
+
 ## Rebuild
-Run `build_recdb` (MATLAB; `.mlx` or `.m`). It runs `export_session_meta.m` (stimulus blocks and the QC that lives in the aggregated files; only sessions whose files changed) and then `build_recdb.py` (suite2p / TIFF header / FOV pictures / joins). Takes ~1 min when nothing changed.
+Run `build_recdb` (MATLAB; `.mlx` or `.m`). It runs `export_session_meta.m` (stimulus blocks and the QC that lives in the aggregated files; only sessions whose files changed) and then `build_recdb.py` (suite2p / TIFF header / FOV pictures / joins / image and signal quality of new or changed recordings). Takes ~1 min when nothing changed, plus about a minute for each new or changed recording (`--no-qc` skips that).
 Re-run after: aggregating a session, curating `iscell.npy`, a new recording, or editing `notes.csv` (so that `sessions.csv` / `index.html` pick it up).
 
 ## What is automatic and what is yours
@@ -59,6 +94,6 @@ Re-run after: aggregating a session, curating `iscell.npy`, a new recording, or 
 * `stale = yes`: the aggregated file was made from a different ROI selection than the current `iscell.npy` (different ROI count, or `iscell.npy` newer). `agg_row` and `class` are left blank then, re-aggregate first.
 * `master_axon` ids come from `fov_matching`: no reference channel, so "silent" and "absent" axons cannot be told apart, and 1640's ROIs are junk bands. Treat as tentative.
 * `AnimalInfo` inside the aggregated files holds the dialog defaults (Ai148 / Rorb, GCaMP6f, placeholder dates), so animal facts come only from `animals.csv`.
-* `date_actual` (first TIFF time stamp) differs from the folder date for `AnimalRB24_261021_1826` (recorded 2026-10-28; its stimulus folder is `..._261028_1826`).
+* `AnimalRB24_261028_1826` was first saved as `261021_1826` (date typo). The `DATA_2P` folder was renamed on 2026-11-30; the TIFF file names inside still say `261021`.
 * `n_trials` = completed trials found in the data (same onset logic as `cross_session/export_xs.m`); raw-only sessions have it for loom / bar / fff blocks only. `trials_requested` is what the stimulus script was asked for.
 * `ball_*` columns are what the aggregated file contains; whether the ball log is usable is in `ball_note` (from `session_qc.csv`, 20 sessions) and `ball_sync_ok` (training sessions only).

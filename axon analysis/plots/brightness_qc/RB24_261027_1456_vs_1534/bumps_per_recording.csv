@@ -1,0 +1,4 @@
+recording,session,laser_pct,zoom,planes,frame_rate,minutes,rois,brightness_counts,frame_noise_pct,bump_threshold_pct,bumps_per_min,pure_noise_per_min,median_rise_pct,median_rise_x_noise,median_width_s,pairwise_r,slow_rise_sd_pct,fast_sd_pct,face_still_pct
+14:56,AnimalRB24_261027_1456,60,1.9,1,30.0,21.6,8,25.8,9.27,8.99,7.319,0.227,13.56,7.84,1.74,0.62,3.53,3.68,20.1
+15:34,AnimalRB24_261027_1534,60,1.9,1,30.01,42.3,8,28.5,8.57,8.31,7.403,0.227,12.17,7.23,1.62,0.6,2.36,3.05,4.9
+10-17 16:20,AnimalRB24_261017_1620,60,1.5,2,10.0,37.8,18,15.0,7.94,13.34,4.441,0.19,19.44,6.71,2.18,0.76,6.09,3.21,

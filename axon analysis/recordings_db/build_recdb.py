@@ -1,6 +1,7 @@
 """Stage B of the recordings database: assemble the final tables (sessions / blocks / rois / axons / animals / notes) for RB22-24.
 
-Run (after export_session_meta.m, see build_recdb.m):  miniforge3\\envs\\suite2p_venv\\python.exe build_recdb.py [--no-fov] [--no-class] [--snapshot]
+Run (after export_session_meta.m, see build_recdb.m):  miniforge3\\envs\\suite2p_venv\\python.exe build_recdb.py [--no-fov] [--no-class] [--no-qc] [--snapshot]
+Image and signal quality columns come from ..\\brightness_qc\\qc_all.py, which measures only new or changed recordings (--no-qc: keep the last values).
 Inputs (all read-only):
   <DB>\\_build\\m_sessions.csv, m_blocks.csv          from export_session_meta.m (stimulus blocks, aggregated-file QC)
   Z:\\...\\DATA_2P\\<session>\\*.tif (first header), suite2p\\plane0\\{iscell,stat,ops}.npy
@@ -228,6 +229,8 @@ def ensure_animals(animals):
 
 
 # ---------------------------------------------------------------------------------------------------- main
+QC_DIR = os.path.join(AX, 'brightness_qc')
+SIGNAL_COLS = literal_from(os.path.join(QC_DIR, 'qc_all.py'), 'COLS') or []        # image / signal quality, defined where they are measured
 SESSION_COLS = ['session', 'animal', 'date', 'time', 'short', 'date_actual', 'name_date_mismatch', 'stim_folder',
                 'status', 'stale', 'stale_reason', 'has_stim', 'has_tif', 'has_suite2p', 'has_fall', 'has_camera', 'has_dlc', 'has_aggregated', 'in_session_qc', 'agg_mtime', 'iscell_mtime',
                 'task_type', 'stimuli', 'block_sequence', 'n_blocks', 'n_blocks_interrupted', 'spout', 'n_lick_entries', 'spout_note', 'task_level', 'level_mode', 'level_counts',
@@ -236,12 +239,12 @@ SESSION_COLS = ['session', 'animal', 'date', 'time', 'short', 'date_actual', 'na
                 'axes_x', 'axes_y', 'axes_z', 'fastz_pos', 'sample_dx', 'sample_dy', 'pose_placed', 'pose_y_um', 'pose_x_um', 'pose_confidence',
                 'n_roi_total', 'n_roi_accepted', 'n_agg_rois', 'accepted_fraction', 'n_signal', 'n_noise', 'n_neuropil', 'n_master_axons', 'curation_files',
                 'timing_problems', 'red_sync', 'n_cam_triggers', 'video_codec', 'pupil_frac_bad', 'whisk_fraction', 'whisk_artifact_fraction',
-                'ball_readings', 'ball_triggers', 'ball_sync_ok', 'ball_note', 'qc_face_whisk_r', 'qc_face_pupil_r', 'qc_whisk_pupil_r', 'qc_face_sd_log', 'qc_pc1_signal',
+                'ball_readings', 'ball_triggers', 'ball_sync_ok', 'ball_note', 'qc_face_whisk_r', 'qc_face_pupil_r', 'qc_whisk_pupil_r', 'qc_face_sd_log', 'qc_pc1_signal'] + SIGNAL_COLS + [
                 'auto_tags', 'meta_error',
                 'pool', 'flag_reason', 'curation', 'tags', 'all_tags', 'quality', 'visible_activity', 'comments',
                 'notion_planes', 'notion_quality', 'notion_visible_activity', 'notion_comments', 'notion_suite2p', 'notion_stimuli_camera',
-                'fov_png', 'built']
-BLOCK_COLS = ['session', 'block', 'file', 'type', 'key', 'stim_desc', 'stim_short', 'loom_dir', 'addnote', 'trials_requested', 'n_trials', 'start_wallclock', 'duration_s', 'interrupted',
+                'fov_png', 'dff_file', 'page_png', 'built']
+BLOCK_COLS =['session', 'block', 'file', 'type', 'key', 'stim_desc', 'stim_short', 'loom_dir', 'addnote', 'trials_requested', 'n_trials', 'start_wallclock', 'duration_s', 'interrupted',
               't_start_2p', 't_end_2p', 'red_sync_ok', 'red_sync_method', 'projector', 'setup',
               # square (training) blocks only, from the raw stim file; blank for the other stimuli
               'stim_shape', 'stim_contrast_pct', 'stim_size', 'stim_location', 'gui_level', 'level_mode', 'n_L1', 'n_L2', 'n_L3', 'trials_logged',
@@ -252,6 +255,8 @@ ROI_COLS = ['session', 'roi', 'accepted', 'iscell_prob', 'agg_row', 'class', 'y_
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--no-fov', action='store_true', help='skip the FOV pictures'); ap.add_argument('--no-class', action='store_true', help='skip the ROI classes')
+    ap.add_argument('--no-qc', action='store_true', help='do not measure image / signal quality of new recordings')
+    ap.add_argument('--no-files', action='store_true', help='do not write dF/F trace files and one-page summaries of new / changed recordings')
     ap.add_argument('--snapshot', action='store_true', help='also copy the CSVs to axon analysis/recordings_db/snapshot (for git)'); a = ap.parse_args()
     os.makedirs(os.path.join(DB, 'fov'), exist_ok=True)
     built = datetime.datetime.now().strftime('%Y-%m-%d %H:%M')
@@ -268,6 +273,13 @@ def main():
     notes, added = update_notes(names, seed, set(qc))
     ensure_animals(sorted({SESSION_RE.match(n).group(1) for n in names}))
     cache_p = os.path.join(BUILD, 'acq_cache.json'); cache = json.load(open(cache_p)) if os.path.isfile(cache_p) else {}
+    sigq = {r['session']: r for r in read_csv(os.path.join(BUILD, 'signal_qc.csv'))}
+    if not a.no_qc:                                             # only new / changed recordings are measured (about a minute each)
+        try:
+            sys.path.insert(0, QC_DIR); import qc_all
+            sigq.update(qc_all.update(names, BUILD))
+        except Exception as e:
+            print('image / signal quality not updated, last values kept (%s: %s)' % (type(e).__name__, e))
 
     S_rows, R_rows = [], []
     for nm in names:
@@ -345,6 +357,7 @@ def main():
         if q:
             r.update(ball_note=q.get('ball', ''), qc_face_whisk_r=q.get('beh_face_whisk_r', ''), qc_face_pupil_r=q.get('beh_face_pupil_r', ''), qc_whisk_pupil_r=q.get('beh_whisk_pupil_r', ''),
                      qc_face_sd_log=q.get('beh_face_sd_log', ''), qc_pc1_signal=q.get('pc1_signal', ''))
+        r.update({k: sigq.get(nm, {}).get(k, '') for k in SIGNAL_COLS})
         pz = pose.get(nm)
         if pz: r.update(pose_placed=pz.get('placed', ''), pose_y_um=pz.get('y_um', ''), pose_x_um=pz.get('x_um', ''), pose_confidence=pz.get('confidence', ''))
         # -- tags
@@ -386,6 +399,18 @@ def main():
     if axons: write_csv(os.path.join(DB, 'axons.csv'), axons, A_cols)
     print('wrote sessions %d, blocks %d, rois %d, axons %d to %s' % (len(S_rows), len(B_rows), len(R_rows), len(axons), DB))
     if added: print('notes.csv: %d new session rows seeded' % len(added))
+    # -- per-recording files (dF/F traces, one-page summary): brightness_qc/save_outputs.py, only new or changed recordings; reads the tables just written
+    if not a.no_files:
+        try:
+            sys.path.insert(0, QC_DIR); import save_outputs
+            tables = [read_csv(os.path.join(DB, f)) for f in ('sessions.csv', 'rois.csv', 'blocks.csv')]
+            save_outputs.update(DB, *tables)
+        except Exception as e:
+            print('trace files / pages not updated (%s: %s)' % (type(e).__name__, e))
+    for r in S_rows:
+        for col, rel in (('dff_file', 'traces/%s_dff.mat' % r['session']), ('page_png', 'pages/%s.png' % r['session'])):
+            r[col] = rel if os.path.isfile(os.path.join(DB, rel)) else ''
+    write_csv(os.path.join(DB, 'sessions.csv'), S_rows, SESSION_COLS)
     make_readme(); make_index(S_rows)
     if a.snapshot:
         os.makedirs(SNAP, exist_ok=True)
@@ -397,19 +422,27 @@ def main():
 # ---------------------------------------------------------------------------------------------------- browse page + README
 def make_index(rows):
     import html
-    cols = [('session', 'session'), ('status', 'status'), ('task_type', 'type'), ('stimuli', 'stimuli'), ('spout', 'spout'), ('minutes', 'min'), ('n_planes', 'planes'), ('n_roi_accepted', 'acc ROIs'),
-            ('n_signal', 'signal-like'), ('pool', 'pool'), ('stale', 'stale'), ('flag_reason', 'flag / reason'), ('all_tags', 'tags')]
+    cols = [('session', 'session'), ('status', 'status'), ('task_type', 'type'), ('stimuli', 'stimuli'), ('spout', 'spout'), ('minutes', 'min'), ('n_planes', 'planes'), ('power', 'laser %'), ('zoom', 'zoom'),
+            ('det_gain_512', 'det. gain'), ('n_roi_accepted', 'acc ROIs'), ('n_signal', 'signal-like'), ('roi_photons', 'axon photons'), ('noise_smooth_pct', 'noise %'), ('slow_rise_pct', 'slow rises %'),
+            ('face_still_pct', 'face still %'), ('qc_note', 'quality note'), ('pool', 'pool'), ('stale', 'stale'), ('flag_reason', 'flag / reason'), ('all_tags', 'tags')]
     h = ['<!doctype html><html><head><meta charset="utf-8"><title>RB22-24 recordings</title><style>',
          'body{font:13px system-ui,sans-serif;margin:16px;background:#fff;color:#222}table{border-collapse:collapse}th,td{border:1px solid #ccc;padding:3px 6px;vertical-align:top}',
          'th{background:#f0f0f0;position:sticky;top:0;cursor:pointer}tr:hover{background:#f7fbff}img{height:110px;display:block}.no{color:#b00}.stale{background:#fff3cd}',
          '#q{padding:5px;width:380px;margin:0 0 8px}small{color:#666}</style></head><body>',
          '<h2>RB22-24 recordings (%d sessions)</h2><input id="q" placeholder="filter: e.g. RB24 loom_expand task 5plane"> <small>click a column header to sort; text filter = all words must appear in the row</small>' % len(rows),
-         '<table id="t"><thead><tr><th>FOV</th>' + ''.join('<th>%s</th>' % c[1] for c in cols) + '</tr></thead><tbody>']
+         '<p><small>laser % = ScanImage setting, not mW. det. gain = measured counts per photon (not logged by ScanImage; per 512-pixel dwell). axon photons = photon-equivalents per axon pixel per frame, same pixel dwell for all. '
+         'noise % = noise left after 0.25 s smoothing; slow rises % = fluctuations of several seconds shared between ROIs (both % of axon brightness). '
+         'face still % = time below the face-motion cut-off. Blank = could not be measured. Details: README.md</small></p>',
+         '<table id="t"><thead><tr><th>FOV (click: page)</th><th>files</th>' + ''.join('<th>%s</th>' % c[1] for c in cols) + '</tr></thead><tbody>']
+    decimals = dict(det_gain_512=0, roi_photons=2, noise_smooth_pct=1, slow_rise_pct=1, face_still_pct=0)      # browse page only; the CSV keeps all digits
+    shown = lambda r, k: ('%.*f' % (decimals[k], num(r.get(k)))) if k in decimals and num(r.get(k)) is not None else fmt(r.get(k))
     for r in rows:
         img = '<img src="%s">' % r['fov_png'] if r.get('fov_png') else ''
         cells = ''.join('<td class="%s">%s</td>' % ('no' if (c[0] == 'pool' and r.get(c[0]) == 'no') else ('stale' if (c[0] == 'stale' and r.get(c[0]) is True) else ''),
-                                                    html.escape(fmt(r.get(c[0])))) for c in cols)
-        h.append('<tr><td>%s</td>%s</tr>' % (img, cells))
+                                                    html.escape(shown(r, c[0]))) for c in cols)
+        links = ['<a href="%s">%s</a>' % (r[k], label) for k, label in (('page_png', 'page'), ('dff_file', 'dF/F .mat')) if r.get(k)]
+        if r.get('page_png') and img: img = '<a href="%s">%s</a>' % (r['page_png'], img)
+        h.append('<tr><td>%s</td><td>%s</td>%s</tr>' % (img, '<br>'.join(links), cells))
     h.append('</tbody></table><script>const q=document.getElementById("q"),rows=[...document.querySelectorAll("#t tbody tr")];'
              'q.oninput=()=>{const w=q.value.toLowerCase().split(/\\s+/).filter(Boolean);rows.forEach(r=>{const t=r.innerText.toLowerCase();r.style.display=w.every(x=>t.includes(x))?"":"none"})};'
              'document.querySelectorAll("#t th").forEach((th,i)=>th.onclick=()=>{const b=document.querySelector("#t tbody");const a=[...b.rows];const d=th.dataset.d=th.dataset.d==="1"?"-1":"1";'
