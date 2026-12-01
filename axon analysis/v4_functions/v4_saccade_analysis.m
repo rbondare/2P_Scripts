@@ -67,6 +67,13 @@ for g = 1:numel(gn)
     res.(gn{g}) = r;
 end
 A.events = struct('W', M(sacc, :), 't', A.t_free);
+A.bleb = [];                                             % control blebs at the same saccades, in SD of the AXON trace (same scale)
+Mb = [];
+if isfield(G, 'bleb') && ~isempty(G.bleb)
+    xb = hp(G.bleb.pop) / sd;
+    Mb = n.take(xb, allb, ks);
+    A.bleb = struct('n', G.bleb.n, 'mean', mean(Mb(sacc, :), 1, 'omitnan'), 'sem', std(Mb(sacc, :), 0, 1, 'omitnan') / sqrt(numel(sacc)), 'match_diff', []);
+end
 A.groups = res;
 A.grp_mask = grp;
 %% behaviour-matched comparison
@@ -134,6 +141,7 @@ if any(isfinite(pred))
     Tp = n.take(pred, allb, ks);
     mm.behonly = mean(Tp(obs.fm, :) - Tp(obs.rm, :), 1, 'omitnan');  mm.behonly_r2 = r2;
 end
+if ~isempty(Mb); A.bleb.match_diff = mean(Mb(obs.fm, :) - Mb(obs.rm, :), 1, 'omitnan'); end
 A.match = mm;
 
     function r = once(focal_all, block, adjust)

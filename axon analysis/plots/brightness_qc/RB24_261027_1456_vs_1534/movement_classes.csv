@@ -1,0 +1,13 @@
+recording,class,minutes,share_pct,activity_pct_of_brightness,bumps_per_roi_per_min,image_limit_px
+14:56,still,4.12,19.1,0.87,1.21,1.079
+14:56,"face moving, image steady",6.19,28.7,7.40,9.45,1.079
+14:56,image moved,11.28,52.2,10.40,8.51,1.079
+14:56,camera off,0.00,0.0,nan,nan,1.079
+15:34,still,1.96,4.6,-1.17,1.28,1.069
+15:34,"face moving, image steady",4.09,9.7,5.70,11.01,1.069
+15:34,image moved,36.23,85.7,5.43,7.08,1.069
+15:34,camera off,0.00,0.0,nan,nan,1.069
+10-17 16:20,still,17.00,44.9,2.32,1.15,0.816
+10-17 16:20,"face moving, image steady",10.29,27.2,12.19,9.52,0.816
+10-17 16:20,image moved,7.53,19.9,15.66,5.64,0.816
+10-17 16:20,camera off,3.00,7.9,nan,nan,0.816

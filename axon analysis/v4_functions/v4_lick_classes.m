@@ -45,6 +45,10 @@ for ic = 1:numel(classes)
     S = struct('n', numel(raw), 't', G.e0 + (raw + 0.5) * dt, 'tau', tau);
     W = n.take(x, raw + 1, ks);
     S.W = W - mean(W(:, bm), 2, 'omitnan');
+    S.bleb_W = [];                                       % control blebs at the same events
+    if isfield(G, 'bleb') && ~isempty(G.bleb)
+        V = n.take(hp(G.bleb.pop), raw + 1, ks);  S.bleb_W = V - mean(V(:, bm), 2, 'omitnan');
+    end
     S.roi = nan(D.nROI, numel(ks));
     for r = 1:D.nROI
         V = n.take(G.dff(r, :), raw + 1, ks);  V = V - mean(V(:, bm), 2, 'omitnan');  S.roi(r, :) = mean(V, 1, 'omitnan');

@@ -5,8 +5,11 @@ Input: the per-recording pickles of axon analysis/rb24_recordings (cache/, popul
 Recordings = the usable ones of plots/recording_pages/INDEX.md (no EXCL flag): RB23 x9, RB24 x18.
 
 What is computed (all per recording, then summarised; nothing is pooled before the per-recording numbers):
-  quiet state   = log face motion (smoothed 1 s) < the recording's cut-off (quiet_cut.py: ln of min(1.65, 1.10 x pad contrast) gray levels; 2026-11-30).
+  quiet state   = face still by quiet_cut.py: pad motion of every camera frame smoothed over 60 ms below the recording's cut-off, pauses / bouts shorter than
+                  0.3 s joined / dropped; a 0.2 s step is quiet when most of its frames are still (2026-12-01; before: log values smoothed with SD 1 s, those
+                  pages are kept in plots/state_trends/before_fine_rule/).  Cut-off: min(1.65, 1.10 x pad contrast) gray levels (2026-11-30).
                   Where it is lowered (flat picture), the values with the old one (ln 0.5 = 1.65) are kept in r['old'] and state_trends_old_new.csv.
+                  The stimulus split is NOT per frame: its state is the mean of the 3 s before onset, as before.
   coupling      = peak axon-behaviour cross-correlation (from state['xc'], circular-shift null)
   burst-locked  = pupil / face / whisking / jaw / 2P shift aligned to population bursts (> 3 robust SD of the 1-30 s band-passed mean, 8 s refractory), baseline -6..-2 s, window 0..4 s,
                   null = the same burst times circularly shifted (200 draws)
@@ -17,6 +20,7 @@ Run:  miniforge3\\envs\\suite2p_venv\\python.exe state_trends.py     -> plots/st
 """
 import os, re, glob, pickle, csv, sys
 import numpy as np
+import scipy.io as sio
 from scipy.ndimage import gaussian_filter1d
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
@@ -52,6 +56,28 @@ def usable_sessions():
     return ['Animal' + m for m in re.findall(r'\[(RB2[34]_\d{6}_\d{4})\]', txt)]
 
 
+def camera_face(name):
+    """camera times (clock of the 2P frames) and pad motion of every camera frame, from the xs export the cache was made from"""
+    for p in (os.path.join(AX, 'rb24_recordings'), os.path.join(AX, 'cross_session')):
+        if p not in sys.path: sys.path.append(p)
+    import rb24_common as rc
+    path = next(os.path.join(d, name + '_xs.mat') for d in rc.XS_DIRS if os.path.exists(os.path.join(d, name + '_xs.mat')))
+    X = sio.loadmat(path, variable_names=['tcam', 'FacePadME'], squeeze_me=True)
+    return np.asarray(X['tcam'], float), np.asarray(X['FacePadME'], float)
+
+
+def face_state(name, edges, thr, fc):
+    """quiet and active steps of the 0.2 s grid with these `edges`; fc = ln face motion on that grid, thr = cut-off in ln units.
+    The steps that carry a label are those that did before 2026-12-01; inside a short camera pause a step takes the label of the nearest step with video."""
+    tc, me = camera_face(name)
+    share = qc.grid_state(tc, me, np.exp(thr), edges)
+    have = np.flatnonzero(np.isfinite(share)); i = np.arange(len(share))
+    j = np.clip(np.searchsorted(have, i), 1, len(have) - 1)
+    near = np.where(i - have[j - 1] <= have[j] - i, have[j - 1], have[j])
+    fin = np.isfinite(nsm(fc, 1.0)); q = fin & (share[near] < 0.5)
+    return q, fin & ~q
+
+
 def analyse(name, thr=QUIET_THR, gen=None):
     gen = rng if gen is None else gen
     R = pickle.load(open(os.path.join(CACHE, name + '.pkl'), 'rb')); st = R['state']
@@ -61,8 +87,9 @@ def analyse(name, thr=QUIET_THR, gen=None):
         x = st['xc'].get(b); out['r_' + b] = float(x['peak_r']) if x else np.nan; out['lag_' + b] = float(x['peak_lag_s']) if x else np.nan; out['p_' + b] = float(x['p']) if x else np.nan
     P = np.asarray(R['P'], float); Pb = bp(P); n = len(P)
     beh = {k: np.asarray(v, float) for k, v in R['beh'].items()}
-    fc = beh['face']; fs = nsm(fc, 1.0); fin = np.isfinite(fs)
-    q = fin & (fs < thr); a = fin & ~q
+    fc = beh['face']
+    edges = float(R['t_abs0']) - DT / 2 + DT * np.arange(n + 1)              # R['t'] counts from the centre of the first step
+    q, a = face_state(name, edges, thr, fc); fin = q | a
     out['quiet_frac'] = float(q.sum() / fin.sum()); out['face_p5'], out['face_p50'], out['face_p95'] = [float(v) for v in np.nanpercentile(fc, [5, 50, 95])]
     Ps = nsm(P, 0.4)
     out['P_quiet'] = float(np.nanmean(Ps[q])) if q.sum() > 50 else np.nan; out['P_active'] = float(np.nanmean(Ps[a]))
@@ -284,7 +311,7 @@ def figure(res):
         ax.axvline(0, color='#9CA3AF', lw=0.8); ax.axhline(0, color='#9CA3AF', lw=0.8); ax.set_xlabel('time from axon burst (s)'); ax.set_ylabel(ttl + ' (z, baseline-subtracted)')
         ax.set_title('F  %s around axon bursts' % ttl if j == 0 else 'G  %s around axon bursts' % ttl, fontsize=8.5, fontweight='bold', loc='left', color=INK)
         if j == 0: ax.legend(frameon=False, fontsize=7, loc='upper left')
-    fig.text(0.09, 0.008, 'quiet: face motion below min(1.65, 1.10 x pad contrast) gray levels, contrast = edge strength of the whisker-pad box%s;\nbursts = population mean > 3 robust SD (1-30 s band-pass), 8 s refractory; transitions need 6 s each side;\n' % ('; black dashed = lowered recordings with the old 1.65' if SHOW_OLD else '') +
+    fig.text(0.09, 0.002, 'quiet: face motion (smoothed over 60 ms; pauses / bouts under 0.3 s ignored) below min(1.65, 1.10 x pad contrast) gray levels, contrast = edge strength\nof the whisker-pad box%s; D: few stretches stay unbroken for 6 s, so it has few recordings (11 with the 1 s smoothing used until 12-01);\nbursts = population mean > 3 robust SD (1-30 s band-pass), 8 s refractory; transitions need 6 s each side;\n' % ('; black dashed = lowered recordings with the old 1.65' if SHOW_OLD else '') +
              'stimulus control = same pre-state, no stimulus within -10..+6 s. RB23 whisking index points the opposite way (not shown).', fontsize=6.2, color=MUTED)
     for ext in ('png', 'pdf'): fig.savefig(os.path.join(OUT, 'state_trends_overview.' + ext), dpi=200)
     plt.close(fig); print('figure written')

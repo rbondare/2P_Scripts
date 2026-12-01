@@ -1,7 +1,7 @@
 # Is "face quiet" measured correctly? (2026-11-30)
 
 ## Decision (user agreed 2026-11-30; replaces the candidate rules further down)
-**Quiet = face motion below the smaller of 1.65 and 1.10 x pad contrast** (`state_trends/quiet_cut.py`), used by the state-trend and bleb pages.
+**Quiet = face motion below the smaller of 1.65 and 1.10 x pad contrast** (`state_trends/quiet_cut.py`), used by the state-trend and bleb pages. How the trace is smoothed before the comparison changed on 12-01 (section "The labels, second by second").
 Labelled clips: moving called quiet 12 -> 1 of 136; still called active 17 of 85, unchanged. Balanced accuracy 0.85 -> 0.89 (optimistic: 1.10 fitted on these clips).
 Lowered in RB24 1630 (1.28), 1538 (1.23), 11-09 1506 (1.58), 11-12 1408 (1.26); quiet time changes much only in 1630 and 1538.
 
@@ -11,7 +11,7 @@ Also rejected: **optical flow** (how far pad pixels move; Farneback, mean length
 Three 20 s examples at real time (1549 unchanged cut-off; 1538 and 1630 where old and new rule disagree most): `<session>.mp4`, `<session>_stills.png`, and `RB24_261021_1630_frame_by_frame.png`.
 - Trace and picture agree: high where the whiskers / face move, low where they are still.
 - 1630, a stretch the old cut-off called quiet: raw frames 60 ms apart show the whiskers sweeping back and forth. The background box does not rise with the pad (0.31 vs 0.39 gray levels), so it is not light flicker.
-- Limits: the 1 s smoothing absorbs bursts or pauses shorter than about 1 s; anything moving in the box counts (paw, mouth), not only whiskers. These are three picked examples; the unbiased check is the labelled clips.
+- Limits (as of 11-30; the smoothing has since changed): the 1 s smoothing absorbs bursts or pauses shorter than about 1 s; anything moving in the box counts (paw, mouth), not only whiskers. These are three picked examples; the unbiased check is the labelled clips.
 
 Code: `axon analysis/state_trends/quiet_check/` (`video_survey.py`, then `label_check.py`, then `check_figures.py`; dlc-tf python).
 Files here: `all_distributions.png`, `stillest_10s.png`, `survey.csv`, `quiet_time.csv`, `label_check.txt`, `stillest_10s.txt`, `thresholds.npz`.
@@ -65,13 +65,34 @@ Labelled clips judged wrongly (moving called quiet, still called active):
 So the correction is needed only in the darker group, and there it changes quiet time only for 1630 (84 -> 67 %) and 1538 (39 -> 21 %).
 Current suggestion (replaces the rules above): keep 1.65 everywhere except 1630 and 1538, which get 1.10 x pad contrast (about 1.28 and 1.24 gray levels).
 
-## Status (2026-12-01)
-Checked by the user against the video and adopted. Used by:
-- the state-trend and bleb pages (see `../README.md`);
-- the recordings database, `face_still_pct` (`brightness_qc/qc_all.py`);
-- the brightness comparison (`brightness_qc/events_pair.py`): the cut-off only, with its own 1 s running mean. Its limit was 2.0 before.
+## The labels, second by second (2026-12-01): rule changed
+**Adopted (user checked the half-speed video):** moving = pad motion smoothed over 60 ms (SD) at or above the cut-off; pauses < 0.3 s joined, then bouts < 0.3 s dropped (`quiet_cut.moving_frames`; timing taken from `face_motion.py`'s whisking detector, not fitted here). The state pages use it in 0.2 s steps (`state_trends.face_state`).
+Until then the pages used a 1 s Gaussian on log values, which called short bursts "still"; the clip scores above had averaged each labelled clip, so they tested the cut-off and never these labels.
 
-**The smoothing matters when counting short events.** Brightness comparison 14:56 / 15:34, calcium bumps per minute while still, same cut-off 1.65: 1.2 / 2.2 with a 1 s running mean, 4.5 / 4.0 with the state pages' Gaussian (SD 1 s), which folds short movement bursts into "still".
+- `score_rules.py` -> `rules_score.txt`, `rules_examples.png`; same cut-off, different smoothing:
+
+| rule | moving called still (1 s labels) | still called moving | share of "still" time that is a burst | still stretches >= 6 s |
+|---|---|---|---|---|
+| until 12-01 | 33 of 94 | 3 of 53 | 21 % | 365 (84 min) |
+| Gaussian SD 0.25 s, log | 4 of 94 | 6 of 53 | 10 % | 231 (42 min) |
+| 0.5 s running mean | 1 of 94 | 7 of 53 | 3 % | 171 (28 min) |
+| 60 ms bout rule (per frame) | 0 of 94 | 7 of 53 | 3 % | 184 (31 min) |
+| **the same in 0.2 s steps (pages)** | **0 of 94** | **7 of 53** | 4 % | 186 (31 min) |
+
+(An earlier version of this table said 31 of 94 and 4 of 53 for the old rule: the check script had placed the old labels 0.1 s off. The pages themselves were not affected.)
+- On the 3-5 s whisking labels the new rule calls more "not whisking" clips moving (9 of 28 against 7 of 28): the box registers any movement, not only whisking.
+- Shortest isolated bout that changes the label (calm 0.8, bout 3.0, cut 1.65): old rule 1.5 s, new 0.26 s.
+- `check_videos.py` -> `videos/check30_fine/index.html`: 30 clips of 15 s at half speed with the new labels (all three mice, 9 with a dim picture); the same windows as the first set `videos/check30/` (old labels, real time). Motion recomputed from the frames reproduces the stored trace in all 30 (r = 1.000, no shift). The per-frame labels are those of the three half-speed clips the user approved (identical in all 30 windows).
+- The pipeline's whisking detector (`whisk_on`, box above the snout) misses many of these bouts (clip 06: its index reaches 1.5, it switches on above 1.76). Not changed.
+- Clips that read "moving" throughout (21, 24, 30) are not camera noise: the pad changes 1.9-2.9 gray levels between neighbouring frames against 0.5-0.9 for a calm face.
+- Effect on the state results: see `../README.md` (mainly the quiet -> active transitions).
+
+## Status (2026-12-01)
+Cut-off and label rule checked by the user against the video. Used by:
+- the state-trend and bleb pages (see `../README.md`): cut-off and labels.
+- **Not yet switched to the new labels:** the recordings database column `face_still_pct` (`brightness_qc/qc_all.py`, still 1 s smoothing) and the brightness comparison (`brightness_qc/events_pair.py`, its own 1 s running mean; cut-off only).
+
+**The smoothing matters when counting short events.** Brightness comparison 14:56 / 15:34, calcium bumps per minute while still, same cut-off 1.65: 1.2 / 2.2 with a 1 s running mean, 4.5 / 4.0 with a Gaussian SD 1 s.
 
 Not affected: analyses that define quiet relative to the recording itself (thirds, medians, share of its range) or from the whisking index.
 

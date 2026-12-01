@@ -4,7 +4,7 @@ function R = v4_pool_session(session, P, force)
 if nargin < 3; force = false; end
 cdir = fullfile(P.cache_dir, 'pooled');  if ~isfolder(cdir); mkdir(cdir); end
 f = fullfile(cdir, [session '.mat']);
-stamp = settings_stamp(P);
+stamp = settings_stamp(P, session);
 src = dir(fullfile(P.agg_dir, [session '_preprocessed.mat']));
 if ~force && isfile(f)
     c = dir(f);
@@ -30,7 +30,9 @@ else
     use_b = ~B.blk.interrupted;
     epochs = struct('name', 'whole recording', 'win', [B.blk.t0(use_b), B.blk.t1(use_b)]);
 end
+G = v4_blebs(D, G, Q);
 R = struct('session', session, 'short', D.short, 'animal', D.animal, 'is_task', is_task, 'stamp', stamp, 'n_roi', D.nROI, 'n_sig', sum(G.sig), 'sig', G.sig(:), 'sel', G.sel(:));
+R.n_bleb = 0;  if ~isempty(G.bleb); R.n_bleb = G.bleb.n; end
 %% stimuli on a common time axis (0.1 s)
 Rs = v4_stim(D, G, Q, on_t, on_key, on_blk, spans);
 R.stim = struct();
@@ -51,17 +53,27 @@ for i = 1:numel(fk)
         hit = isfinite(T.first_lick);
         e.pop_hit = mean(e.pop(:, hit), 2, 'omitnan').';  e.pop_miss = mean(e.pop(:, ~hit), 2, 'omitnan').';  e.n_hit = sum(hit);  e.n_miss = sum(~hit);
     end
+    e.bleb = [];  if ~isempty(S.bleb); e.bleb = interp1(S.rel(:), mean(S.bleb, 2, 'omitnan'), t(:), 'linear', NaN).'; end
     R.stim.(fk{i}) = e;
 end
 %% behaviour events
 R.ev = struct();
-ev = v4_pupil(D, G, Q);
+ev = v4_pupil(D, G, Q, T);
 o = struct('win', Q.pupil_win, 'base', Q.pupil_base, 'resp', Q.pupil_resp, 'n_shift', Q.pupil_n_shift);
-R.ev.pupil = pack(v4_events(G, Q, ev.t(ev.cls == "spontaneous"), o));
+R.ev.pupil = pack(v4_events(G, Q, ev.t(ev.cls == "spontaneous"), o));              % grey periods only
+R.ev.pupil_pause = pack(v4_events(G, Q, ev.t(ev.cls == "task pause"), o));
+for k = ["flash", "fff", "bar", "loom_expand", "loom_recede", "square"]
+    R.ev.(char("pupil_" + k)) = pack(v4_events(G, Q, ev.t(ev.cls == k), o));
+end
 A = v4_saccade_analysis(D, G, Q, on_t);
 if ~isempty(A.events)
     r = A.groups.all;
-    R.ev.saccade = struct('lags', A.lags, 'mean', r.mean, 'sem', r.sem, 'band', r.band, 'n', r.n, 'R', r.stats.after.obs, 'R_null', r.stats.after.chance, 'p', r.stats.after.p, 'W', single(A.events.W), 'unit', 'SD');
+    R.ev.saccade = struct('lags', A.lags, 'mean', r.mean, 'sem', r.sem, 'band', r.band, 'n', r.n, 'R', r.stats.after.obs, 'R_null', r.stats.after.chance, 'p', r.stats.after.p, 'W', single(A.events.W), 'unit', 'SD', ...
+        'bleb', [], 'bleb_R', NaN);
+    if ~isempty(A.bleb)
+        R.ev.saccade.bleb = A.bleb.mean;
+        R.ev.saccade.bleb_R = mean(A.bleb.mean(A.lags >= Q.sacc_after(1) - 1e-6 & A.lags <= Q.sacc_after(2) + 1e-6), 'omitnan');
+    end
 end
 if is_task && T.has_lick
     R.ev.start = pack(v4_events(G, Q, T.sp_on, struct('win', Q.lick_win, 'base', Q.lick_base, 'resp', Q.lick_resp)));
@@ -78,25 +90,30 @@ if is_task && T.has_lick
     L = v4_lick_classes(D, G, T, Q);
     for c = fieldnames(L).'
         S = L.(c{1});
-        R.lick.(c{1}) = struct('n', S.n, 'tau', S.tau, 'mean', mean(S.W, 1, 'omitnan'), 'sem', std(S.W, 0, 1, 'omitnan') ./ sqrt(max(1, sum(isfinite(S.W), 1))), 'W', single(S.W));
+        R.lick.(c{1}) = struct('n', S.n, 'tau', S.tau, 'mean', mean(S.W, 1, 'omitnan'), 'sem', std(S.W, 0, 1, 'omitnan') ./ sqrt(max(1, sum(isfinite(S.W), 1))), 'W', single(S.W), 'bleb', []);
+        if ~isempty(S.bleb_W); R.lick.(c{1}).bleb = mean(S.bleb_W, 1, 'omitnan'); end
     end
 end
 %% correlations with the shuffled control
 C = v4_corr(D, G, Q, epochs);
-R.xc = C.xc;  R.perroi = C.perroi;
+R.xc = C.xc;  R.perroi = C.perroi;  R.bleb_perroi = C.bleb_perroi;
 save(f, 'R', '-v7.3');
 fprintf('%s: pooled results computed in %.0f s\n', D.short, toc(t0));
 end
 
 function p = pack(E)
-p = struct('lags', E.lags, 'mean', [], 'sem', [], 'band', E.band, 'n', E.n, 'R', E.R, 'R_null', E.R_null, 'p', E.p, 'W', single(E.W), 'unit', 'dF/F');
+p = struct('lags', E.lags, 'mean', [], 'sem', [], 'band', E.band, 'n', E.n, 'R', E.R, 'R_null', E.R_null, 'p', E.p, 'W', single(E.W), 'unit', 'dF/F', 'bleb', [], 'bleb_R', NaN);
 if E.n > 0; p.mean = E.mean;  p.sem = E.sem; end
+if ~isempty(E.bleb); p.bleb = E.bleb.mean;  p.bleb_R = E.bleb.R; end
 end
 
-function s = settings_stamp(P)
+function s = settings_stamp(P, session)
 % every setting that changes a number (paths and drawing switches left out)
 drop = {'repo', 'agg_dir', 'data_dir', 'db_dir', 'video_dirs', 'cache_dir', 'extras_dir', 'starts_csv', 'save_figs', 'fig_root', 'out_name', 'show_rejected', 'run_matched', 'n_rel', ...
-    'show_block', 'match_n_shift', 'licks_n_null'};
+    'show_block', 'match_n_shift', 'licks_n_null', 'bleb_dir', 'bleb_cache', 'bleb_pick_if_missing', 'trace_win', 'trace_win_s', 'trace_zoom_s', 'trace_n_roi', ...
+    'odd_drop', 'odd_max', 'pupil_show_z'};     % odd_*: only which ROIs figures 4 and 6 label; pupil_show_z: drawing only
+T = v4_bleb_picks(session, P);                 % new picks recompute the recording (read before the paths are dropped)
+picks = '';  if ~isempty(T); picks = jsonencode([T.row(T.selected > 0), T.col(T.selected > 0)]); end
 P = rmfield(P, intersect(drop, fieldnames(P)));
-s = [jsonencode(orderfields(P)) ' v1'];       % change the tag when v4_pool_session stores something new
+s = [jsonencode(orderfields(P)) picks ' v2'];  % change the tag when v4_pool_session stores something new
 end

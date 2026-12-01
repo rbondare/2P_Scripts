@@ -11,7 +11,9 @@ tl = tiledlayout(fh, 2, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
 s.title(tl, sprintf('%s | %d saccades > %.1f deg (%.1f per min), %d away from stimuli | axon in SD of the recording (30 s high-pass)', D.short, A.n_all, A.thr, A.rate, A.n));
 a = nexttile(tl, 1, [2 1]);  [~, o] = sort(A.events.t);  s.heat(a, L, A.events.W(o, :), [-2 2], s.div, 'saccade (chronological)', 'every saccade', 'SD');  xlabel(a, 's from onset');
 a = nexttile(tl, 2, [1 2]);  panel(a, L, g.all, s.col.pop, s);
-title(a, ['all saccades: ' st(g.all.stats)], 'FontWeight', 'normal', 'FontSize', 7);
+ttl = ['all saccades: ' st(g.all.stats)];
+if ~isempty(A.bleb); s.bleb(a, L, A.bleb.mean, A.bleb.sem);  ttl = [ttl ' | dotted: blebs']; end
+title(a, ttl, 'FontWeight', 'normal', 'FontSize', 7);
 a = nexttile(tl, 5);  hold(a, 'on');  plot(a, L, g.all.mean - g.all.centre, 'Color', s.col.pop, 'LineWidth', 1.4);
 xline(a, 0, 'k--');  yline(a, 0, ':');  xlabel(a, 's');  ylabel(a, 'SD');  title(a, 'mean minus the chance centre', 'FontWeight', 'normal', 'FontSize', 7);
 a = nexttile(tl, 6);  hold(a, 'on');  histogram(a, A.S.amp, 30, 'FaceColor', s.col.grey);  xlabel(a, 'amplitude (deg)');  ylabel(a, 'saccades');
@@ -51,6 +53,7 @@ plot(a, L, m.centre, 'Color', [0.45 0.45 0.45]);
 h1 = plot(a, L, m.diff, 'Color', s.col.pop, 'LineWidth', 1.5);  h2 = plot(a, L, m.adj, '--', 'Color', s.col.pop);
 leg = {'saccade minus matched', 'after removing the leftover behaviour difference'};  hh = [h1 h2];
 if ~isempty(m.behonly); hh(end + 1) = plot(a, L, m.behonly, 'Color', s.col.noise, 'LineWidth', 1.1); leg{end + 1} = sprintf('behaviour alone predicts (R2 %.2f)', m.behonly_r2); end
+if ~isempty(A.bleb) && ~isempty(A.bleb.match_diff); hh(end + 1) = plot(a, L, A.bleb.match_diff, ':', 'Color', s.col.bleb, 'LineWidth', 1.5);  leg{end + 1} = 'blebs, same pairs'; end
 xline(a, 0, 'k--');  yline(a, 0, ':');  legend(a, hh, leg, 'FontSize', 5, 'Location', 'northwest');  xlabel(a, 's');  ylabel(a, 'difference (SD)');
 title(a, 'grey = shifted saccade times through the same matching', 'FontWeight', 'normal', 'FontSize', 7);
 a = nexttile(tl);  axis(a, 'off');

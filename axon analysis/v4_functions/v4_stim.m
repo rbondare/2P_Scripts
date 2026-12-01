@@ -3,7 +3,8 @@ function R = v4_stim(D, G, P, ons, keys, blks, spans)
 %   ons    onset times (s), keys (string, e.g. "flash", "square"), blks (block number of every onset), spans [nBlocks x 2] block times (for the shifted null)
 %   R.(key): rel (s), A [ROI x time x trial] (baseline subtracted), pop [time x trial] (population mean), amp [ROI x trial], pop_amp, blk, on,
 %            beh.(name) [time x trial] (session z, baseline subtracted), pre.(name) / ev.(name) (state before / change in the response window),
-%            rel_p / rel (trial reliability), dir (moving bar), null (shifted-onset test of the population response), mv (movement-removed, grid)
+%            rel_p / rel (trial reliability), dir (moving bar), null (shifted-onset test of the population response), mv (movement-removed, grid),
+%            bleb [time x trial] (mean of the control blebs, same alignment and baseline) and null_bleb, [] without blebs
 n = v4_num();  dt = G.dt;  tca = D.tca;  fs = D.fs;
 ons = ons(:);  keys = string(keys(:));  blks = blks(:);
 fin = isfinite(ons);  ons = ons(fin);  keys = keys(fin);  blks = blks(fin);
@@ -12,6 +13,13 @@ hp = @(v) v - n.nsmooth(v, P.hp_s / dt);
 %% traces (see v4_stim_traces)
 native = strcmp(P.stim_dt, 'native');
 Xs = v4_stim_traces(D, G, P);
+Xb = [];  Pb = [];
+if isfield(G, 'bleb') && ~isempty(G.bleb)                % control blebs, processed like the ROIs
+    Gb = struct('t', G.t, 'dt', G.dt, 'dff', G.bleb.dff, 'dffn', G.bleb.dffn);
+    Db = D;  Db.nROI = G.bleb.n;
+    Xb = v4_stim_traces(Db, Gb, P);
+    Pb = G.bleb.pop;  if use_hp; Pb = hp(Pb); end
+end
 %% behaviour (session z on the grid)
 bnames = {'whisk', 'pad', 'pupil', 'jaw', 'loco', 'lick'};  bnames = bnames(isfield(G.beh, bnames));
 Z = struct();  for i = 1:numel(bnames); Z.(bnames{i}) = n.zs(G.beh.(bnames{i})); end
@@ -107,6 +115,24 @@ for key = unique(keys, 'stable').'
         [S.rel_r, S.rel_p] = trial_reliability(A, rel, grp, P.n_rel);
     else
         S.rel_r = nan(D.nROI, 1);  S.rel_p = nan(D.nROI, 1);            % the pooled script does not need it
+    end
+    %% control blebs at the same onsets
+    S.bleb = [];  S.null_bleb = [];
+    if ~isempty(Xb)
+        if native
+            Ab = align_trials_to_onsets(on, Xb, tca, -w(1), w(2), nc);
+            Ab(:, :, outside) = NaN;
+        else
+            Ab = nan(size(Xb, 1), nc, numel(on));
+            for r = 1:size(Xb, 1)
+                V = nan(numel(on), nc);  ok = idx >= 1 & idx <= G.nb;  x = Xb(r, :);  V(ok) = x(idx(ok));
+                Ab(r, :, :) = permute(V, [3 2 1]);
+            end
+        end
+        Ab = Ab - mean(Ab(:, bm, :), 2, 'omitnan');
+        S.bleb = reshape(mean(Ab, 1, 'omitnan'), nc, numel(on));
+        S.null_bleb = shift_test(Pb, G, on, spans(bk, :), P.stim_base.(k), P.stim_resp.(k), P.n_stim_shift, RandStream('mt19937ar', 'Seed', 4));
+        fprintf('  %-12s blebs %+.3f dF/F (shifted onsets: %+.3f, p %.3f)\n', k, S.null_bleb.obs, S.null_bleb.centre, S.null_bleb.p);
     end
     R.(k) = S;
     fprintf('  %-12s %3d trials | population response %+.3f dF/F (shifted onsets: %+.3f, p %.3f)%s | reliable ROIs (p < 0.01): %d of %d\n', k, S.n, S.null.obs, S.null.centre, S.null.p, ...

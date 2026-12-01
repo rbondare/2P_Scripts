@@ -24,11 +24,10 @@ for s = 1:numel(sessions)
     d = max(abs(R.pop(:) - G.pop(:)), [], 'omitnan');
     rows(end + 1, :) = add('population trace vs xs_common', d < 0.005 && isequal(R.sig(:) > 0, G.sig(:)), sprintf('max |diff| %.2g dF/F, ROI classes equal %d', d, isequal(R.sig(:) > 0, G.sig(:))));
     %% pupil
-    [ev, ~] = v4_pupil(D, G, P);
+    [ev, ~] = v4_pupil(D, G, P, T_);
     pt = R.pupil_t(:);  same = numel(pt) == height(ev);
     if same; same = max(abs(pt - ev.t)) < 1e-6; end
-    ncls = 0;  if numel(pt) == height(ev); ncls = sum(strtrim(string(R.pupil_cls(:))) == ev.cls); end
-    rows(end + 1, :) = add('pupil dilations vs pupil_events.py', same && ncls == height(ev), sprintf('%d events (Python %d), same class %d', height(ev), numel(pt), ncls));
+    rows(end + 1, :) = add('pupil dilations vs pupil_events.py (times)', same, sprintf('%d events (Python %d); the classes were redefined on 2026-11-27 and are not compared', height(ev), numel(pt)));
     %% saccades
     S = v4_saccade_detect(D, P);  st_ = R.sacc_t(:);
     same = numel(st_) == numel(S.t);  if same && ~isempty(st_); same = max(abs(st_ - S.t)) < 1e-6; end

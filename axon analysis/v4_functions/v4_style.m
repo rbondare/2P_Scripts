@@ -2,7 +2,7 @@ function s = v4_style()
 % V4_STYLE  colours, labels and small plotting helpers shared by the V4 / task V2 / pooled figures
 s.col = struct('dff', [0 0 0], 'pop', [0.05 0.25 0.65], 'pupil', [0.85 0.15 0.15], 'whisk', [0.10 0.55 0.25], 'pad', [0.90 0.55 0.05], ...
     'jaw', [0.49 0.34 0.76], 'eyelid', [0.45 0.45 0.45], 'loco', [0.10 0.35 0.80], 'shift', [0.60 0.40 0.30], 'lick', [0.55 0.35 0.05], ...
-    'noise', [0.85 0.60 0.10], 'neuropil', [0.55 0.20 0.65], 'grey', [0.60 0.60 0.60]);
+    'noise', [0.85 0.60 0.10], 'neuropil', [0.55 0.20 0.65], 'grey', [0.60 0.60 0.60], 'bleb', [0.80 0.10 0.55]);
 s.lab = struct('pupil', 'pupil', 'whisk', 'whisking', 'pad', 'pad motion', 'jaw', 'jaw', 'eyelid', 'eyelid', 'loco', 'ball speed', 'shift', 'brain shift', 'lick', 'licks', ...
     'PupilArea', 'pupil', 'WhiskIndex', 'whisking', 'FacePadME', 'pad motion', 'JawME', 'jaw', 'EyeLidOpening', 'eyelid', 'LocSpeed', 'ball speed', 'RigidShift', 'brain shift', 'LickRate', 'licks');
 s.key = struct('PupilArea', 'pupil', 'WhiskIndex', 'whisk', 'FacePadME', 'pad', 'JawME', 'jaw', 'EyeLidOpening', 'eyelid', 'LocSpeed', 'loco', 'RigidShift', 'shift', 'LickRate', 'lick');
@@ -14,9 +14,24 @@ s.save   = @savefig_;
 s.heat   = @heat;
 s.shade  = @shade;
 s.sem    = @sem;
+s.bleb   = @bleb_line;
 s.sem_line = @sem_line;
 s.title  = @sgt;
 s.stimname = @stimname;
+s.block  = @blockstyle;          % colour, marker and short label of a block / epoch (figures 4 and 6)
+s.ink    = [0.04 0.04 0.04];  s.ink2 = [0.32 0.32 0.31];  s.band = [0.86 0.86 0.84];  s.dot = [0.62 0.61 0.58];
+end
+
+function b = blockstyle(k)
+% colour and marker follow the stimulus, not its position; the stimulus colours were checked for colour-blind separation (all pairs)
+t = {'spontaneous', [0.32 0.32 0.31], 'o', 'spont';  'spont', [0.32 0.32 0.31], 'o', 'spont';  'grey', [0.60 0.59 0.56], 'h', 'grey'
+     'flash', [0.165 0.471 0.839], 's', 'flashes';    'fff', [0.929 0.631 0.000], '^', 'full-field'
+     'loom_expand', [0.816 0.231 0.231], 'd', 'loom'; 'loom_recede', [0.290 0.227 0.655], 'v', 'recede'
+     'bar', [0.106 0.686 0.478], 'p', 'bar';          'task', [0.165 0.471 0.839], 's', 'task';  'square', [0.165 0.471 0.839], 's', 'square'
+     'other_alleyCL', [0.922 0.408 0.204], '>', 'corridor'};
+i = find(strcmp(t(:, 1), char(k)), 1);
+if isempty(i); b = struct('col', [0.922 0.408 0.204], 'mark', '<', 'short', strrep(char(k), '_', ' ')); return; end
+b = struct('col', t{i, 2}, 'mark', t{i, 3}, 'short', t{i, 4});
 end
 
 function n = stimname(k)
@@ -33,11 +48,11 @@ fh = figure('Name', name, 'Color', 'w', 'Units', 'centimeters', 'Position', [1 1
 end
 
 function savefig_(fh, P, folder, name)
-% PNG (200 dpi) into <fig_root>/<folder>/<name>.png when P.save_figs
+% PNG (300 dpi) into <fig_root>/<folder>/<name>.png when P.save_figs
 if ~P.save_figs; return; end
 d = fullfile(P.fig_root, folder);
 if ~isfolder(d); mkdir(d); end
-exportgraphics(fh, fullfile(d, [name '.png']), 'Resolution', 200);
+exportgraphics(fh, fullfile(d, [name '.png']), 'Resolution', 300);
 end
 
 function sgt(tl, str)
@@ -70,6 +85,14 @@ t = t(:);  m = m(:);  e = e(:);  ok = isfinite(m) & isfinite(e);
 hold(ax, 'on');
 if any(ok); fill(ax, [t(ok); flipud(t(ok))], [m(ok) + e(ok); flipud(m(ok) - e(ok))], c, 'FaceAlpha', 0.25, 'EdgeColor', 'none', 'HandleVisibility', 'off'); end
 plot(ax, t, m, 'Color', c, 'LineWidth', lw);
+end
+
+function h = bleb_line(ax, t, m, e)
+% control blebs: dotted line with a light +- e band (colour of s.col.bleb)
+c = [0.80 0.10 0.55];  t = t(:);  m = m(:);  e = e(:);  ok = isfinite(m) & isfinite(e);
+hold(ax, 'on');
+if any(ok); fill(ax, [t(ok); flipud(t(ok))], [m(ok) + e(ok); flipud(m(ok) - e(ok))], c, 'FaceAlpha', 0.12, 'EdgeColor', 'none', 'HandleVisibility', 'off'); end
+h = plot(ax, t, m, ':', 'Color', c, 'LineWidth', 1.6);
 end
 
 function h = sem_line(ax, t, m, e, c)

@@ -1,0 +1,159 @@
+recording,stimulus,time_s,group,response_pct,matched_pct,left_over_pct
+14:56,square,8.13,image moved,2.53,-0.44,2.98
+14:56,square,27.80,image moved,-0.29,-0.04,-0.25
+14:56,square,46.43,image moved,-11.37,-0.75,-10.62
+14:56,square,66.07,image steady,0.30,6.40,-6.11
+14:56,square,88.73,image moved,1.31,-0.18,1.49
+14:56,square,111.37,image moved,4.77,-0.21,4.98
+14:56,square,135.00,image moved,9.84,1.24,8.60
+14:56,square,156.63,image moved,5.37,5.56,-0.19
+14:56,square,175.27,image moved,4.01,-0.37,4.38
+14:56,square,198.90,image moved,-1.04,-1.58,0.54
+14:56,square,221.53,image moved,-2.67,-1.63,-1.04
+14:56,square,241.17,image moved,5.15,2.19,2.96
+14:56,square,262.80,image moved,-3.24,-1.53,-1.71
+14:56,square,286.43,image moved,14.43,12.53,1.89
+14:56,square,309.03,image moved,1.96,-1.53,3.49
+14:56,square,332.67,image moved,15.10,5.30,9.80
+14:56,square,353.33,image moved,-0.35,-1.88,1.53
+14:56,square,373.97,image moved,-1.97,-0.87,-1.10
+14:56,square,395.60,image moved,-3.33,-2.26,-1.07
+14:56,square,415.23,image moved,8.04,-1.79,9.82
+14:56,square,437.87,image moved,0.64,-2.05,2.68
+14:56,square,459.47,image moved,-1.28,3.38,-4.67
+14:56,square,481.10,image steady,10.50,9.97,0.53
+14:56,square,500.73,image steady,-1.25,-0.14,-1.11
+14:56,square,519.37,image moved,-12.09,-2.46,-9.63
+14:56,square,540.00,image moved,4.09,0.15,3.94
+14:56,square,560.60,image moved,0.84,-1.77,2.61
+14:56,square,583.23,image moved,-0.21,-3.26,3.05
+14:56,square,605.87,image steady,2.83,7.26,-4.43
+14:56,square,628.50,image moved,4.75,-1.42,6.17
+14:56,square,648.97,image steady,-2.57,5.05,-7.62
+14:56,square,667.60,image moved,3.74,4.74,-1.00
+14:56,square,689.23,image steady,-2.54,-1.09,-1.45
+14:56,square,708.87,image steady,-2.36,0.11,-2.47
+14:56,square,732.50,image moved,-1.20,-1.01,-0.19
+14:56,square,756.10,image moved,-0.78,5.13,-5.91
+14:56,square,775.83,image moved,10.65,11.41,-0.77
+14:56,square,798.43,image moved,1.10,-2.42,3.52
+14:56,square,822.07,image moved,0.24,-1.79,2.03
+14:56,square,843.70,image moved,-1.65,-5.83,4.18
+14:56,square,867.33,image steady,-4.44,0.44,-4.88
+14:56,square,890.97,image moved,4.70,4.54,0.16
+14:56,square,912.60,image moved,-3.95,-1.81,-2.14
+14:56,square,935.23,image moved,1.96,-1.49,3.45
+14:56,square,956.87,image steady,0.18,7.32,-7.14
+14:56,square,975.50,image moved,-0.67,5.65,-6.31
+14:56,square,996.27,image moved,2.72,-0.49,3.21
+14:56,square,1017.90,image moved,-0.54,-1.18,0.64
+14:56,square,1039.57,image moved,5.89,-2.07,7.96
+14:56,square,1060.17,image moved,0.84,-0.52,1.36
+14:56,square,1083.80,image moved,2.08,-1.65,3.73
+14:56,square,1106.43,image moved,-7.23,-3.35,-3.88
+14:56,square,1130.07,image moved,2.75,-2.29,5.05
+14:56,square,1150.70,image moved,7.77,3.28,4.49
+14:56,square,1172.33,image moved,3.25,2.09,1.16
+14:56,square,1195.97,image moved,0.32,0.34,-0.03
+14:56,square,1219.63,image moved,2.78,-0.41,3.19
+14:56,square,1242.27,image moved,-4.78,-0.12,-4.66
+14:56,square,1261.90,image steady,-5.31,-8.35,3.04
+14:56,square,1283.57,image moved,-1.57,-0.48,-1.09
+15:34,flash,724.29,image moved,7.56,0.04,7.52
+15:34,flash,732.16,image moved,0.96,-0.22,1.18
+15:34,flash,743.79,image moved,1.19,-0.00,1.20
+15:34,flash,752.85,image moved,-0.54,-0.56,0.02
+15:34,flash,765.01,image moved,4.46,-1.00,5.46
+15:34,flash,778.97,image moved,8.61,5.44,3.16
+15:34,flash,787.87,image moved,-1.47,-1.49,0.02
+15:34,flash,799.83,image moved,4.21,-0.98,5.19
+15:34,flash,810.90,image moved,-1.45,-2.27,0.81
+15:34,flash,819.16,image moved,-4.86,-0.76,-4.10
+15:34,flash,831.29,image moved,4.13,0.30,3.84
+15:34,flash,843.52,image moved,-4.65,-2.82,-1.83
+15:34,flash,855.25,image moved,5.80,1.75,4.06
+15:34,flash,864.61,image moved,-2.25,0.74,-2.99
+15:34,flash,877.77,image moved,3.92,-0.03,3.95
+15:34,flash,885.24,image moved,-0.73,-0.37,-0.36
+15:34,flash,1644.29,image moved,-2.76,-0.17,-2.59
+15:34,flash,1652.15,image moved,2.26,-0.23,2.49
+15:34,flash,1663.78,image moved,-1.46,2.13,-3.59
+15:34,flash,1672.84,image moved,2.48,1.25,1.24
+15:34,flash,1685.00,image steady,1.61,-0.89,2.49
+15:34,flash,1698.97,image steady,12.40,10.86,1.53
+15:34,flash,1707.86,image moved,-2.61,-0.43,-2.19
+15:34,flash,1719.83,image moved,-0.35,-0.58,0.24
+15:34,flash,1730.89,image moved,12.79,8.94,3.85
+15:34,flash,1739.15,image moved,2.08,-1.66,3.74
+15:34,flash,1751.28,image moved,-0.21,2.88,-3.09
+15:34,flash,1763.51,image moved,-2.28,-2.26,-0.02
+15:34,flash,1775.24,image moved,2.22,4.42,-2.20
+15:34,flash,1784.61,image moved,5.53,-0.47,5.99
+15:34,flash,1797.77,image moved,-1.04,1.20,-2.24
+15:34,flash,1805.23,image moved,-7.90,-3.74,-4.16
+10-17 16:20,fff,758.50,image steady,11.77,13.39,-1.62
+10-17 16:20,fff,788.60,image moved,6.32,-0.24,6.56
+10-17 16:20,fff,818.60,image moved,0.47,-2.11,2.57
+10-17 16:20,fff,848.60,image moved,-4.46,0.14,-4.60
+10-17 16:20,fff,878.60,image moved,-1.87,-3.09,1.22
+10-17 16:20,flash,1135.20,image moved,16.07,14.44,1.62
+10-17 16:20,flash,1145.70,image steady,8.19,7.72,0.47
+10-17 16:20,flash,1153.50,image steady,12.95,6.07,6.88
+10-17 16:20,flash,1166.10,image moved,11.40,4.26,7.14
+10-17 16:20,flash,1176.80,image steady,5.09,3.93,1.16
+10-17 16:20,flash,1182.30,image moved,16.28,11.35,4.94
+10-17 16:20,flash,1195.10,image steady,6.87,10.86,-3.99
+10-17 16:20,flash,1201.40,image steady,6.86,3.09,3.76
+10-17 16:20,flash,1211.10,image steady,9.18,5.77,3.41
+10-17 16:20,flash,1219.40,image steady,10.29,4.35,5.94
+10-17 16:20,flash,1232.40,image steady,-0.45,-2.98,2.53
+10-17 16:20,flash,1242.70,image steady,1.61,-5.03,6.64
+10-17 16:20,flash,1253.70,image steady,8.36,4.55,3.81
+10-17 16:20,flash,1265.20,image steady,11.58,11.52,0.06
+10-17 16:20,flash,1277.70,image steady,8.98,7.68,1.30
+10-17 16:20,flash,1283.50,image steady,6.11,5.02,1.09
+10-17 16:20,flash,1297.70,image steady,3.99,-1.12,5.11
+10-17 16:20,fff,1361.80,image steady,-1.64,-1.86,0.21
+10-17 16:20,fff,1391.90,image moved,2.06,-0.29,2.35
+10-17 16:20,fff,1421.80,image steady,-1.27,-0.45,-0.82
+10-17 16:20,fff,1451.90,image moved,-1.11,-0.71,-0.40
+10-17 16:20,fff,1481.80,image steady,-2.35,-2.01,-0.34
+10-17 16:20,flash,1555.20,image moved,3.38,9.56,-6.17
+10-17 16:20,flash,1565.70,image moved,-0.70,-3.09,2.39
+10-17 16:20,flash,1573.50,image steady,14.10,11.21,2.89
+10-17 16:20,flash,1586.10,image moved,-1.12,0.06,-1.18
+10-17 16:20,flash,1596.70,image moved,-2.21,-1.18,-1.03
+10-17 16:20,flash,1602.30,image steady,5.12,5.39,-0.27
+10-17 16:20,flash,1615.10,image steady,5.61,3.88,1.73
+10-17 16:20,flash,1621.40,image steady,5.05,1.67,3.38
+10-17 16:20,flash,1631.00,image moved,5.31,-0.87,6.19
+10-17 16:20,flash,1639.40,image moved,-2.56,0.01,-2.57
+10-17 16:20,flash,1652.40,image steady,6.73,6.35,0.38
+10-17 16:20,flash,1662.60,image steady,-4.40,-7.29,2.88
+10-17 16:20,flash,1673.70,image steady,-5.74,-7.19,1.45
+10-17 16:20,flash,1685.20,image steady,9.46,9.59,-0.12
+10-17 16:20,flash,1697.70,image steady,0.53,-4.49,5.02
+10-17 16:20,flash,1703.50,image moved,-3.27,-4.22,0.95
+10-17 16:20,flash,1717.60,image steady,5.75,2.59,3.17
+10-17 16:20,flash,1878.20,image steady,0.51,-5.17,5.68
+10-17 16:20,flash,1888.70,image moved,0.76,0.17,0.59
+10-17 16:20,flash,1896.60,image moved,-0.99,-0.26,-0.73
+10-17 16:20,flash,1909.10,image moved,1.41,-0.66,2.08
+10-17 16:20,flash,1919.80,image moved,-5.11,-5.76,0.65
+10-17 16:20,flash,1925.30,image steady,4.60,4.25,0.35
+10-17 16:20,flash,1938.10,image steady,-3.49,-6.91,3.42
+10-17 16:20,flash,1944.40,image moved,-4.19,-4.63,0.44
+10-17 16:20,flash,1954.10,image moved,1.62,-0.44,2.06
+10-17 16:20,flash,1962.50,image moved,2.45,-0.91,3.37
+10-17 16:20,flash,1975.40,image steady,4.94,3.93,1.01
+10-17 16:20,flash,1985.70,image steady,-2.68,-4.78,2.11
+10-17 16:20,flash,1996.70,image steady,1.69,0.47,1.22
+10-17 16:20,flash,2008.20,image steady,3.80,2.80,1.01
+10-17 16:20,flash,2020.70,image moved,12.61,12.95,-0.33
+10-17 16:20,flash,2026.60,image steady,-0.41,1.30,-1.71
+10-17 16:20,flash,2040.70,image moved,4.54,5.39,-0.85
+10-17 16:20,fff,2104.90,image moved,0.40,1.61,-1.21
+10-17 16:20,fff,2134.90,image moved,-4.91,0.40,-5.32
+10-17 16:20,fff,2164.90,image steady,0.54,-0.03,0.57
+10-17 16:20,fff,2194.90,image steady,5.70,5.79,-0.08
+10-17 16:20,fff,2224.90,image moved,-3.35,-0.02,-3.32

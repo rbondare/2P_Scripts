@@ -17,7 +17,9 @@ for c = 1:5
     a = nexttile(tl, 5 + c);
     s.heat(a, tau, S.roi, [], s.div, 'ROI', 'ROI x time, event average', 'dF/F');
     a = nexttile(tl, 10 + c);  hold(a, 'on');
-    s.sem(a, tau, S.W.', s.col.pop);  xline(a, 0, 'k--');  yline(a, 0, ':');  ylabel(a, 'dF/F');  xlim(a, [tau(1) tau(end)]);
+    s.sem(a, tau, S.W.', s.col.pop);
+    if ~isempty(S.bleb_W); s.bleb(a, tau, mean(S.bleb_W, 1, 'omitnan'), std(S.bleb_W, 0, 1, 'omitnan') ./ sqrt(max(1, sum(isfinite(S.bleb_W), 1)))); end
+    xline(a, 0, 'k--');  yline(a, 0, ':');  ylabel(a, 'dF/F');  xlim(a, [tau(1) tau(end)]);
     rm = tau >= P.lick_resp(1) & tau <= P.lick_resp(2);
     title(a, sprintf('mean +- SEM; %g..%g s: %+.3f', P.lick_resp, mean(mean(S.W(:, rm), 2, 'omitnan'), 'omitnan')), 'FontWeight', 'normal', 'FontSize', 7);
     a = nexttile(tl, 15 + c);  hold(a, 'on');  h = gobjects(0);  lg = {};

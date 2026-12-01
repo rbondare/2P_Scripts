@@ -63,7 +63,9 @@ for ik = 1:numel(keys)
     a = nexttile(tl, 59, [3 2]);  hold(a, 'on');
     plot(a, rel, R.pop, 'Color', [0.85 0.85 0.85], 'LineWidth', 0.3);
     mu = mean(R.pop, 2, 'omitnan');  sd = std(R.pop, 0, 2, 'omitnan');  s.shade(a, rel, mu, sd, s.col.pop, 1.6);
-    xline(a, 0, ':');  yline(a, 0, ':');  xlim(a, R.win);  ylabel(a, 'dF/F');  title(a, 'population: mean +- SD, grey = single repeats', 'FontWeight', 'normal', 'FontSize', 7);
+    ptxt = 'population: mean +- SD, grey = single repeats';
+    if ~isempty(R.bleb); plot(a, rel, mean(R.bleb, 2, 'omitnan'), ':', 'Color', s.col.bleb, 'LineWidth', 1.6);  ptxt = [ptxt ', dotted = blebs']; end
+    xline(a, 0, ':');  yline(a, 0, ':');  xlim(a, R.win);  ylabel(a, 'dF/F');  title(a, ptxt, 'FontWeight', 'normal', 'FontSize', 7);
     a = nexttile(tl, 71, [3 2]);  hold(a, 'on');
     if ~isempty(R.mv)
         h1 = s.sem(a, R.mv.relg, R.mv.raw, s.col.pop);  h2 = s.sem(a, R.mv.relg, R.mv.res, [0.06 0.46 0.43]);
@@ -71,8 +73,13 @@ for ik = 1:numel(keys)
     else
         s.sem(a, rel, R.pop, s.col.pop);
     end
+    mtxt = 'mean +- SEM, dashed = response window';
+    if ~isempty(R.bleb)
+        s.bleb(a, rel, mean(R.bleb, 2, 'omitnan'), std(R.bleb, 0, 2, 'omitnan') ./ sqrt(max(1, sum(isfinite(R.bleb), 2))));
+        mtxt = sprintf('%s | dotted: blebs %+.3f (p %.3f)', mtxt, R.null_bleb.obs, R.null_bleb.p);
+    end
     xline(a, 0, ':');  yline(a, 0, ':');  xline(a, R.resp, '--', 'Color', [0.6 0.6 0.6]);  xlim(a, R.win);  ylabel(a, 'dF/F');
-    title(a, 'mean +- SEM, dashed = response window', 'FontWeight', 'normal', 'FontSize', 7);
+    title(a, mtxt, 'FontWeight', 'normal', 'FontSize', 7);
     a = nexttile(tl, 83, [3 2]);  hold(a, 'on');  h = gobjects(0);  leg = {};
     for b = {'whisk', 'pad', 'pupil', 'loco'}
         if isfield(R.beh, b{1}); h(end + 1) = s.sem(a, R.relg, R.beh.(b{1}), s.col.(b{1}), 1); leg{end + 1} = s.lab.(b{1}); end %#ok<AGROW>

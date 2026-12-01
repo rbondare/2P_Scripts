@@ -34,11 +34,17 @@
   .galrow { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
   .galrow canvas { background: #fff; border: 1px solid var(--line); }
   pre#testout { display: none; }
+  .key { display: inline-block; width: 22px; height: 11px; border: 1px solid #c9c8c0; vertical-align: -1px; margin: 0 4px 0 10px; }
+  #flash { display: flex; gap: 14px; align-items: flex-start; }
+  .fchips { display: flex; flex-wrap: wrap; gap: 3px; margin: 2px 0 8px; }
+  .fchips .chip { font-size: 11px; padding: 0 6px; border-width: 2px; }
+  .ftitle { font-size: 12px; margin: 6px 0 2px; }
 </style>
 </head>
 <body>
 <h1>Calcium traces: what is above noise</h1>
-<p class="sub">Trace = ROI minus half its surround. Thin light line: raw frames. Grey line: smoothed. <b>Coloured stretch: a bump above noise</b> (rises by at least the threshold times the noise left after smoothing). Everything smaller is treated as noise. Black bar at the left of each row: the size a bump must reach. Grey background: face still. Zero = slow low level of that trace.</p>
+<p class="sub">Trace = ROI minus half its surround. Thin light line: raw frames. Grey line: smoothed. <b>Coloured stretch: a bump above noise</b> (rises by at least the threshold times the noise left after smoothing). Everything smaller is treated as noise. Black bar at the left of each row: the size a bump must reach. Zero = slow low level of that trace.</p>
+<p class="sub">Background:<span class="key" style="background:#e8e7e2"></span>still (face still, image where it sits at rest)<span class="key" style="background:#e2daf5"></span>face moving (whisking etc.), image steady<span class="key" style="background:#f6d5cd"></span>image moved (brain displaced in the image plane)<span class="key" style="background:#f5e9d3"></span>camera off. Triangles on top: flash / square onsets. Movement of the brain in depth is not measured.</p>
 <div class="controls">
   <div class="bar" id="show"></div>
   <div class="bar">
@@ -51,11 +57,27 @@
     <label><input type="checkbox" id="raw" checked> raw frames</label>
     <label><input type="checkbox" id="link"> scroll all together</label>
   </div>
+  <div class="bar">
+    <label>Image counts as moved above <input type="range" id="mult" min="0.5" max="2.5" step="0.1" value="1"><output id="multv"></output> its range at rest</label>
+    <label>and / or jaw-box motion above <input type="range" id="jawlim" min="0.6" max="4.1" step="0.1" value="4.1"><output id="jawv"></output></label>
+    <label>Jump buttons go to <select id="jumpcls"><option value="1" selected>face moving, image steady</option><option value="2">image moved</option><option value="0">still</option></select> (2 s or longer)</label>
+  </div>
   <div class="bar" id="chipsPair"></div>
   <div class="bar" id="chipsRef"></div>
 </div>
 <div id="cols"></div>
 <p class="sub">Click or drag on the strip above a recording to jump. Mouse wheel or arrow keys scroll. Hover for values.</p>
+
+<h2>What the axons do in each movement class</h2>
+<div id="classes"></div>
+
+<h2>Flashes: is there a response while the brain is steady?</h2>
+<p class="sub">Thin lines: single trials. Thick line: their mean. <b>Dashed line: moments with the same face, jaw, whisker and image movement but no stimulus</b> (10 for each trial). A response that movement does not explain is the thick line above the dashed one. Violet band: the 0.5 s white flash; its light reaches the detector while it is on (about 1 % of ROI brightness, measured on 10-17 only), so the number in each title is taken from 0.7 to 2 s. "Image steady" = within the limit from 1 s before to 2 s after. Click a trial to see it in the traces above.</p>
+<div class="bar">
+  <label>Stimulus <select id="stim"><option value="flash" selected>white full-field flash</option><option value="fff">cyan full-field flash</option><option value="square">square (training)</option></select></label>
+  <label>Trace <select id="ftrace"><option value="0" selected>mean of ROIs</option><option value="1">ROI in row 2 above</option><option value="2">ROI in row 3 above</option><option value="3">ROI in row 4 above</option><option value="4">ROI in row 5 above</option></select></label>
+</div>
+<div id="flash"></div>
 
 <h2>Bumps at the current settings</h2>
 <div id="stats"></div>
@@ -81,13 +103,18 @@ function decode(b64, scale) {
 }
 for (const r of D.recs) {
   r.behv = decode(r.beh.data, r.beh.scale);
+  for (let i = 0; i < r.behv.length; i++) if (r.behv[i] < 0) r.behv[i] = NaN;     // camera off
+  if (r.mv) {
+    r.disp = decode(r.mv.disp, 1000); r.jaw = decode(r.mv.jaw, 1000);
+    for (let i = 0; i < r.jaw.length; i++) if (r.jaw[i] < 0) r.jaw[i] = NaN;
+  }
   r.byKey = {};
   for (const t of r.traces) { t.x = decode(t.data, D.scale); r.byKey[t.key] = t; delete t.data; }
   if (r.beh.still_below !== null) {                     // face still: 1 s mean below the limit
-    const w = Math.round(r.fs), half = Math.floor(w / 2), n = r.n, cum = new Float64Array(n + 1);
-    for (let i = 0; i < n; i++) cum[i + 1] = cum[i] + r.behv[i];
+    const w = Math.round(r.fs), half = Math.floor(w / 2), n = r.n, cum = new Float64Array(n + 1), cnt = new Float64Array(n + 1);
+    for (let i = 0; i < n; i++) { const ok = !isNaN(r.behv[i]); cum[i + 1] = cum[i] + (ok ? r.behv[i] : 0); cnt[i + 1] = cnt[i] + (ok ? 1 : 0); }
     r.still = new Uint8Array(n);
-    for (let i = 0; i < n; i++) { const a = Math.max(0, i - half), b = Math.min(n, i - half + w); r.still[i] = (cum[b] - cum[a]) / (b - a) < r.beh.still_below ? 1 : 0; }
+    for (let i = 0; i < n; i++) { const a = Math.max(0, i - half), b = Math.min(n, i - half + w); r.still[i] = !isNaN(r.behv[i]) && (cum[b] - cum[a]) / (cnt[b] - cnt[a]) < r.beh.still_below ? 1 : 0; }
   }
 }
 
@@ -148,7 +175,7 @@ function chanceRate(fs, sigIdx, k) {
 }
 
 // ---------------------------------------------------------------- state
-const S = { sigIdx: D.sigs.indexOf(D.smooth), k: D.k, win: 120, zoom: 1, units: "pct", raw: true, link: false, show: D.recs.map(() => true), t0: D.recs.map(() => 0), active: 0, seed: 1,
+const S = { mult: 1, jawLim: Infinity, sigIdx: D.sigs.indexOf(D.smooth), k: D.k, win: 120, zoom: 1, units: "pct", raw: true, link: false, show: D.recs.map(() => true), t0: D.recs.map(() => 0), active: 0, seed: 1,
             rows: { pair: [...D.default_rows.pair], ref: [...(D.default_rows.ref || [])] } };
 const winLen = r => S.win ? Math.min(S.win, r.n / r.fs) : r.n / r.fs;
 const unitFactor = (t, sn) => S.units === "pct" ? 100 / t.bright : S.units === "noise" ? 1 / sn : 1;
@@ -158,7 +185,28 @@ const nRows = () => Math.max(...D.recs.map((r, i) => S.show[i] ? S.rows[r.group]
 const fmtTime = s => Math.floor(s / 60) + ":" + String((s % 60).toFixed(1)).padStart(4, "0");
 
 // ---------------------------------------------------------------- drawing
-const ROW = 104, BEH = 50, AXIS = 22, ML = 46, MR = 6, TOP = 14;
+const ROW = 104, BEH = 46, NBEH = 3, AXIS = 22, ML = 46, MR = 6, TOP = 14;
+
+// ---------------------------------------------------------------- movement classes (same rules as movement_states.py)
+const CLS = [["still", "#e8e7e2"], ["face moving, image steady", "#e2daf5"], ["image moved", "#f6d5cd"], ["camera off", "#f5e9d3"]];
+function classify(r) {
+  const key = S.mult + "|" + S.jawLim;
+  if (r.clsKey !== key) {
+    const c = new Uint8Array(r.n), lim = r.mv ? r.mv.lim * S.mult : Infinity;
+    for (let i = 0; i < r.n; i++) c[i] = isNaN(r.behv[i]) ? 3 : r.mv && (r.disp[i] > lim || r.jaw[i] > S.jawLim) ? 2 : r.still && r.still[i] ? 0 : 1;
+    r.cls = c; r.clsKey = key;
+  }
+  return r.cls;
+}
+function shade(g, r, i0, i1, X, y, h) {
+  const c = classify(r); let a = i0;
+  for (let i = i0 + 1; i <= i1; i++) if (i === i1 || c[i] !== c[a]) { g.fillStyle = CLS[c[a]][1]; g.fillRect(X(a), y, Math.max(0.6, X(i) - X(a)), h); a = i; }
+}
+function stretches(r, k, minS) {
+  const c = classify(r), out = []; let a = -1;
+  for (let i = 0; i <= r.n; i++) { const on = i < r.n && c[i] === k; if (on && a < 0) a = i; else if (!on && a >= 0) { if (i - a >= minS * r.fs) out.push([a, i]); a = -1; } }
+  return out;
+}
 function setup(cv, h) {
   const w = cv.clientWidth || cv.parentElement.clientWidth || 600, dpr = window.devicePixelRatio || 1;
   cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + "px";
@@ -178,6 +226,11 @@ function polyline(g, y, i0, i1, X, Y, width) {            // min/max per pixel c
     }
   }
   g.stroke();
+}
+function runs(y, i0, i1) {                                // [start, stop, has a value] stretches of y between i0 and i1
+  const out = []; let a = i0;
+  for (let i = i0 + 1; i <= i1; i++) if (i === i1 || isNaN(y[i]) !== isNaN(y[a])) { out.push([a, i, !isNaN(y[a])]); a = i; }
+  return out;
 }
 const rangeCache = new Map();
 function traceRange(r, t) {                               // 0.5th and 99.9th percentile of the smoothed trace, counts
@@ -199,19 +252,13 @@ function rowLimits(i) {                                   // one y range per row
 }
 function drawColumn(ri) {
   if (!S.show[ri]) return;
-  const r = D.recs[ri], col = r.ui, rows = nRows(), h = TOP + rows * ROW + BEH + AXIS;
+  const r = D.recs[ri], col = r.ui, rows = nRows(), h = TOP + rows * ROW + NBEH * BEH + AXIS;
   const { g, w } = setup(col.main, h), pw = w - ML - MR;
   const len = winLen(r); S.t0[ri] = Math.max(0, Math.min(S.t0[ri], r.n / r.fs - len));
   const t0 = S.t0[ri], i0 = Math.floor(t0 * r.fs), i1 = Math.min(r.n, Math.ceil((t0 + len) * r.fs));
   const X = i => ML + (i / r.fs - t0) / len * pw;
-  if (r.still) {                                          // face-still stretches
-    g.fillStyle = "#e8e7e2";
-    let a = -1;
-    for (let i = i0; i <= i1; i++) {
-      const s = i < i1 && r.still[i];
-      if (s && a < 0) a = i; else if (!s && a >= 0) { g.fillRect(X(a), TOP, Math.max(1, X(i) - X(a)), rows * ROW); a = -1; }
-    }
-  }
+  shade(g, r, i0, i1, X, TOP, rows * ROW + NBEH * BEH);
+  const off = runs(r.behv, i0, i1).filter(q => !q[2]);    // camera off
   g.fillStyle = "#52514e"; g.textAlign = "center";
   for (const [name, a, b] of r.blocks) {
     const xa = Math.max(ML, X(a * r.fs)), xb = Math.min(w - MR, X(b * r.fs));
@@ -248,21 +295,37 @@ function drawColumn(ri) {
     const tw = g.measureText(label).width;
     g.fillStyle = "#fcfcfbcc"; g.fillRect(ML + 8, top + 2, tw + 6, 13); g.fillStyle = "#0b0b0b"; g.fillText(label, ML + 11, top + 12);
   }
-  // behaviour row and time axis
+  // stimulus onsets
+  if (r.mv && len <= 600) for (const q of r.mv.trials) if (q.i >= i0 && q.i < i1) {
+    const x = X(q.i);
+    g.strokeStyle = "#7a5cc855"; g.beginPath(); g.moveTo(x, TOP); g.lineTo(x, TOP + rows * ROW); g.stroke();
+    g.fillStyle = "#5b3fa8"; g.beginPath(); g.moveTo(x - 4, TOP - 1); g.lineTo(x + 4, TOP - 1); g.lineTo(x, TOP + 6); g.fill();
+  }
+  // behaviour rows and time axis
   const bt = TOP + rows * ROW;
   let bmax = 0; for (let i = 0; i < r.n; i += 7) if (r.behv[i] > bmax) bmax = r.behv[i];
-  bmax = r.beh.still_below !== null ? 6 : Math.min(bmax, 6);
-  const BY = v => bt + BEH - 3 - Math.min(v, bmax) / bmax * (BEH - 10);
-  g.strokeStyle = "#52514e"; g.lineWidth = 0.8; polyline(g, r.behv, i0, i1, X, BY, pw);
-  if (r.beh.still_below !== null) { g.setLineDash([2, 3]); g.strokeStyle = "#9a998f"; g.beginPath(); g.moveTo(ML, BY(r.beh.still_below)); g.lineTo(w - MR, BY(r.beh.still_below)); g.stroke(); g.setLineDash([]); }
-  g.textAlign = "left"; g.fillStyle = "#fcfcfbdd"; g.fillRect(ML + 1, bt + 1, g.measureText(r.beh.name).width + 8, 12);
-  g.fillStyle = "#52514e"; g.fillText(r.beh.name, ML + 4, bt + 10);
+  const beh = [{ name: r.beh.name, y: r.behv, max: r.beh.still_below !== null ? 6 : Math.min(bmax, 6), line: r.beh.still_below }];
+  if (r.mv) beh.push({ name: "image distance from rest (px, 1 s mean)", y: r.disp, max: 4, line: r.mv.lim * S.mult },
+                     { name: "jaw-box motion (1 s mean; follows whisking too)", y: r.jaw, max: 4, line: isFinite(S.jawLim) ? S.jawLim : null });
+  beh.forEach((q, k) => {
+    const top = bt + k * BEH, BY = v => top + BEH - 3 - Math.min(v, q.max) / q.max * (BEH - 10);
+    g.strokeStyle = "#a9a89f"; g.beginPath(); g.moveTo(ML, top + 0.5); g.lineTo(w - MR, top + 0.5); g.stroke();
+    g.strokeStyle = "#52514e"; g.lineWidth = 0.8;
+    for (const [a, z, ok] of runs(q.y, i0, i1)) if (ok) polyline(g, q.y, a, z, X, BY, pw * (z - a) / (i1 - i0));
+    if (q.line !== null) { g.setLineDash([2, 3]); g.strokeStyle = "#6f6e66"; g.beginPath(); g.moveTo(ML, BY(q.line)); g.lineTo(w - MR, BY(q.line)); g.stroke(); g.setLineDash([]); }
+    g.fillStyle = "#52514e"; g.textAlign = "right"; g.fillText(String(q.max.toFixed(0)), ML - 6, top + 12); g.fillText("0", ML - 6, top + BEH - 2);
+    g.textAlign = "left"; g.fillStyle = "#fcfcfbdd"; g.fillRect(ML + 1, top + 1, g.measureText(q.name).width + 8, 12);
+    g.fillStyle = "#52514e"; g.fillText(q.name, ML + 4, top + 10);
+  });
+  g.fillStyle = "#52514e"; g.textAlign = "center";
+  for (const [a, z] of off) if (X(z) - X(a) > 62) g.fillText("camera off", (X(a) + X(z)) / 2, bt + BEH / 2 + 4);
   const step = niceStep(len / 6, true);
   g.textAlign = "center";
   for (let s = Math.ceil(t0 / step) * step; s <= t0 + len; s += step) {
     const x = X(s * r.fs);
-    g.strokeStyle = "#9a998f"; g.beginPath(); g.moveTo(x, bt + BEH); g.lineTo(x, bt + BEH + 4); g.stroke();
-    g.fillText(Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0"), Math.min(Math.max(x, ML + 12), w - 16), bt + BEH + 15);
+    const by = bt + beh.length * BEH;
+    g.strokeStyle = "#9a998f"; g.beginPath(); g.moveTo(x, by); g.lineTo(x, by + 4); g.stroke();
+    g.fillStyle = "#52514e"; g.fillText(Math.floor(s / 60) + ":" + String(Math.round(s % 60)).padStart(2, "0"), Math.min(Math.max(x, ML + 12), w - 16), by + 15);
   }
   col.range.textContent = fmtTime(t0) + " – " + fmtTime(t0 + len);
   col.geom = { pw, rows };
@@ -275,7 +338,7 @@ function niceStep(x, time) {
 function drawOverview(ri) {
   const r = D.recs[ri], col = r.ui, { g, w, h } = setup(col.over, 44), pw = w - ML - MR, t = r.byKey.mean;
   const dur = r.n / r.fs, X = i => ML + i / r.n * pw, c = get(r, t, S.sigIdx), [lo, hi] = traceRange(r, t);
-  if (r.still) { g.fillStyle = "#e8e7e2"; for (let i = 0; i < r.n; i += Math.max(1, Math.floor(r.n / pw / 2))) if (r.still[i]) g.fillRect(X(i), 0, 1, h); }
+  shade(g, r, 0, r.n, X, 0, h);
   g.strokeStyle = r.color; g.lineWidth = 0.8; polyline(g, c.sm, 0, r.n, X, v => h - 4 - (v - lo) / (hi - lo || 1) * (h - 8), pw);
   const x0 = ML + S.t0[ri] / dur * pw, x1 = ML + (S.t0[ri] + winLen(r)) / dur * pw;
   g.strokeStyle = "#0b0b0b"; g.lineWidth = 1.5; g.strokeRect(x0, 1, Math.max(3, x1 - x0), h - 2);
@@ -299,6 +362,131 @@ function jumpBump(ri, dir) {
   const next = dir > 0 ? list.find(q => q.p > mid + r.fs) : [...list].reverse().find(q => q.p < mid - r.fs);
   if (next) moveTo(ri, next.p / r.fs - len / 2);
 }
+function jumpClass(ri, dir) {
+  const r = D.recs[ri], len = winLen(r), list = stretches(r, +$("jumpcls").value, 2), mid = (S.t0[ri] + len / 2) * r.fs;
+  const next = dir > 0 ? list.find(q => q[0] > mid + r.fs) : [...list].reverse().find(q => q[0] < mid - r.fs);
+  if (next) moveTo(ri, next[0] / r.fs - len / 2);
+}
+function classTable() {
+  const host = $("classes"); host.textContent = "";
+  const table = el("table"), h1 = el("tr"), h2 = el("tr");
+  h1.append(el("th", {}, "movement class"));
+  h2.append(el("th", {}, ""));
+  for (const r of D.recs) {
+    h1.append(el("th", { colSpan: 3, style: "text-align:center;color:" + r.color }, r.label));
+    for (const t of ["minutes (share)", "activity (% of brightness)", "bumps per ROI per min"]) h2.append(el("th", {}, t));
+  }
+  table.append(h1, h2);
+  const out = {};
+  for (let k = 0; k < 4; k++) {
+    const tr = el("tr"), name = el("td"), key = el("span", { className: "key" });
+    key.style.background = CLS[k][1]; name.append(key, CLS[k][0]); tr.append(name);
+    for (const r of D.recs) {
+      const c = classify(r), m = r.byKey.mean; let n = 0, sum = 0;
+      for (let i = 0; i < r.n; i++) if (c[i] === k) { n++; sum += m.x[i]; }
+      const minutes = n / r.fs / 60, act = n ? 100 * sum / n / m.bright : NaN;
+      const rate = minutes > 0.2 && k < 3 ? median(r.traces.filter(t => t.main).map(t => bumps(r, t, S.sigIdx, S.k).list.filter(q => c[q.p] === k).length / minutes)) : NaN;
+      (out[r.label] = out[r.label] || []).push([minutes, act, rate]);
+      for (const v of [minutes.toFixed(1) + " (" + (100 * n / r.n).toFixed(0) + " %)", k < 3 && minutes > 0.2 ? act.toFixed(1) : "-", isNaN(rate) ? "-" : rate.toFixed(1)]) tr.append(el("td", {}, v));
+    }
+    table.append(tr);
+  }
+  host.append(table, el("p", { className: "sub" }, "Activity = mean trace of the ROIs above its slow low level, averaged over the frames of the class. Under 0.2 min nothing is shown."));
+  return out;
+}
+
+// ---------------------------------------------------------------- stimulus trials (numbers as movement_states.py)
+const meanOf = (x, a, b) => { let s = 0; for (let i = a; i < b; i++) s += x[i]; return s / (b - a); };
+const respOf = (r, t, i) => { const w = Math.round(r.fs); return 100 * (meanOf(t.x, i + Math.round(0.7 * r.fs), i + Math.round(2.0 * r.fs)) - meanOf(t.x, i - w, i)) / t.bright; };
+function trialRows(r, type, t) {
+  const c = classify(r), w = Math.round(r.fs);
+  return r.mv.trials.filter(q => q.type === type).map(q => {
+    let off = false, moved = false;
+    for (let j = q.i - w; j < q.i + 2 * w; j++) { if (c[j] === 3) off = true; if (c[j] === 2) moved = true; }
+    const resp = respOf(r, t, q.i), matched = q.nb.length ? q.nb.reduce((a, j) => a + respOf(r, t, j), 0) / q.nb.length : NaN;
+    return { i: q.i, nb: q.nb, group: off || !q.nb.length ? "off" : moved ? "moved" : "steady", left: resp - matched };
+  });
+}
+function interval(v) {                                    // mean and 95 % interval (trials resampled)
+  const rand = rng(12345), means = [];
+  for (let b = 0; b < 2000; b++) { let s = 0; for (let i = 0; i < v.length; i++) s += v[Math.floor(rand() * v.length)]; means.push(s / v.length); }
+  means.sort((a, b) => a - b);
+  return [v.reduce((a, q) => a + q, 0) / v.length, means[50], means[1949]];
+}
+function flashTrace(r) {
+  const row = +$("ftrace").value;
+  return row ? rowTrace(r, row) || r.byKey.mean : r.byKey.mean;
+}
+function curves(r, t, list) {                             // per trial: trace and face motion from -2 to 5 s, and the same averaged over its matched moments
+  const w = Math.round(r.fs), sm = get(r, t, S.sigIdx).sm, f = 100 / t.bright;
+  const one = i => { const base = meanOf(sm, i - w, i), a = new Float64Array(7 * w); for (let k = 0; k < 7 * w; k++) a[k] = (sm[i - 2 * w + k] - base) * f; return a; };
+  const faceOf = i => { const a = new Float64Array(7 * w); for (let k = 0; k < 7 * w; k++) a[k] = r.behv[i - 2 * w + k]; return a; };
+  const avg = arrs => { const a = new Float64Array(7 * w); for (let k = 0; k < 7 * w; k++) { let s = 0, n = 0; for (const q of arrs) if (!isNaN(q[k])) { s += q[k]; n++; } a[k] = n ? s / n : NaN; } return a; };
+  const each = list.map(q => one(q.i));
+  return { each, mean: avg(each), ref: avg(list.map(q => avg(q.nb.map(one)))), face: avg(list.map(q => faceOf(q.i))), faceRef: avg(list.map(q => avg(q.nb.map(faceOf)))) };
+}
+function flashPanel() {
+  const host = $("flash"); host.textContent = "";
+  const type = $("stim").value, out = {}, cells = [], all = [];
+  D.recs.forEach((r, ri) => {
+    const col = el("div", { className: "col" }), head = el("h3"), sw = el("span", { className: "sw" }), t = flashTrace(r);
+    sw.style.background = r.color; head.append(sw, r.label + (r.mv ? " · " + t.name : "")); col.append(head); host.append(col);
+    const rows = r.mv ? trialRows(r, type, t) : [];
+    if (!rows.length) { col.append(el("div", { className: "meta" }, "no such stimulus in this recording")); return; }
+    const nOff = rows.filter(q => q.group === "off").length;
+    if (nOff) col.append(el("div", { className: "meta" }, nOff + " trials without video left out"));
+    for (const [group, name] of [["steady", "image steady"], ["moved", "image moved"]]) {
+      const list = rows.filter(q => q.group === group), title = el("div", { className: "ftitle" });
+      col.append(title);
+      if (!list.length) { title.textContent = name + ": no trials"; out[r.label + " " + group] = [0, null]; continue; }
+      const ci = interval(list.map(q => q.left)), above = list.filter(q => q.left > 0).length;
+      out[r.label + " " + group] = [list.length, ci[0]];
+      const sign = v => (v >= 0 ? "+" : "") + v.toFixed(1);
+      title.append(el("b", {}, name + ": " + list.length + " trials"), " · response beyond movement " + sign(ci[0]) + " %" + (list.length >= 5 ? " [" + sign(ci[1]) + ", " + sign(ci[2]) + "], " + above + " of " + list.length + " above" : " (too few to judge)"));
+      const cv = el("canvas"), chips = el("div", { className: "fchips" });
+      col.append(cv, chips);
+      for (const q of list) {
+        const b = el("button", { className: "chip", title: "show this trial in the traces above" }, fmtTime(q.i / r.fs).split(".")[0] + "  " + sign(q.left));
+        b.style.borderColor = q.left > 0 ? r.color : "#c9c8c0";
+        b.onclick = () => {
+          if (!S.win || S.win > 60) { S.win = 30; $("win").value = "30"; }
+          S.t0[ri] = q.i / r.fs - winLen(r) / 2; redraw();
+          window.scrollTo({ top: $("cols").offsetTop - document.querySelector(".controls").offsetHeight - 4, behavior: "smooth" });
+        };
+        chips.append(b);
+      }
+      const c = curves(r, t, list); for (const a of c.each) for (let k = 0; k < a.length; k += 3) all.push(a[k]);
+      cells.push({ cv, r, c });
+    }
+  });
+  if (!cells.length) return out;
+  all.sort((a, b) => a - b);
+  let lo = all[Math.floor(0.02 * (all.length - 1))], hi = all[Math.floor(0.98 * (all.length - 1))];
+  for (const q of cells) for (const a of [q.c.mean, q.c.ref]) for (const v of a) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  for (const { cv, r, c } of cells) {
+    const H = 150, FH = 44, { g, w } = setup(cv, H + FH + 16), pw = w - ML - MR, n = c.mean.length;
+    const X = k => ML + k / n * pw, XS = s => ML + (s + 2) / 7 * pw, Y = v => H - 4 - (v - lo) / (hi - lo) * (H - 8), FY = v => H + FH - 3 - Math.min(v, 6) / 6 * (FH - 8);
+    g.fillStyle = "#fff"; g.fillRect(ML, 0, pw, H + FH);
+    if (type === "flash") { g.fillStyle = "#e6ddf8"; g.fillRect(XS(0), 0, XS(0.5) - XS(0), H + FH); }
+    g.fillStyle = "#6f6e66"; g.fillRect(XS(0.7), 1, XS(2) - XS(0.7), 3);
+    g.strokeStyle = "#7a5cc8"; g.beginPath(); g.moveTo(XS(0), 0); g.lineTo(XS(0), H + FH); g.stroke();
+    g.strokeStyle = "#d8d7d0"; g.beginPath(); g.moveTo(ML, Y(0)); g.lineTo(w - MR, Y(0)); g.moveTo(ML, H + 0.5); g.lineTo(w - MR, H + 0.5); g.stroke();
+    g.save(); g.beginPath(); g.rect(ML, 0, pw, H); g.clip();
+    g.strokeStyle = "#b9b8b055"; g.lineWidth = 0.8; for (const a of c.each) polyline(g, a, 0, n, X, Y, pw);
+    g.strokeStyle = r.color; g.lineWidth = 2.4; polyline(g, c.mean, 0, n, X, Y, pw);
+    g.setLineDash([5, 4]); g.strokeStyle = "#0b0b0b"; g.lineWidth = 1.5; polyline(g, c.ref, 0, n, X, Y, pw); g.setLineDash([]);
+    g.restore();
+    g.lineWidth = 1.6; g.strokeStyle = r.color; polyline(g, c.face, 0, n, X, FY, pw);
+    g.setLineDash([5, 4]); g.strokeStyle = "#0b0b0b"; g.lineWidth = 1.2; polyline(g, c.faceRef, 0, n, X, FY, pw); g.setLineDash([]);
+    g.fillStyle = "#52514e"; g.textAlign = "right";
+    const step = niceStep((hi - lo) / 4);
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) g.fillText(String(+v.toFixed(1)), ML - 6, Y(v) + 3);
+    g.fillText("face", ML - 6, H + 20); g.fillText("motion", ML - 6, H + 32);
+    g.textAlign = "left"; g.fillText("% of brightness, change from the 1 s before", ML + 4, 14);
+    g.textAlign = "center"; for (let s = -2; s <= 5; s++) g.fillText(s + (s === 5 ? " s" : ""), Math.min(Math.max(XS(s), ML + 6), w - 10), H + FH + 12);
+  }
+  return out;
+}
 function buildColumns() {
   D.recs.forEach((r, ri) => {
     const col = el("div", { className: "col" }), head = el("h3"), sw = el("span", { className: "sw" });
@@ -311,8 +499,10 @@ function buildColumns() {
     btn("»", "one window forward", () => moveTo(ri, S.t0[ri] + winLen(r)));
     btn("‹ bump", "previous bump of the first ROI shown", () => jumpBump(ri, -1));
     btn("bump ›", "next bump of the first ROI shown", () => jumpBump(ri, 1));
+    btn("‹ class", "previous stretch of the movement class chosen above", () => jumpClass(ri, -1));
+    btn("class ›", "next stretch of the movement class chosen above", () => jumpClass(ri, 1));
     nav.append(range);
-    col.append(head, el("div", { className: "meta" }, r.settings), over, nav, main);
+    col.append(head, el("div", { className: "meta" }, r.settings + (r.mv ? " · image at rest within " + r.mv.lim.toFixed(2) + " px · jaw box vs whisking r = " + r.mv.r_jaw_whisk.toFixed(2) : "")), over, nav, main);
     $("cols").append(col);
     r.ui = { col, over, main, range };
     let drag = false;
@@ -332,9 +522,10 @@ function hover(ri, e) {
   const f = (x - ML) / col.geom.pw; if (f < 0 || f > 1) { tip.style.display = "none"; return; }
   const i = Math.min(r.n - 1, Math.max(0, Math.round((S.t0[ri] + f * winLen(r)) * r.fs)));
   drawColumn(ri);
-  const g = col.main.getContext("2d"); g.strokeStyle = "#0b0b0b55"; g.beginPath(); g.moveTo(x, TOP); g.lineTo(x, TOP + col.geom.rows * ROW + BEH); g.stroke();
+  const g = col.main.getContext("2d"); g.strokeStyle = "#0b0b0b55"; g.beginPath(); g.moveTo(x, TOP); g.lineTo(x, TOP + col.geom.rows * ROW + NBEH * BEH); g.stroke();
   const row = Math.floor((y - TOP) / ROW), t = row >= 0 && row < col.geom.rows ? rowTrace(r, row) : null;
-  let text = fmtTime(i / r.fs) + "   " + r.beh.name + " " + r.behv[i].toFixed(2) + (r.still ? (r.still[i] ? " (still)" : "") : "");
+  let text = fmtTime(i / r.fs) + "   " + r.beh.name + " " + (isNaN(r.behv[i]) ? "- (camera off)" : r.behv[i].toFixed(2)) + (r.still ? (r.still[i] ? " (still)" : "") : "");
+  if (r.mv) text += "\nimage " + r.disp[i].toFixed(2) + " px from rest · jaw box " + (isNaN(r.jaw[i]) ? "-" : r.jaw[i].toFixed(2)) + "\nclass: " + CLS[classify(r)[i]][0];
   if (t) {
     const c = bumps(r, t, S.sigIdx, S.k), fac = unitFactor(t, c.sn);
     text += "\n" + t.name + ": " + (c.sm[i] * fac).toFixed(1) + " " + unitName();
@@ -357,7 +548,7 @@ function chips(host, group, title) {
       const at = S.rows[group].indexOf(key);
       if (at >= 0) S.rows[group].splice(at, 1);
       else { S.rows[group].push(key); S.rows[group].sort((a, b) => keys.indexOf(a) - keys.indexOf(b)); }
-      chips(host, group, title); redraw(); gallery();
+      chips(host, group, title); redraw(); gallery(); flashPanel();
     };
     host.append(c);
   }
@@ -420,7 +611,7 @@ function update(full) {
   $("sigv").textContent = D.sigs[S.sigIdx] + " s"; $("thrv").textContent = S.k.toFixed(2) + " x";
   $("chance").textContent = "pure noise: " + chanceRate(30, S.sigIdx, S.k).toFixed(3) + " bumps/min";
   redraw();
-  if (full) { statsTable(); gallery(); }
+  if (full) { statsTable(); gallery(); classTable(); flashPanel(); }
 }
 function init() {
   buildColumns();
@@ -441,18 +632,29 @@ function init() {
   $("raw").onchange = e => { S.raw = e.target.checked; redraw(); };
   $("link").onchange = e => { S.link = e.target.checked; };
   $("resample").onclick = () => { S.seed++; gallery(); };
+  const limits = () => {
+    S.mult = +$("mult").value; S.jawLim = +$("jawlim").value > 4.05 ? Infinity : +$("jawlim").value;
+    $("multv").textContent = S.mult.toFixed(1) + " x"; $("jawv").textContent = isFinite(S.jawLim) ? S.jawLim.toFixed(1) : "off";
+  };
+  limits();
+  for (const id of ["mult", "jawlim"]) { $(id).oninput = () => { limits(); redraw(); }; $(id).onchange = () => { limits(); redraw(); classTable(); flashPanel(); }; }
+  $("stim").onchange = flashPanel; $("ftrace").onchange = flashPanel;
   window.addEventListener("keydown", e => {
     if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
     const r = D.recs[S.active];
     if (e.key === "ArrowRight") { moveTo(S.active, S.t0[S.active] + winLen(r) / 4); e.preventDefault(); }
     if (e.key === "ArrowLeft") { moveTo(S.active, S.t0[S.active] - winLen(r) / 4); e.preventDefault(); }
   });
-  window.addEventListener("resize", () => { redraw(); gallery(); });
+  window.addEventListener("resize", () => { redraw(); gallery(); flashPanel(); });
   update(true);
   if (location.hash === "#test") {                        // counts per trace at the default settings, to compare with events_pair.py
     const out = {};
     for (const r of D.recs) { out[r.label] = {}; for (const t of r.traces) out[r.label][t.key] = bumps(r, t, S.sigIdx, S.k).list.length; }
     D.recs.forEach((r, i) => drawColumn(i));
+    out._classes = classTable();
+    out._trials = {};
+    for (const type of ["flash", "fff", "square"]) { $("stim").value = type; out._trials[type] = flashPanel(); }
+    $("stim").value = "flash"; flashPanel();
     const box = $("testout"); if (!box.textContent) box.textContent = JSON.stringify(out);
   }
 }

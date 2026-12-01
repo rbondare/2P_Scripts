@@ -43,6 +43,8 @@ P.xc_max_lag_s   = 10;
 P.grp_r_thr      = 0.8;         % ROI groups of the spontaneous panels (average linkage)
 P.tuning_bins    = 10;
 P.pupil_lag_s    = 1.2;         % axon(t) against pupil(t + lag) in the tuning curves and per-ROI map
+P.odd_drop       = 0.2;         % figures 4 and 6: "odd" ROI = r with the mean of the others more than this below the median of the population ...
+P.odd_max        = 3;           % ... labelled: at most this many (lowest first)
 
 %% stimuli
 P.stim_dt     = 'native';       % 'native' frame rate (as V3) | 'grid' (0.2 s, as the Python figures)
@@ -60,7 +62,40 @@ P.show_block = 1;               % repeat shown as the continuous example
 
 %% pupil dilations (pupil_dilation/pupil_events.py)
 P.pupil_med_s = 0.2;  P.pupil_gap_s = 1;  P.pupil_delta = 5;  P.pupil_onset_frac = 0.10;  P.pupil_min_dur = 0.5;  P.pupil_slow_s = 10;
-P.pupil_win = [-3 5];  P.pupil_base = [-2.5 -1.5];  P.pupil_resp = [-1 1.5];  P.pupil_n_shift = 500;
+% baseline -3..-2 s: the pupil is still flat there and it ends well before onset (axons lead the pupil); response 0..2 s: from the start of the dilation, so the
+% pre-onset dip is not averaged into it (until 2026-11-30: -2.5..-1.5 and -1..1.5)
+P.pupil_win = [-3 5];  P.pupil_base = [-3 -2];  P.pupil_resp = [0 2];  P.pupil_n_shift = 500;
+P.pupil_show_z = true;          % pupil figures also show the axon as a session z-score without baseline subtraction
+
+%% pupil dilation classes (v4_pupil)
+% spontaneous = the dilation starts inside a dedicated grey period (spontaneous block, recorded grey before / after looming); task pauses are their own class
+% (darker screen); after <stimulus> = it starts within this window after an onset of that stimulus; other = everything else
+P.pupil_grey_skip_s = 10;       % a grey period / task pause counts from this long after it starts (the pupil is still reacting to what came before)
+P.pupil_stim_win = struct('flash', [0 3], 'fff', [0 5], 'bar', [0 6], 'loom_expand', [0 3], 'loom_recede', [0 3], 'square', [0 3]);
+P.pupil_chance_n = 200;         % onsets shifted within their block: how many dilations fall in the window by chance
+
+%% control blebs: bright round spots that are not axons (motion control, as Collins et al. 2023)
+P.blebs = 'picked';             % 'picked' (your clicked picks) | 'proposed' (automatic proposals, not checked by you) | 'off'
+P.bleb_dir = fullfile(P.repo, 'axon analysis', 'blebs');        % your picks, one csv per recording
+P.bleb_cache = 'C:\Users\rbondarenko\2P_cache\v4_blebs';        % spot traces read from suite2p data.bin
+P.bleb_pick_if_missing = true;  % V4 / task V2: open the picking window when a recording has no picks yet
+P.bleb_n_propose = 30;          % brightest candidates selected in the picking window
+P.bleb_n_extract = 80;          % brightest candidates whose traces are read (so that changing picks needs no second read)
+P.bleb_area_px = [8 150];
+P.bleb_max_elong = 1.8;         % major / minor axis
+P.bleb_min_solidity = 0.8;
+P.bleb_contrast = 3;            % peak above the local background, in units of the local spread
+P.bleb_gap_px = 6;              % closest distance to an accepted ROI
+P.bleb_activity_prct = 75;      % proposals: mean of the suite2p correlation image below this percentile of the field of view
+P.bleb_drop_active = true;      % leave out picked spots whose trace passes the signal-like (calcium transient) criterion
+P.bleb_neuropil = [];           % neuropil factor of the blebs; [] = P.neuropil_factor, as the ROIs
+P.bleb_min_neu_px = 350;        % neuropil ring (suite2p default size)
+
+%% example traces (v4_fig_traces)
+P.trace_win = [];               % [t0 t1] in s from the start of the recording; [] = picked automatically (variable axon trace, quiet and moving)
+P.trace_win_s = 180;            % length of the automatic window
+P.trace_zoom_s = 20;            % length of the two enlarged stretches
+P.trace_n_roi = 5;              % single ROIs shown
 
 %% saccades (paper_figures/event_triggered.detect_saccades, saccade_valid)
 P.sacc_deg = 4;  P.sacc_mad = 8;  P.sacc_move_s = 0.1;  P.sacc_refrac_s = 0.5;  P.sacc_onset_frac = 0.25;

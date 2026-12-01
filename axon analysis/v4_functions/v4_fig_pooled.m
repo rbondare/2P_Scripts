@@ -2,6 +2,7 @@ function v4_fig_pooled(kind, P, A, grp, name)
 % V4_FIG_POOLED  figures of one pooled group.  A = cell array of v4_pool_session results (the group's recordings), grp = group entry of v4_groups
 %   kind 'stimulus' (identical stimulus) | 'events' (behaviour events) | 'corr' (correlations with the shuffled control) | 'lick' (lick classes)
 % One line per recording, thick line = mean of the mouse means (only with >= 2 recordings); no statistics across recordings.
+% Dotted lines = mean of the control blebs of the same recording (same colour), where blebs were picked.
 s = v4_style();
 N = numel(A);
 names = cellfun(@(r) r.short, A, 'UniformOutput', false);
@@ -31,6 +32,7 @@ switch kind
         for i = 1:N; text(a, t(1), cut(i) - numel(A{i}.sel) / 2, [' ' names{i}], 'FontSize', 6, 'Interpreter', 'none'); end
         curves = cellfun(@(r) mean(r.stim.(k).pop, 2, 'omitnan').', A, 'UniformOutput', false);
         a = nexttile(tl, 2 * N + 1, [1 N]);  lines_(a, t, curves, names, mice, col);  ylabel(a, 'dF/F');
+        dotted_(a, t, cellfun(@(r) r.stim.(k).bleb, A, 'UniformOutput', false), col);
         txt = cellfun(@(r) sprintf('%s: %+.3f (shifted onsets p %.3f)', r.short, r.stim.(k).null.obs, r.stim.(k).null.p), A, 'UniformOutput', false);
         title(a, {strjoin(txt(1:min(2, end)), '   |   '), strjoin(txt(3:end), '   |   ')}, 'FontWeight', 'normal', 'FontSize', 6);
         bl = {'whisk', 'pupil', 'loco'};
@@ -57,42 +59,48 @@ switch kind
             s.save(fh, P, 'pooled_V4', ['hitmiss_' name]);
         end
     case 'events'
-        ev = {'pupil', 'spontaneous pupil dilations'; 'saccade', 'saccades (SD)'; 'start', 'movement / licking starts'; 'running', 'running starts'};
-        fh = s.fig(['Pooled events: ' name], max(18, 4.5 * N + 6), 22);
-        tl = tiledlayout(fh, size(ev, 1), N + 2, 'TileSpacing', 'compact', 'Padding', 'compact');
-        s.title(tl, {grp.label, ['behaviour events | ' mouse_note]});
-        for q = 1:size(ev, 1)
-            has = cellfun(@(r) isfield(r.ev, ev{q, 1}) && r.ev.(ev{q, 1}).n >= 3, A);
-            vv = [];
-            for i = find(has); vv = [vv; abs(double(A{i}.ev.(ev{q, 1}).W(:)))]; end %#ok<AGROW>
-            cl = [-1 1] * max(0.1, prctile(vv(isfinite(vv)), 98));  if isempty(vv); cl = [-1 1]; end
-            lab = ev{q, 2};
-            if q == 3 && any(has); lab = A{find(has, 1)}.ev.start.what; end
-            for i = 1:N
-                a = nexttile(tl, (q - 1) * (N + 2) + i);
-                if ~has(i); axis(a, 'off'); text(a, 0.5, 0.5, sprintf('%s\n%s: < 3 events', names{i}, lab), 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontSize', 7); continue; end
-                E = A{i}.ev.(ev{q, 1});
-                s.heat(a, E.lags, double(E.W), cl, s.div, 'event', {names{i}, lab, sprintf('n %d, p %.3f', E.n, E.p)}, '');
-            end
-            a = nexttile(tl, (q - 1) * (N + 2) + N + 1, [1 2]);
-            if any(has)
+        pages = {{'pupil', 'pupil dilations: spontaneous (grey)'; 'pupil_pause', 'pupil dilations: task pause'; 'saccade', 'saccades (SD)'; ...
+                  'start', 'movement / licking starts'; 'running', 'running starts'}, 'events', 'behaviour events'; ...
+                 {'pupil_flash', 'dilations after flash'; 'pupil_fff', 'dilations after full-field flash'; 'pupil_bar', 'dilations after bar'; ...
+                  'pupil_loom_expand', 'dilations after expanding loom'; 'pupil_loom_recede', 'dilations after receding loom'; 'pupil_square', 'dilations after square'}, ...
+                  'pupil_stim', 'pupil dilations after a stimulus (the axon also contains the stimulus response)'};
+        for pg = 1:size(pages, 1)
+            ev = pages{pg, 1};
+            ev = ev(cellfun(@(e) any(cellfun(@(r) isfield(r.ev, e) && r.ev.(e).n >= 3, A)), ev(:, 1)), :);   % rows with data
+            if isempty(ev); continue; end
+            fh = s.fig(['Pooled ' pages{pg, 3} ': ' name], max(18, 4.5 * N + 6), 2 + 5 * size(ev, 1));
+            tl = tiledlayout(fh, size(ev, 1), N + 2, 'TileSpacing', 'compact', 'Padding', 'compact');
+            s.title(tl, {grp.label, [pages{pg, 3} ' | ' mouse_note ' | dotted = blebs']});
+            for q = 1:size(ev, 1)
+                has = cellfun(@(r) isfield(r.ev, ev{q, 1}) && r.ev.(ev{q, 1}).n >= 3, A);
+                vv = [];
+                for i = find(has); vv = [vv; abs(double(A{i}.ev.(ev{q, 1}).W(:)))]; end %#ok<AGROW>
+                cl = [-1 1] * max(0.1, prctile(vv(isfinite(vv)), 98));  if isempty(vv); cl = [-1 1]; end
+                lab = ev{q, 2};
+                if strcmp(ev{q, 1}, 'start') && any(has); lab = A{find(has, 1)}.ev.start.what; end
+                for i = 1:N
+                    a = nexttile(tl, (q - 1) * (N + 2) + i);
+                    if ~has(i); axis(a, 'off'); text(a, 0.5, 0.5, sprintf('%s\n%s: < 3 events', names{i}, lab), 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontSize', 7); continue; end
+                    E = A{i}.ev.(ev{q, 1});
+                    s.heat(a, E.lags, double(E.W), cl, s.div, 'event', {names{i}, lab, sprintf('n %d, p %.3f', E.n, E.p)}, '');
+                end
+                a = nexttile(tl, (q - 1) * (N + 2) + N + 1, [1 2]);
                 ii = find(has);
                 lags = A{ii(1)}.ev.(ev{q, 1}).lags;
                 curves = cellfun(@(r) r.ev.(ev{q, 1}).mean, A(ii), 'UniformOutput', false);
                 lines_(a, lags, curves, names(ii), mice(ii), col(ii, :));
+                dotted_(a, lags, cellfun(@(r) r.ev.(ev{q, 1}).bleb, A(ii), 'UniformOutput', false), col(ii, :));
                 xlabel(a, 's from event');
                 title(a, [lab ': one line per recording'], 'FontWeight', 'normal', 'FontSize', 7);
-            else
-                axis(a, 'off');
             end
+            s.save(fh, P, 'pooled_V4', [pages{pg, 2} '_' name]);
         end
-        s.save(fh, P, 'pooled_V4', ['events_' name]);
     case 'corr'
         gb = {'pupil', 'whisk', 'jaw', 'pad', 'loco', 'lick'};
         gb = gb(cellfun(@(b) any(cellfun(@(r) isfield(r.xc, b), A)), gb));
         fh = s.fig(['Pooled correlations: ' name], max(18, 4.2 * numel(gb)), 3.8 * N + 7);
         tl = tiledlayout(fh, N + 1, numel(gb), 'TileSpacing', 'compact', 'Padding', 'compact');
-        s.title(tl, {grp.label, 'axon mean vs behaviour, each recording against its own shifted behaviour', mouse_note});
+        s.title(tl, {grp.label, 'axon mean vs behaviour, each recording against its own shifted behaviour; magenta dotted = its control blebs', mouse_note});
         for i = 1:N
             X = A{i}.xc;
             for j = 1:numel(gb)
@@ -102,8 +110,10 @@ switch kind
                 fill(a, [X.lags, fliplr(X.lags)], [d.hi, fliplr(d.lo)], [0.6 0.6 0.6], 'FaceAlpha', 0.35, 'EdgeColor', 'none');
                 yline(a, [-1 1] * d.peak95, '--', 'Color', [0.6 0.6 0.6]);  yline(a, 0, ':');  xline(a, 0, ':');
                 plot(a, X.lags, d.r, 'Color', s.col.(gb{j}), 'LineWidth', 1.4);
+                t_ = sprintf('%s: r %+.2f, p %.3f', s.lab.(gb{j}), d.peak_r, d.p);
+                if isfield(d, 'bleb'); plot(a, X.lags, d.bleb, ':', 'Color', s.col.bleb, 'LineWidth', 1.5);  t_ = sprintf('%s | blebs %+.2f', t_, d.bleb_peak_r); end
                 ylim(a, [-0.45 1]);  xlim(a, [X.lags(1) X.lags(end)]);
-                title(a, sprintf('%s: r %+.2f, p %.3f', s.lab.(gb{j}), d.peak_r, d.p), 'FontWeight', 'normal', 'FontSize', 7);
+                title(a, t_, 'FontWeight', 'normal', 'FontSize', 7);
                 if j == 1; ylabel(a, names{i}, 'Interpreter', 'none'); end
             end
         end
@@ -111,6 +121,9 @@ switch kind
             a = nexttile(tl, N * numel(gb) + j);  hold(a, 'on');
             for i = 1:N
                 if isfield(A{i}.xc, gb{j}); plot(a, A{i}.xc.lags, A{i}.xc.(gb{j}).r, 'Color', col(i, :)); end
+            end
+            for i = 1:N
+                if isfield(A{i}.xc, gb{j}) && isfield(A{i}.xc.(gb{j}), 'bleb'); plot(a, A{i}.xc.lags, A{i}.xc.(gb{j}).bleb, ':', 'Color', col(i, :), 'LineWidth', 1.2); end
             end
             has = cellfun(@(r) isfield(r.xc, gb{j}), A);
             if sum(has) >= 2
@@ -125,7 +138,7 @@ switch kind
         fb = {'pad', 'whisk', 'pupil'};
         fh = s.fig(['Pooled per-ROI: ' name], 18, 7);
         tl = tiledlayout(fh, 1, 3, 'TileSpacing', 'compact', 'Padding', 'compact');
-        s.title(tl, {grp.label, ['r of every signal-like ROI (filled: shift p < 0.01) | ' mouse_note]});
+        s.title(tl, {grp.label, ['r of every signal-like ROI (filled: shift p < 0.01), magenta: every control bleb | ' mouse_note]});
         for j = 1:3
             a = nexttile(tl);  hold(a, 'on');
             for i = 1:N
@@ -135,6 +148,11 @@ switch kind
                 plot(a, x(pv < 0.01), r(pv < 0.01), '.', 'Color', col(i, :), 'MarkerSize', 7);
                 plot(a, x(pv >= 0.01), r(pv >= 0.01), 'o', 'Color', col(i, :), 'MarkerSize', 3);
                 plot(a, i + [-0.3 0.3], median(r, 'omitnan') * [1 1], 'k', 'LineWidth', 1.5);
+                if isfield(A{i}.bleb_perroi, fb{j})
+                    rb = A{i}.bleb_perroi.(fb{j}).r;
+                    plot(a, i + 0.38 + 0.08 * (rand(numel(rb), 1) - 0.5), rb, 'x', 'Color', s.col.bleb, 'MarkerSize', 3);
+                    plot(a, i + [0.33 0.43], median(rb, 'omitnan') * [1 1], 'Color', s.col.bleb, 'LineWidth', 1.5);
+                end
             end
             yline(a, 0, ':');  xlim(a, [0.4, N + 0.6]);  xticks(a, 1:N);  xticklabels(a, names);  xtickangle(a, 30);
             ylabel(a, 'r');  title(a, s.lab.(fb{j}), 'FontWeight', 'normal');
@@ -160,6 +178,7 @@ switch kind
             if any(has)
                 ii = find(has);
                 lines_(a, A{ii(1)}.lick.(cls{c}).tau, cellfun(@(r) r.lick.(cls{c}).mean, A(ii), 'UniformOutput', false), names(ii), mice(ii), col(ii, :));
+                dotted_(a, A{ii(1)}.lick.(cls{c}).tau, cellfun(@(r) r.lick.(cls{c}).bleb, A(ii), 'UniformOutput', false), col(ii, :));
                 title(a, cn{c}, 'FontWeight', 'normal', 'FontSize', 7);  xlabel(a, 's');
             end
         end
@@ -178,6 +197,13 @@ if numel(curves) >= 2
 end
 xline(a, 0, 'k--');  yline(a, 0, ':');  xlim(a, [t(1) t(end)]);
 legend(a, h, leg, 'FontSize', 5, 'Location', 'best', 'Interpreter', 'none');
+end
+
+function dotted_(a, t, curves, col)
+% control blebs: one dotted line per recording that has them (not part of the legend or of the mean)
+for i = 1:numel(curves)
+    if ~isempty(curves{i}); plot(a, t, curves{i}, ':', 'Color', col(i, :), 'LineWidth', 1.4, 'HandleVisibility', 'off'); end
+end
 end
 
 function m = mouse_mean(M, mice)

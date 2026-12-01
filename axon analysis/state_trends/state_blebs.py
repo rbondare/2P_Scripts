@@ -4,8 +4,8 @@ Question (user): are the quiet / active effects of the LC axons just motion?  Co
 A recording gets blebs when it has picks (axon analysis/blebs/<session>_blebs.csv) AND cached traces (2P_cache/v4_blebs/<session>.mat, v4_bleb_extract), so
 picking more recordings and re-running this script adds them.
 
-"State" is face movement only (state_trends.py): quiet = ln(whisker-pad motion energy), Gaussian-smoothed (SD 1 s), below the recording's cut-off
-(quiet_cut.py); active = every other frame with video.  Where the cut-off is lowered, everything is also computed with the old one and listed in the table
+"State" is face movement only (state_trends.py): quiet = whisker-pad motion energy below the recording's cut-off, by the rule of quiet_cut.py (60 ms smoothing,
+pauses / bouts under 0.3 s joined / dropped; 2026-12-01); active = every other step with video.  Where the cut-off is lowered, everything is also computed with the old one and listed in the table
 (drawn into the figure only with state_trends.SHOW_OLD).
 Blebs are processed exactly like the axon ROIs (neuropil factor 0.5, running-percentile dF/F, 0.2 s grid); picks with calcium-like transients are left out (as V4).
 Compared per single bleb, never as a bleb mean: motion moves different spots in opposite directions, so the mean cancels.
@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE); sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'rb24_recordings'))
 from rb24_common import xc, Sess
 import state_trends as st
+import quiet_cut as qc
 
 PICKS = os.path.join(st.AX, 'blebs')
 BLEB_CACHE = r'C:\Users\rbondarenko\2P_cache\v4_blebs'
@@ -54,13 +55,13 @@ def load_blebs(name):
     return F[idx].astype(np.float32), Fn[idx].astype(np.float32)
 
 
-def masks(face, thr):
+def masks(name, edges, face, thr):
     """quiet / active frames and quiet -> active transitions, as state_trends.analyse"""
-    n = len(face); fs = st.nsm(face, 1.0); fin = np.isfinite(fs); q = fin & (fs < thr); a = fin & ~q
+    n = len(face); q, a = st.face_state(name, edges, thr, face)
     k = int(6.0 / DT); cq = np.convolve(q.astype(int), np.ones(k, int), 'full')[:n]; ca = np.convolve(a.astype(int), np.ones(k, int), 'full')[:n]
     ups = [i for i in range(k, n - k) if q[i - 1] and a[i] and cq[i - 1] == k and ca[i + k - 1] == k]
     ups = [i for i in ups if i - int(15 / DT) >= 0 and i + int(25 / DT) < n]
-    return fs, q, a, ups
+    return q, a, ups
 
 
 def spot_metrics(x, q, a, ups, beh):
@@ -103,18 +104,23 @@ def bleb_session(r):
     cleaned = regress_out(P, B)
 
     def at_cut(thr, ref):
-        fs, q, a, ups = masks(face, thr)
+        q, a, ups = masks(name, S.edges, face, thr)
         Pm = spot_metrics(P, q, a, ups, beh)
         # the recomputed axon numbers must be the ones of the figure
         assert abs(Pm['active'] - ref['P_active']) < 1e-3 and abs(Pm['r_face'] - r['r_face']) < 1e-3, '%s: axon mean differs from state_trends_results' % name
         assert len(ups) == ref['n_up'], '%s: %d transitions here, %d in state_trends' % (name, len(ups), ref['n_up'])
         return dict(P=Pm, blebs=[spot_metrics(x, q, a, ups, beh) for x in B], rois=[spot_metrics(x, q, a, ups, beh) for x in S.dff[S.sig]],
-                    left=spot_metrics(cleaned, q, a, ups, beh), thr=thr), (fs, q, ups)
+                    left=spot_metrics(cleaned, q, a, ups, beh), thr=thr), (q, ups)
 
-    new, (fs, q, ups) = at_cut(r['quiet_cut_ln'], r)
+    new, (q, ups) = at_cut(r['quiet_cut_ln'], r)
     old = at_cut(OLD, r['old'])[0] if r['old'] is not None else None
+    # the trace that decides, at camera rate, on the same time axis as the grid; the line breaks where the camera paused
+    tc, me = st.camera_face(name)
+    ft, fv = tc - S.t[0], np.log(np.maximum(qc.moving_frames(tc, me, np.exp(r['quiet_cut_ln']))[1], 1e-6))
+    cut_at = np.flatnonzero(np.diff(ft) > qc.GAP_S) + 1
+    ft, fv = np.insert(ft, cut_at, ft[cut_at - 1] + 0.01), np.insert(fv, cut_at, np.nan)
     return dict(new, name=r['name'], n_picked=len(F), n_calcium=int(calcium.sum()), n_used=len(B), old=old,
-                ex=dict(t=S.t - S.t[0], face=fs, q=q, ups=ups, P=st.nsm(P, 0.4), B=np.stack([st.nsm(x, 0.4) for x in B])))
+                ex=dict(t=S.t - S.t[0], ft=ft, face=fv, q=q, ups=ups, P=st.nsm(P, 0.4), B=np.stack([st.nsm(x, 0.4) for x in B])))
 
 
 # ---------------------------------------------------------------- table
@@ -157,7 +163,7 @@ def figure(res, res_b):
 
     # ---- definition strip: two examples
     fig.text(0.08, top(0.90), '"Quiet" = whisker-pad motion below the cut-off (dashed line, grey shading): %.2f, lower where the picture is flat.' % np.exp(OLD), fontsize=8.5, fontweight='bold', color=INK)
-    fig.text(0.08, top(1.07), 'It says nothing about pupil or running.', fontsize=7.5, color=INK)
+    fig.text(0.08, top(1.07), 'Pauses and bouts of movement shorter than 0.3 s are ignored. It says nothing about pupil or running.', fontsize=7.5, color=INK)
     ex = [(n, lab) for n, lab in EXAMPLES if n in bb]
     if ex:
         gx = fig.add_gridspec(2, len(ex), left=0.09, right=0.985, top=top(1.45), bottom=top(3.75), height_ratios=[0.8, 1.5], hspace=0.12, wspace=0.12)
@@ -171,7 +177,8 @@ def figure(res, res_b):
             a1 = fig.add_subplot(gx[0, j]); a2 = fig.add_subplot(gx[1, j], sharex=a1)
             for ax in (a1, a2):
                 style(ax); ax.fill_between(tt, 0, 1, where=e['q'][sl], color='#E5E7EB', lw=0, transform=ax.get_xaxis_transform(), zorder=0)
-            a1.plot(tt, e['face'][sl], color=INK, lw=0.8); a1.axhline(bb[n]['thr'], color=INK, lw=0.8, ls=(0, (4, 3))); a1.set_ylim(-1.0, 2.2)
+            w = (e['ft'] >= t[s0]) & (e['ft'] <= t[s0] + EX_LEN_S)
+            a1.plot(e['ft'][w] - t[s0], e['face'][w], color=INK, lw=0.35); a1.axhline(bb[n]['thr'], color='#B91C1C', lw=0.8, ls=(0, (4, 3))); a1.set_ylim(-1.0, 2.2)
             cut_txt = 'cut-off %.2f' % np.exp(bb[n]['thr'])
             if st.shown_old(bb[n]) is not None:
                 a1.axhline(OLD, color=MUTED, lw=0.9, ls=(0, (1, 2))); cut_txt += ' (dotted: old %.2f)' % np.exp(OLD)
@@ -266,15 +273,16 @@ def figure(res, res_b):
     names = ' / '.join(d['name'][-4:] for d in res_b)
     kept = lambda k: ' / '.join('%.0f' % (100 * d['left'][k] / d['P'][k]) if np.isfinite(d['P'][k]) else '-' for d in res_b)
     no_rise = [d['name'][-4:] for d in res_b if not np.isfinite(d['P']['d_trans'])]
-    foot = ('Face motion = mean absolute pixel change between successive video frames in the whisker-pad box (gray levels, 0-255 scale). Its log is Gaussian-smoothed (SD 1 s) and drawn on a log axis.\n'
+    foot = ('Face motion = mean absolute pixel change between successive video frames in the whisker-pad box (gray levels, 0-255 scale), smoothed over 60 ms (SD) and drawn on a log axis. '
+            'Pauses shorter than 0.3 s are joined, then bouts shorter than 0.3 s dropped; a 0.2 s analysis step is quiet when most of its frames are still.\n'
             'Quiet = below min(1.65, 1.10 x pad contrast) gray levels (contrast = edge strength of the box: the picture only); active = all other video frames. Lowered: %s.\n' % ', '.join(
                 '%s-%s %s: %.2f' % (r['name'][7:9], r['name'][9:11], r['name'][-4:], np.exp(r['quiet_cut_ln'])) for r in res if r['old'] is not None) +
             ('Black dashed lines / outlines in A and C-E: the lowered recordings with the old cut-off of 1.65.\n' if st.SHOW_OLD else '') +
-            'Triangles = transitions used in D (6 s quiet then 6 s active). Bursts = axon mean > 3 robust SD (1-30 s band-pass). Stimulus control = same pre-state, no stimulus within -10..+6 s.\n'
+            'Triangles = transitions used in D (6 s quiet then 6 s active, without a break). Such unbroken stretches are rare: blue in D = %d recordings (11 with the 1 s smoothing used until 12-01). Bursts = axon mean > 3 robust SD (1-30 s band-pass). Stimulus control = same pre-state, no stimulus within -10..+6 s.\n'
             'Blebs: click-picked bright non-axon spots, spots with calcium-like transients left out. They are brighter than the axon ROIs, so they are not a perfect match. E-G have no blebs.\n'
             'Axon mean after removing what %d bleb components predict (held out), %% of the original left, %s:  active - quiet (C) %s;  rise 0-5 s (D) %s%s.\n'
             'This test can also remove real movement-related signal, because blebs follow movement too. Where little is left, motion is not excluded.'
-            % (N_COMP, names, kept('d_state'), kept('d_trans'), ' (- = %s: fewer than 3 transitions, so no rise value and no blebs in D)' % ', '.join(no_rise) if no_rise else ''))
+            % (len(ups), N_COMP, names, kept('d_state'), kept('d_trans'), ' (- = %s: fewer than 3 transitions, so no rise value and no blebs in D)' % ', '.join(no_rise) if no_rise else ''))
     if 'RB24_261023_1538' in bb: foot +='\n1538: dim picture and face motion close to the cut-off, so its quiet / active split depends on the cut-off more than in the other recordings%s.' % (' (compare dashed)' if st.SHOW_OLD else '')
     foot = '\n'.join(textwrap.fill(line, 168) for line in foot.split('\n'))
     fig.text(0.08, top(14.15), foot, fontsize=6.2, color=MUTED, va='top', linespacing=1.5)

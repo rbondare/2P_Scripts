@@ -6,6 +6,8 @@
 % Groups are read from the database, so a new pool = yes recording joins automatically.  Groups of one recording are listed, not averaged.
 % Every recording is computed with the functions and settings of V4 / task V2 (v4_defaults.m) and cached; a changed setting recomputes it.
 % No statistics across recordings: each line is one recording, the thick line the mean of the mouse means.
+% Control blebs (dotted) appear for the recordings whose blebs were picked (v4_bleb_pick, or section 2b of V4 / task V2).
+% Pupil dilations: spontaneous = grey periods only; task pauses and "after <stimulus>" are separate.
 
 %% 0. Settings
 repo = 'C:\Users\rbondarenko\projects\2P_Scripts';
@@ -84,18 +86,20 @@ if ~pool_visual_behaviour
 end
 
 %% 8. Summary table
-rows = cell(0, 6);
+rows = cell(0, 7);
 keys_ = res.keys;
 for i = 1:numel(keys_)
     r = res(keys_{i});
     for f = fieldnames(r.stim).'
         e = r.stim.(f{1});
-        rows(end + 1, :) = {r.short, ['stimulus ' f{1}], e.n, e.null.obs, e.null.centre, e.null.p}; %#ok<SAGROW>
+        blebR = NaN;
+        if ~isempty(e.bleb); q = r.stim.(f{1}); w = P.stim_resp.(f{1}); b = P.stim_base.(f{1}); blebR = mean(e.bleb(q.t >= w(1) & q.t <= w(2)), 'omitnan') - mean(e.bleb(q.t >= b(1) & q.t < b(2)), 'omitnan'); end
+        rows(end + 1, :) = {r.short, ['stimulus ' f{1}], e.n, e.null.obs, e.null.centre, e.null.p, blebR}; %#ok<SAGROW>
     end
     for f = fieldnames(r.ev).'
         e = r.ev.(f{1});
-        if isfield(e, 'R') && e.n >= 3; rows(end + 1, :) = {r.short, f{1}, e.n, e.R, e.R_null, e.p}; end %#ok<SAGROW>
+        if isfield(e, 'R') && e.n >= 3; rows(end + 1, :) = {r.short, f{1}, e.n, e.R, e.R_null, e.p, e.bleb_R}; end %#ok<SAGROW>
     end
 end
-pooled_tbl = cell2table(rows, 'VariableNames', {'recording', 'event', 'n', 'response', 'chance', 'p'});
+pooled_tbl = cell2table(rows, 'VariableNames', {'recording', 'event', 'n', 'response', 'chance', 'p', 'blebs'});
 disp(pooled_tbl);

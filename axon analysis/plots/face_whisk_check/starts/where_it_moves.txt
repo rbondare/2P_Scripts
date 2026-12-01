@@ -1,0 +1,13 @@
+Box motion in the 1 s after the dot, as a multiple of the recording's quiet level (10th percentile); median over clips
+group                           n             whisker box                 pad box   lower (jaw / paw) box
+start: "whiskers"              43                    1.54                    4.05                    2.18
+any clip: "paw / grooming"     11                    1.85                    6.60                    7.94
+any clip: "mouth"               4                    1.38                    4.19                    1.90
+quiet clip: "nose only"         9                    0.97                    1.00                    1.03
+quiet clip: "still"             5                    1.01                    1.01                    1.05
+
+Quiet clips, "nose only" against "still": chance that a nose clip has more motion than a still clip (0.5 = cannot be told apart, 1 = fully)
+  whisker box              0.22
+  pad box                  0.40
+  lower (jaw / paw) box    0.53
+Few clips, and looked at after the answers: a hint, not a test.

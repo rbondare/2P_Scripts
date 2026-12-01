@@ -9,7 +9,7 @@ G.edges = t0 + dt * (0:nb);  G.t = G.edges(1:end - 1) + dt / 2;  G.nb = nb;  G.e
 
 %% ROI classes (V3 criterion on the native pipeline dF/F)
 Fc = D.F - P.neuropil_factor * D.Fneu;
-[G.sig, G.neuropil, G.slow_ratio] = signal_like(D.dFF_pipe, Fc, fs, P);
+[G.sig, G.neuropil, G.slow_ratio] = v4_signal_like(D.dFF_pipe, Fc, fs, P);
 G.noise = ~G.sig & ~G.neuropil;
 if ischar(P.roi_set) || isstring(P.roi_set)
     switch char(P.roi_set)
@@ -24,21 +24,8 @@ end
 G.sel = sel(:);
 
 %% dF/F
-Fg = n.bin(tca, D.F, G.edges);  Fng = n.bin(tca, D.Fneu, G.edges);
-w = floor(2 * P.base_win_s / dt) + 1;  step = max(1, round(P.base_step_s / dt));
-Fcg = Fg - P.neuropil_factor * Fng;  F0g = nan(size(Fcg));
-for r = 1:D.nROI
-    x = Fcg(r, :);  bad = ~isfinite(x);
-    if all(bad); continue; end
-    if any(bad); k = find(~bad);  x(bad) = interp1(k, x(k), find(bad), 'linear', 'extrap'); x(1:k(1)) = Fcg(r, k(1));  x(k(end):end) = Fcg(r, k(end)); end
-    F0g(r, :) = n.gauss(n.runprct(x, w, P.base_prct, step), P.base_smooth_s / dt);
-end
-G.dff_best = (Fcg - F0g) ./ max(F0g, P.dff_floor);
+[G.dff_best, G.dffn_best] = v4_dff(tca, D.F, D.Fneu, G.edges, G.t, P.neuropil_factor, P);
 G.dff_pipe = n.bin(tca, D.dFF_pipe, G.edges);
-tg = G.t;
-F0n = interp1(tg(:), F0g.', min(max(tca(:), tg(1)), tg(end)), 'linear').';
-if D.nROI == 1; F0n = F0n(:).'; end
-G.dffn_best = (Fc - F0n) ./ max(F0n, P.dff_floor);
 switch P.dff_source
     case 'best';     G.dff = G.dff_best;  G.dffn = G.dffn_best;
     case 'pipeline'; G.dff = G.dff_pipe;  G.dffn = D.dFF_pipe;
@@ -141,22 +128,4 @@ if ~isempty(mask); v(mask) = NaN; end
 if dolog; k = isfinite(v); v(k) = log(max(v(k), 1e-6)); end
 b = n.bin(tc, v, G.edges);
 if mean(isfinite(b)) > 0.3; G.beh.(name) = b; end
-end
-
-function [sig, neuropil, slow_ratio] = signal_like(dFF, Fc, fs, P)
-% xs_common.signal_like_v3 (V3 section 5): slow variance vs white-noise expectation, mostly upward events, Fc > 0
-dFF = double(dFF);  w = max(1, round(P.sig_smooth_s * fs));  nR = size(dFF, 1);
-h1 = floor(w / 2);  h2 = w - 1 - h1;
-xp = [repmat(dFF(:, 1), 1, h1), dFF, repmat(dFF(:, end), 1, h2)];
-dsm = movmean(xp, [h1 h2], 2);  dsm = dsm(:, h1 + 1:end - h2);
-dev = dsm - median(dsm, 2);  neg = dev < 0;
-sn = max(sqrt(sum(dev .^ 2 .* neg, 2) ./ max(sum(neg, 2), 1)), 1e-7);
-dd = diff(dFF, 1, 2);
-hf = 1.4826 * median(abs(dd - median(dd, 2)), 2) / sqrt(2);
-up = dev > 3 * sn;  dn = dev < -3 * sn;
-evp = sum(diff([false(nR, 1), up], 1, 2) == 1, 2);
-evn = sum(diff([false(nR, 1), dn], 1, 2) == 1, 2);
-slow_ratio = var(dsm, 1, 2) ./ (hf .^ 2 / w + 1e-12);
-neuropil = mean(Fc <= 0, 2) > 0.01;
-sig = ~neuropil & slow_ratio >= P.slow_ratio_thr & evp >= 2 * max(evn, 1);
 end
