@@ -1,0 +1,8 @@
+RB22_261023_1314 + pupil before  | ROIs median +0.044, 14/15 > 0 | blebs median -0.001, 6/12 > 0 | rejected median +0.011, 240/377 > 0
+RB22_261023_1314 + pupil during  | ROIs median +0.040, 12/15 > 0 | blebs median +0.004, 7/12 > 0 | rejected median +0.012, 239/377 > 0
+RB24_261021_1630 + pupil before  | ROIs median +0.046, 19/20 > 0 | blebs median -0.028, 6/28 > 0 | rejected median -0.005, 160/357 > 0
+RB24_261021_1630 + pupil during  | ROIs median +0.044, 17/20 > 0 | blebs median -0.030, 4/28 > 0 | rejected median -0.005, 161/357 > 0
+RB24_261023_1538 + pupil before  | ROIs median +0.132, 13/13 > 0 | blebs median -0.011, 8/23 > 0 | rejected median +0.001, 123/242 > 0
+RB24_261023_1538 + pupil during  | ROIs median +0.079, 13/13 > 0 | blebs median -0.008, 6/23 > 0 | rejected median +0.001, 123/242 > 0
+RB24_261105_1549 + pupil before  | ROIs median +0.079, 45/46 > 0 | blebs median +0.005, 6/9 > 0 | rejected median +0.003, 156/287 > 0
+RB24_261105_1549 + pupil during  | ROIs median +0.057, 42/46 > 0 | blebs median +0.002, 5/9 > 0 | rejected median +0.003, 154/287 > 0

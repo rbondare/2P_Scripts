@@ -60,7 +60,7 @@ def main(grid=0.5):
     # Q3 pair overlays
     pairs = [('AnimalRB24_261105_1423', 'AnimalRB24_261105_1520'), ('AnimalRB24_261105_1423', 'AnimalRB24_261106_1317'), ('AnimalRB24_261106_1317', 'AnimalRB24_261106_1604'),
              ('AnimalRB24_261105_1423', 'AnimalRB24_261023_1538'), ('AnimalRB24_261105_1423', 'AnimalRB24_261027_1456'), ('AnimalRB24_261105_1423', 'AnimalRB24_261030_1744'),
-             ('AnimalRB24_261105_1423', 'AnimalRB24_261021_1630'), ('AnimalRB24_261105_1423', 'AnimalRB24_261022_2026'), ('AnimalRB24_261105_1423', 'AnimalRB24_261021_1826')]
+             ('AnimalRB24_261105_1423', 'AnimalRB24_261021_1630'), ('AnimalRB24_261105_1423', 'AnimalRB24_261022_2026'), ('AnimalRB24_261105_1423', 'AnimalRB24_261028_1826')]
     fig, axs = plt.subplots(3, 3, figsize=(13, 9)); axs = axs.ravel()
     for a, (A, B) in zip(axs, pairs):
         if A not in P or B not in P: a.axis('off'); continue

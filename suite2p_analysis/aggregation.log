@@ -1,53 +1,9 @@
-=== Aggregating 2 recording(s) ===
-
-=== Importing DLC data: AnimalRB24_261112_1408, AnimalRB24_261123_1410 ===
-=== Starting DLC import scan ===
-Camera directory: Z:\Group Members\Rima\Camera\
-DLC output: Z:\Group Members\Rima\DLCData\
-Preprocessed: Z:\Group Members\Rima\Aggregated\
-
-Flat folder structure detected (no animal subfolders).
-Found 1 animal folder(s)
-
---- Processing animal: AnimalRB24 ---
-  Found 11 experiment(s)
-
-=== Scan Complete ===
-Processed: 0
-Skipped: 0
-Exiting.
-
-[2/2] Aggregating: AnimalRB24_261123_1410
-=== Processing: AnimalRB24_261123_1410 ===
-Animal: AnimalRB24, Operator: RB
-Processing: Calcium=1, Stimulus=1, Behavior=1
-Loading suite2p data from Z:\Group Members\Rima\DATA_2P\AnimalRB24_261123_1410\suite2p\
-  Planes: 1, Combined Fall.mat: 0, Projection: 0, Multicolor: 0
-Saving intermediate file
-Loaded AnimalInfo from: Z:\Group Members\Rima\Animals\AnimalRB24\AnimalRB24.mat
-Calculating dF/F
-Processing timing triggers
-Loading 6 stimulus file(s)
-Synchronizing stimulus frames for non-training paradigm
-[Warning: Projector sync frames not matching! Using PC Clock Times instead (pulse intervals are not whole numbers of periods (off by up to 0.40 periods))] 
-[> In save_preprocessed>synchronize_red_frames (line 1246)
-In save_preprocessed>process_stimulus_data (line 979)
-In save_preprocessed (line 226)
-In run_aggregation_batch (line 106)] 
-  Red-frame sync per stimulus block:
-      # type                         method         pulses/red  lost  gaps anchor  PC offset
-      1 sparse_local_global_flashes  PC clock       2152/2161      9   NaN      -          -
-      2 looming                      pulse count       5/5         0   NaN      -     +28 ms
-      3 looming                      pulse count       5/5         0   NaN      -     +29 ms
-      4 looming                      pulse count       5/5         0   NaN      -     +28 ms
-      5 looming                      pulse count       5/5         0   NaN      -     +28 ms
-      6 looming                      pulse count       5/5         0   NaN      -     +22 ms
-  Red-frame sync: the 5 synchronized blocks agree on the PC-clock offset (median +28 ms, spread 8 ms)
-Using calibration #17 (date: 08-Oct-2026 14:29:55)
-Loading DLC behavioral data
-=== Completed: Z:\Group Members\Rima\Aggregated\AnimalRB24_261123_1410_preprocessed.mat ===
+=== Aggregating 1 recording(s) ===
 
 === Summary ===
-  skipped  AnimalRB24_261112_1408           output exists (use 'overwrite', true to aggregate again)
-  done     AnimalRB24_261123_1410           0.7 min
-Done: 1, skipped: 1, failed: 0
+  failed   AnimalRB24_261021_1826           no stim*.mat in Z:\Group Members\Rima\Stimulus_Axons\AnimalRB24\AnimalRB24_261021_1826
+Done: 0, skipped: 0, failed: 1
+{Error using run_aggregation_batch (line 132)
+1 of 1 recording(s) failed, see the summary above
+} 
+ERROR: MATLAB error Exit Status: 0x00000001

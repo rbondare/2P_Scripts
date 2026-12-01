@@ -1,0 +1,203 @@
+
+=================== loom_expand ===================
+
+######## axon change 0-4 s minus -2..0 s
+
+AnimalRB22_261023_1314: 13 of 15 trials, 15 ROIs, grey 1604 s, raw loom change +0.017
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.016      +0.007 [-0.043 +0.058]  0.745  0.445       -        1306 |
+   whisking + face   |   +0.015      +0.004 [-0.046 +0.055]  0.657  0.495   0.29->0.00    845 |   +0.018     +0.011  0.806  0.20
+   + running         |   +0.021      +0.013 [-0.036 +0.065]  0.733  0.401   0.29->0.04    301 |   +0.018     +0.011  0.824  0.15
+   + pupil before    |   +0.018      +0.012 [-0.036 +0.065]  0.842  0.461   0.29->0.04    272 |   +0.016     +0.013  0.912  0.17
+   + pupil during    |   +0.007      +0.009 [-0.041 +0.067]  0.948  0.782   0.30->0.11    193 |   +0.028     +0.015  0.653  0.23
+   + brain motion    |   -0.005      +0.007 [-0.044 +0.063]  0.657  0.886   0.68->0.13    109 |   +0.009     +0.008  0.990  0.25
+   grey regression   | left +0.029 (predicted from behaviour +0.006)  p shift 0.244   [held-out R2 on grey 0.27]
+
+AnimalRB24_261021_1630: 15 of 15 trials, 20 ROIs, grey 290 s, raw loom change +0.271
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.270      +0.134 [+0.062 +0.209]  0.002  0.002       -         277 |
+   whisking + face   |   +0.082      -0.054 [-0.142 +0.032]  0.006  0.078   0.79->0.07     59 |   +0.106     -0.034  0.006  0.22
+   + running         |   +0.110      -0.021 [-0.112 +0.069]  0.010  0.022   0.79->0.13     35 |   +0.147     -0.012  0.002  0.38
+   + pupil before    |   +0.064      -0.031 [-0.128 +0.062]  0.052  0.020   0.80->0.21     30 |   +0.102     -0.017  0.024  0.41
+   + pupil during    |   +0.043      -0.015 [-0.116 +0.079]  0.279  0.042   0.81->0.26     20 |   +0.090     -0.007  0.076  0.43
+   + brain motion    |   +0.058      +0.001 [-0.100 +0.092]  0.269  0.008   1.04->0.30     18 |   +0.116     -0.004  0.026  0.41
+   grey regression   | left +0.120 (predicted from behaviour +0.133)  p shift 0.020   [held-out R2 on grey 0.61]
+
+AnimalRB24_261023_1538: 10 of 10 trials, 13 ROIs, grey 876 s, raw loom change +0.164
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.159      +0.062 [-0.042 +0.168]  0.086  0.002       -         788 |
+   whisking + face   |   +0.143      +0.059 [-0.051 +0.173]  0.158  0.002   0.71->0.02    207 |   +0.139     +0.063  0.263  0.13
+   + running         |   +0.124      +0.054 [-0.060 +0.166]  0.238  0.002   0.71->0.02    161 |   +0.157     +0.067  0.154  0.15
+   + pupil before    |   +0.115      +0.050 [-0.063 +0.164]  0.277  0.002   0.71->0.02    158 |   +0.140     +0.060  0.216  0.15
+   + pupil during    |   +0.041      +0.024 [-0.096 +0.132]  0.776  0.232   0.71->0.18     74 |   +0.062     +0.032  0.619  0.31
+   + brain motion    |   +0.055      +0.024 [-0.095 +0.135]  0.559  0.106   0.71->0.19     76 |   +0.084     +0.037  0.425  0.30
+   grey regression   | left +0.096 (predicted from behaviour +0.068)  p shift 0.002   [held-out R2 on grey 0.32]
+
+AnimalRB24_261105_1549: 10 of 10 trials, 46 ROIs, grey 657 s, raw loom change +0.125
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.137      +0.057 [-0.043 +0.159]  0.134  0.066       -         618 |
+   whisking + face   |   +0.061      -0.006 [-0.107 +0.101]  0.212  0.154   1.01->0.03    211 |   +0.088     +0.030  0.363  0.08
+   + running         |   +0.055      +0.002 [-0.103 +0.110]  0.325  0.214   1.01->0.06     94 |   +0.078     +0.026  0.385  0.17
+   + pupil before    |   +0.067      +0.007 [-0.097 +0.115]  0.263  0.112   1.01->0.06     93 |   +0.108     +0.033  0.234  0.20
+   + pupil during    |   +0.057      -0.015 [-0.126 +0.101]  0.188  0.164   1.01->0.17     70 |   +0.089     +0.006  0.198  0.30
+   + brain motion    |   +0.057      -0.015 [-0.125 +0.095]  0.188  0.108   1.01->0.18     66 |   +0.099     +0.016  0.196  0.33
+   grey regression   | left -0.005 (predicted from behaviour +0.040)  p shift 0.501   [held-out R2 on grey 0.14]
+
+MEAN OVER 4 RECORDINGS (0-4 s)
+   raw loom change +0.144
+   nothing           weights: left +0.145 | behaviour only +0.065 [+0.019 +0.107] p 0.002 | excess +0.080 | p shift 0.002
+   whisking + face   weights: left +0.075 | behaviour only +0.001 [-0.051 +0.044] p 0.004 | excess +0.075 | p shift 0.002 || nearest-3: left +0.088, behaviour only +0.017, p 0.008
+   + running         weights: left +0.078 | behaviour only +0.012 [-0.039 +0.056] p 0.008 | excess +0.066 | p shift 0.002 || nearest-3: left +0.100, behaviour only +0.023, p 0.010
+   + pupil before    weights: left +0.066 | behaviour only +0.010 [-0.039 +0.053] p 0.022 | excess +0.057 | p shift 0.002 || nearest-3: left +0.091, behaviour only +0.022, p 0.016
+   + pupil during    weights: left +0.037 | behaviour only +0.001 [-0.049 +0.047] p 0.140 | excess +0.036 | p shift 0.002 || nearest-3: left +0.067, behaviour only +0.011, p 0.046
+   + brain motion    weights: left +0.042 | behaviour only +0.004 [-0.045 +0.051] p 0.130 | excess +0.037 | p shift 0.002 || nearest-3: left +0.077, behaviour only +0.014, p 0.026
+   grey regression   left +0.060 | p shift 0.002
+
+######## axon change 0-2 s minus -2..0 s
+
+AnimalRB22_261023_1314: 13 of 15 trials, 15 ROIs, grey 1604 s, raw loom change +0.053
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.052      +0.009 [-0.038 +0.059]  0.088  0.022       -        1306 |
+   whisking + face   |   +0.046      +0.002 [-0.045 +0.052]  0.078  0.052   0.29->0.00    845 |   +0.054     +0.005  0.078  0.20
+   + running         |   +0.056      +0.016 [-0.032 +0.069]  0.108  0.014   0.29->0.04    301 |   +0.059     +0.011  0.098  0.15
+   + pupil before    |   +0.054      +0.016 [-0.032 +0.070]  0.132  0.020   0.29->0.04    272 |   +0.053     +0.015  0.172  0.17
+   + pupil during    |   +0.040      +0.010 [-0.039 +0.064]  0.232  0.110   0.30->0.11    193 |   +0.065     +0.014  0.084  0.23
+   + brain motion    |   +0.028      +0.008 [-0.041 +0.062]  0.427  0.246   0.68->0.13    109 |   +0.045     +0.007  0.186  0.25
+   grey regression   | left +0.055 (predicted from behaviour +0.011)  p shift 0.026   [held-out R2 on grey 0.27]
+
+AnimalRB24_261021_1630: 15 of 15 trials, 20 ROIs, grey 290 s, raw loom change +0.275
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.275      +0.107 [+0.033 +0.179]  0.002  0.002       -         277 |
+   whisking + face   |   +0.088      -0.082 [-0.169 -0.000]  0.002  0.078   0.79->0.07     59 |   +0.104     -0.053  0.002  0.22
+   + running         |   +0.125      -0.041 [-0.130 +0.041]  0.002  0.016   0.79->0.13     35 |   +0.151     -0.025  0.002  0.38
+   + pupil before    |   +0.073      -0.063 [-0.155 +0.020]  0.004  0.016   0.80->0.21     30 |   +0.121     -0.034  0.006  0.41
+   + pupil during    |   +0.066      -0.055 [-0.146 +0.039]  0.010  0.042   0.81->0.26     20 |   +0.117     -0.024  0.012  0.43
+   + brain motion    |   +0.105      -0.041 [-0.132 +0.049]  0.004  0.004   1.04->0.30     18 |   +0.153     -0.014  0.002  0.41
+   grey regression   | left +0.097 (predicted from behaviour +0.142)  p shift 0.076   [held-out R2 on grey 0.61]
+
+AnimalRB24_261023_1538: 10 of 10 trials, 13 ROIs, grey 876 s, raw loom change +0.247
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.244      +0.111 [+0.012 +0.211]  0.014  0.002       -         788 |
+   whisking + face   |   +0.211      +0.091 [-0.016 +0.194]  0.024  0.002   0.71->0.02    207 |   +0.200     +0.094  0.094  0.13
+   + running         |   +0.199      +0.087 [-0.021 +0.193]  0.040  0.002   0.71->0.02    161 |   +0.224     +0.096  0.046  0.15
+   + pupil before    |   +0.191      +0.084 [-0.024 +0.188]  0.052  0.002   0.71->0.02    158 |   +0.201     +0.084  0.048  0.15
+   + pupil during    |   +0.094      +0.029 [-0.076 +0.133]  0.248  0.004   0.71->0.18     74 |   +0.129     +0.038  0.138  0.31
+   + brain motion    |   +0.116      +0.031 [-0.072 +0.142]  0.130  0.002   0.71->0.19     76 |   +0.136     +0.042  0.144  0.30
+   grey regression   | left +0.139 (predicted from behaviour +0.108)  p shift 0.002   [held-out R2 on grey 0.32]
+
+AnimalRB24_261105_1549: 10 of 10 trials, 46 ROIs, grey 657 s, raw loom change +0.160
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.169      +0.095 [+0.006 +0.185]  0.118  0.004       -         618 |
+   whisking + face   |   +0.069      +0.012 [-0.081 +0.102]  0.248  0.092   1.01->0.03    211 |   +0.068     +0.036  0.583  0.08
+   + running         |   +0.086      +0.029 [-0.068 +0.123]  0.251  0.024   1.01->0.06     94 |   +0.086     +0.039  0.401  0.17
+   + pupil before    |   +0.097      +0.033 [-0.063 +0.127]  0.198  0.008   1.01->0.06     93 |   +0.103     +0.046  0.325  0.20
+   + pupil during    |   +0.079      +0.005 [-0.087 +0.099]  0.130  0.014   1.01->0.17     70 |   +0.086     +0.015  0.214  0.30
+   + brain motion    |   +0.073      +0.006 [-0.089 +0.099]  0.192  0.010   1.01->0.18     66 |   +0.099     +0.032  0.244  0.33
+   grey regression   | left +0.023 (predicted from behaviour +0.078)  p shift 0.116   [held-out R2 on grey 0.14]
+
+MEAN OVER 4 RECORDINGS (0-2 s)
+   raw loom change +0.184
+   nothing           weights: left +0.185 | behaviour only +0.080 [+0.039 +0.119] p 0.002 | excess +0.105 | p shift 0.002
+   whisking + face   weights: left +0.104 | behaviour only +0.006 [-0.037 +0.047] p 0.002 | excess +0.098 | p shift 0.002 || nearest-3: left +0.107, behaviour only +0.021, p 0.004
+   + running         weights: left +0.116 | behaviour only +0.023 [-0.023 +0.065] p 0.002 | excess +0.094 | p shift 0.002 || nearest-3: left +0.130, behaviour only +0.030, p 0.002
+   + pupil before    weights: left +0.104 | behaviour only +0.018 [-0.028 +0.059] p 0.002 | excess +0.087 | p shift 0.002 || nearest-3: left +0.119, behaviour only +0.028, p 0.004
+   + pupil during    weights: left +0.070 | behaviour only -0.003 [-0.050 +0.042] p 0.004 | excess +0.073 | p shift 0.002 || nearest-3: left +0.099, behaviour only +0.011, p 0.004
+   + brain motion    weights: left +0.081 | behaviour only +0.001 [-0.043 +0.047] p 0.002 | excess +0.079 | p shift 0.002 || nearest-3: left +0.108, behaviour only +0.017, p 0.004
+   grey regression   left +0.078 | p shift 0.002
+
+same weights, every trace by itself (0-4 s, + pupil during):
+   AnimalRB22_261023_1314: ROIs median +0.005, 10/15 > 0, median |value| 0.028 | blebs median +0.003, 6/12 > 0, median |value| 0.026 | rejected ROIs median +0.014, 274/377 > 0, median |value| 0.019
+   AnimalRB24_261021_1630: ROIs median +0.034, 15/20 > 0, median |value| 0.037 | blebs median -0.034, 7/28 > 0, median |value| 0.036 | rejected ROIs median -0.005, 158/357 > 0, median |value| 0.030
+   AnimalRB24_261023_1538: ROIs median +0.048, 11/13 > 0, median |value| 0.048 | blebs median -0.011, 11/23 > 0, median |value| 0.017 | rejected ROIs median -0.000, 118/242 > 0, median |value| 0.016
+   AnimalRB24_261105_1549: ROIs median +0.049, 37/46 > 0, median |value| 0.050 | blebs median +0.012, 6/9 > 0, median |value| 0.025 | rejected ROIs median +0.006, 170/287 > 0, median |value| 0.017
+
+=================== loom_recede ===================
+
+######## axon change 0-4 s minus -2..0 s
+
+AnimalRB22_261023_1314: 15 of 15 trials, 15 ROIs, grey 1604 s, raw loom change +0.019
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.018      +0.005 [-0.040 +0.045]  0.561  0.439       -        1306 |
+   whisking + face   |   +0.019      +0.002 [-0.043 +0.045]  0.505  0.323   0.54->0.01    860 |   +0.045     +0.007  0.194  0.16
+   + running         |   +0.019      +0.002 [-0.045 +0.044]  0.481  0.263   0.54->0.01    436 |   +0.027     +0.003  0.401  0.13
+   + pupil before    |   +0.015      +0.001 [-0.048 +0.043]  0.537  0.297   0.56->0.02    314 |   +0.025     +0.003  0.447  0.14
+   + pupil during    |   +0.014      -0.000 [-0.048 +0.042]  0.543  0.381   0.57->0.04    275 |   +0.022     +0.004  0.503  0.14
+   + brain motion    |   +0.021      -0.000 [-0.048 +0.044]  0.385  0.216   0.57->0.04    226 |   +0.021     +0.004  0.517  0.22
+   grey regression   | left +0.011 (predicted from behaviour +0.002)  p shift 0.515   [held-out R2 on grey 0.27]
+
+AnimalRB24_261023_1538: 10 of 10 trials, 13 ROIs, grey 876 s, raw loom change +0.048
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.044      +0.012 [-0.098 +0.121]  0.545  0.435       -         788 |
+   whisking + face   |   +0.037      +0.015 [-0.102 +0.126]  0.711  0.487   0.86->0.01    233 |   +0.058     +0.020  0.555  0.04
+   + running         |   +0.028      +0.017 [-0.099 +0.131]  0.850  0.361   0.86->0.03    173 |   +0.035     +0.019  0.834  0.11
+   + pupil before    |   +0.054      +0.029 [-0.087 +0.142]  0.671  0.377   0.86->0.04    119 |   +0.079     +0.024  0.403  0.12
+   + pupil during    |   +0.005      +0.014 [-0.102 +0.134]  0.902  0.731   0.87->0.13     79 |   -0.003     +0.007  0.866  0.15
+   + brain motion    |   -0.001      +0.013 [-0.101 +0.134]  0.826  0.756   0.87->0.13     79 |   +0.037     +0.000  0.569  0.24
+   grey regression   | left +0.028 (predicted from behaviour +0.020)  p shift 0.677   [held-out R2 on grey 0.32]
+
+AnimalRB24_261105_1549: 5 of 5 trials, 46 ROIs, grey 657 s, raw loom change -0.072
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   -0.060      -0.048 [-0.205 +0.096]  0.880  0.453       -         618 |
+   whisking + face   |   +0.002      +0.009 [-0.147 +0.155]  0.930  0.834   1.33->0.03    155 |   -0.020     -0.008  0.900  0.09
+   + running         |   +0.022      +0.017 [-0.134 +0.163]  0.960  0.954   1.33->0.05    134 |   +0.009     +0.004  0.968  0.14
+   + pupil before    |   +0.030      +0.019 [-0.132 +0.165]  0.904  0.768   1.33->0.05    131 |   +0.001     -0.014  0.852  0.09
+   + pupil during    |   -0.005      +0.003 [-0.148 +0.149]  0.912  0.802   1.33->0.05    110 |   +0.018     -0.005  0.772  0.18
+   + brain motion    |   +0.000      +0.003 [-0.150 +0.153]  0.984  0.846   1.33->0.08     85 |   +0.001     -0.017  0.802  0.19
+   grey regression   | left -0.009 (predicted from behaviour -0.062)  p shift 0.906   [held-out R2 on grey 0.14]
+
+MEAN OVER 3 RECORDINGS (0-4 s)
+   raw loom change -0.002
+   nothing           weights: left +0.001 | behaviour only -0.011 [-0.071 +0.056] p 0.717 | excess +0.011 | p shift 0.964
+   whisking + face   weights: left +0.019 | behaviour only +0.009 [-0.052 +0.079] p 0.723 | excess +0.010 | p shift 0.699 || nearest-3: left +0.028, behaviour only +0.006, p 0.569
+   + running         weights: left +0.023 | behaviour only +0.012 [-0.048 +0.082] p 0.691 | excess +0.011 | p shift 0.535 || nearest-3: left +0.024, behaviour only +0.009, p 0.699
+   + pupil before    weights: left +0.033 | behaviour only +0.016 [-0.044 +0.087] p 0.585 | excess +0.017 | p shift 0.365 || nearest-3: left +0.035, behaviour only +0.004, p 0.347
+   + pupil during    weights: left +0.005 | behaviour only +0.005 [-0.058 +0.076] p 0.982 | excess -0.001 | p shift 0.842 || nearest-3: left +0.012, behaviour only +0.002, p 0.745
+   + brain motion    weights: left +0.007 | behaviour only +0.005 [-0.058 +0.079] p 0.950 | excess +0.001 | p shift 0.739 || nearest-3: left +0.020, behaviour only -0.004, p 0.467
+   grey regression   left +0.010 | p shift 0.802
+
+######## axon change 0-2 s minus -2..0 s
+
+AnimalRB22_261023_1314: 15 of 15 trials, 15 ROIs, grey 1604 s, raw loom change +0.020
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.019      +0.004 [-0.040 +0.045]  0.493  0.405       -        1306 |
+   whisking + face   |   +0.013      -0.004 [-0.046 +0.037]  0.433  0.397   0.54->0.01    860 |   +0.042     +0.000  0.120  0.16
+   + running         |   +0.020      +0.004 [-0.041 +0.044]  0.443  0.206   0.54->0.01    436 |   +0.026     +0.004  0.409  0.13
+   + pupil before    |   +0.017      +0.003 [-0.043 +0.044]  0.517  0.220   0.56->0.02    314 |   +0.025     +0.003  0.413  0.14
+   + pupil during    |   +0.015      +0.001 [-0.044 +0.043]  0.533  0.285   0.57->0.04    275 |   +0.022     +0.003  0.485  0.14
+   + brain motion    |   +0.019      +0.002 [-0.042 +0.043]  0.425  0.218   0.57->0.04    226 |   +0.011     +0.003  0.745  0.22
+   grey regression   | left +0.008 (predicted from behaviour +0.003)  p shift 0.633   [held-out R2 on grey 0.27]
+
+AnimalRB24_261023_1538: 10 of 10 trials, 13 ROIs, grey 876 s, raw loom change +0.071
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   +0.068      +0.034 [-0.062 +0.138]  0.495  0.186       -         788 |
+   whisking + face   |   +0.057      +0.036 [-0.063 +0.142]  0.657  0.188   0.86->0.01    233 |   +0.074     +0.044  0.627  0.04
+   + running         |   +0.039      +0.031 [-0.069 +0.137]  0.860  0.198   0.86->0.03    173 |   +0.064     +0.038  0.687  0.11
+   + pupil before    |   +0.066      +0.043 [-0.057 +0.149]  0.653  0.170   0.86->0.04    119 |   +0.099     +0.044  0.357  0.12
+   + pupil during    |   +0.006      +0.012 [-0.090 +0.123]  0.910  0.583   0.87->0.13     79 |   +0.007     +0.014  0.896  0.15
+   + brain motion    |   +0.001      +0.012 [-0.086 +0.123]  0.830  0.695   0.87->0.13     79 |   +0.037     -0.003  0.551  0.24
+   grey regression   | left +0.036 (predicted from behaviour +0.035)  p shift 0.447   [held-out R2 on grey 0.32]
+
+AnimalRB24_261105_1549: 5 of 5 trials, 46 ROIs, grey 657 s, raw loom change -0.044
+   matched on        | WEIGHTS left  behaviour-only gives (mean, 95%)    p    p shift  imbalance      n_eff | NEAREST-3 left  beh-only    p   imb
+   nothing           |   -0.035      -0.065 [-0.198 +0.062]  0.647  0.635       -         618 |
+   whisking + face   |   +0.058      +0.018 [-0.127 +0.158]  0.573  0.549   1.33->0.03    155 |   +0.018     -0.002  0.806  0.09
+   + running         |   +0.073      +0.025 [-0.113 +0.156]  0.477  0.453   1.33->0.05    134 |   +0.037     +0.006  0.721  0.14
+   + pupil before    |   +0.080      +0.027 [-0.113 +0.159]  0.441  0.202   1.33->0.05    131 |   +0.039     -0.002  0.629  0.09
+   + pupil during    |   +0.051      +0.015 [-0.123 +0.152]  0.623  0.455   1.33->0.05    110 |   +0.047     -0.001  0.539  0.18
+   + brain motion    |   +0.050      +0.015 [-0.126 +0.160]  0.643  0.513   1.33->0.08     85 |   +0.025     -0.007  0.709  0.19
+   grey regression   | left +0.038 (predicted from behaviour -0.082)  p shift 0.593   [held-out R2 on grey 0.14]
+
+MEAN OVER 3 RECORDINGS (0-2 s)
+   raw loom change +0.016
+   nothing           weights: left +0.017 | behaviour only -0.009 [-0.067 +0.055] p 0.343 | excess +0.026 | p shift 0.671
+   whisking + face   weights: left +0.043 | behaviour only +0.017 [-0.040 +0.080] p 0.361 | excess +0.026 | p shift 0.156 || nearest-3: left +0.044, behaviour only +0.014, p 0.363
+   + running         weights: left +0.044 | behaviour only +0.020 [-0.037 +0.084] p 0.373 | excess +0.024 | p shift 0.120 || nearest-3: left +0.042, behaviour only +0.016, p 0.413
+   + pupil before    weights: left +0.054 | behaviour only +0.024 [-0.031 +0.087] p 0.281 | excess +0.030 | p shift 0.046 || nearest-3: left +0.054, behaviour only +0.015, p 0.220
+   + pupil during    weights: left +0.024 | behaviour only +0.009 [-0.049 +0.071] p 0.621 | excess +0.015 | p shift 0.251 || nearest-3: left +0.025, behaviour only +0.005, p 0.519
+   + brain motion    weights: left +0.023 | behaviour only +0.009 [-0.048 +0.071] p 0.617 | excess +0.014 | p shift 0.273 || nearest-3: left +0.024, behaviour only -0.002, p 0.405
+   grey regression   left +0.027 | p shift 0.353
+
+same weights, every trace by itself (0-4 s, + pupil during):
+   AnimalRB22_261023_1314: ROIs median +0.011, 11/15 > 0, median |value| 0.011 | blebs median +0.004, 7/12 > 0, median |value| 0.019 | rejected ROIs median -0.003, 170/377 > 0, median |value| 0.012
+   AnimalRB24_261023_1538: ROIs median +0.000, 7/13 > 0, median |value| 0.015 | blebs median -0.003, 10/23 > 0, median |value| 0.015 | rejected ROIs median -0.001, 118/242 > 0, median |value| 0.021
+   AnimalRB24_261105_1549: ROIs median -0.004, 21/46 > 0, median |value| 0.028 | blebs median -0.015, 3/9 > 0, median |value| 0.031 | rejected ROIs median +0.004, 162/287 > 0, median |value| 0.021

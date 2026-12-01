@@ -18,7 +18,7 @@ QC_PATH = os.path.join(REPO, 'axon analysis', 'plots', 'cross_session', 'session
 GRID = 0.25                       # um per pixel of the common grid (native 0.10-0.28 um/px; thin axons ~1 um)
 
 # the 20 RB24 sessions with suite2p output that are in scope (261017_1620 = 3 planes 40 um apart, 261109_1506 = suite2p not finished: both excluded)
-SESSIONS = ['AnimalRB24_261021_1630', 'AnimalRB24_261021_1826', 'AnimalRB24_261022_2026', 'AnimalRB24_261023_1453', 'AnimalRB24_261023_1527', 'AnimalRB24_261023_1538',
+SESSIONS = ['AnimalRB24_261021_1630', 'AnimalRB24_261028_1826', 'AnimalRB24_261022_2026', 'AnimalRB24_261023_1453', 'AnimalRB24_261023_1527', 'AnimalRB24_261023_1538',
             'AnimalRB24_261027_1456', 'AnimalRB24_261027_1534', 'AnimalRB24_261029_1752', 'AnimalRB24_261030_1744', 'AnimalRB24_261104_1540', 'AnimalRB24_261104_1640',
             'AnimalRB24_261104_1651', 'AnimalRB24_261105_1423', 'AnimalRB24_261105_1520', 'AnimalRB24_261105_1549', 'AnimalRB24_261106_1317', 'AnimalRB24_261106_1529',
             'AnimalRB24_261106_1555', 'AnimalRB24_261106_1604']
@@ -28,7 +28,7 @@ SAME_DAY = {'1023': ['AnimalRB24_261023_1453', 'AnimalRB24_261023_1527', 'Animal
             '1104': ['AnimalRB24_261104_1640', 'AnimalRB24_261104_1651'],
             '1105': ['AnimalRB24_261105_1423', 'AnimalRB24_261105_1520', 'AnimalRB24_261105_1549'],
             '1106': ['AnimalRB24_261106_1529', 'AnimalRB24_261106_1555', 'AnimalRB24_261106_1604', 'AnimalRB24_261106_1317']}
-# the stimulus-folder date of 1826 is 10-28, the DATA_2P folder says 10-21 (typo); calendar date used in the analysis comes from the TIFF time stamp (fov_inventory.csv)
+# 261028_1826 was first saved as 261021_1826 (date typo; DATA_2P folder renamed 2026-11-30, the TIFF file names inside still say 261021)
 
 
 # bright blob (cell-like object with dark halo) seen in most sessions: used as an independent registration landmark and NOT an axon -> ROIs on it are dropped from the ROI analyses

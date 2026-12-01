@@ -9,6 +9,8 @@
 %   9 lick classes | 10 pupil dilations | 11 saccades | 12 licking starts (spout) or movement starts (no spout) | 13 running starts | 14 summary
 %
 % Passive recordings: the lick parts (4 raster, 9, licking starts) are skipped automatically and movement starts are used instead.
+%   (3b control blebs, 4b example traces)
+%   Pupil dilations: "task pause" = in the pauses between sub-sessions (darker screen, kept apart), "after square", the rest = other.
 
 %% 0. Settings (edit only this block)
 session = '';                      % '' = pop-up list of the pool = yes square recordings; or e.g. 'AnimalRB24_261105_1423'
@@ -34,6 +36,8 @@ P.lick_resp = [0 3];   P.lick_late = [3 8];   P.lick_base = [-3 -0.5];
 P.grey_min_s = 20;     P.wait_ant_s = 3;
 % --- pupil dilations
 P.pupil_delta = 5;     P.pupil_min_dur = 0.5;
+P.pupil_grey_skip_s = 10;          % "spontaneous" = starts in a grey period, from this long after it begins
+P.pupil_stim_win = struct('flash', [0 3], 'fff', [0 5], 'bar', [0 6], 'loom_expand', [0 3], 'loom_recede', [0 3], 'square', [0 3]);   % "after <stimulus>", s from onset
 % --- saccades
 P.sacc_deg = 4;        P.sacc_refrac_s = 0.5;
 % --- matched comparisons
@@ -42,6 +46,11 @@ P.match_n_shift = 100;             % saccades (500 reproduces the Python run)
 P.licks_n_null  = 100;             % lick classes (200 reproduces the Python run)
 % --- movement starts (recordings without a spout)
 P.move_frac = 0.20;    P.chew_min_s = 1.5;
+% --- control blebs (bright round spots that are not axons: motion control); picks are saved per recording in axon analysis/blebs
+P.blebs      = 'picked';           % 'picked' (your clicks) | 'proposed' (automatic, unchecked) | 'off'
+P.bleb_pick_if_missing = true;     % open the picking window when this recording has no picks yet (v4_bleb_pick(session) to change them later)
+% --- example traces
+P.trace_win  = [];                 % [t0 t1] s from the start of the recording; [] = picked automatically
 
 %% 1. Load and checks
 session = v4_sessions(session, P, 'task');
@@ -53,6 +62,11 @@ T = v4_task(D, P);
 %% 3. Traces, ROI classes, behaviour
 G = v4_signals(D, P);
 G = v4_lick_signals(D, G, T, P);
+%% 3b. Control blebs: pick once per recording, traces read once from the suite2p movie (several minutes the first time)
+if strcmp(P.blebs, 'picked') && P.bleb_pick_if_missing && isempty(v4_bleb_picks(session, P)) && usejava('desktop') && ~batchStartupOptionUsed
+    v4_bleb_pick(session, P);
+end
+G = v4_blebs(D, G, P);
 % the sub-sessions are the blocks (overview, block borders of the single trials, onsets shifted within a block)
 nsub = numel(T.sub_t0);
 on_t = T.on;  on_key = repmat("square", T.n, 1);  on_blk = T.sub;
@@ -63,6 +77,7 @@ D.X.on_t = T.on;                  % square onsets = first stimulus frame of ever
 
 %% 4. Session overview; trials and licking; square against pseudo-onsets
 v4_fig_overview(D, G, P, B);
+v4_fig_traces(D, G, P, B);                 % example traces: behaviour over the axon dF/F
 Qsq = v4_square(D, G, P, T);
 v4_fig_task(D, G, P, T, Qsq);
 
@@ -109,7 +124,7 @@ else
 end
 
 %% 10. Pupil dilations
-[pupil_ev, pupil_tr] = v4_pupil(D, G, P);
+[pupil_ev, pupil_tr] = v4_pupil(D, G, P, T);
 Epup = v4_fig_pupil(D, G, P, pupil_ev, pupil_tr);
 
 %% 11. Saccades

@@ -1,0 +1,18 @@
+loom trial (y) regressed on its grey-screen instances (x), one point per loom trial; matching = main rule
+r within = every recording's own mean removed first; p = grey values dealt out to other trials of the same recording; behaviour only = same fit on simulated axons
+
+pupil  all recordings       n 45 | slope  1.15 intercept -0.097 r 0.93 | within: slope  1.16 r 0.92 p 0.0002 | loom above grey 9/45
+pupil  RB22_261023_1314     n 11 | slope  1.15 intercept -0.114 r 0.99 | within: slope  1.15 r 0.99 p 0.0002 | loom above grey 2/11
+pupil  RB24_261021_1630     n 14 | slope  1.00 intercept -0.027 r 0.97 | within: slope  1.00 r 0.97 p 0.0002 | loom above grey 3/14
+pupil  RB24_261023_1538     n 10 | slope  1.42 intercept -0.272 r 0.86 | within: slope  1.42 r 0.86 p 0.0002 | loom above grey 2/10
+pupil  RB24_261105_1549     n 10 | slope  1.43 intercept -0.251 r 0.93 | within: slope  1.43 r 0.93 p 0.0004 | loom above grey 2/10
+0-2 s  all recordings       n 45 | slope  0.95 intercept +0.045 r 0.68 | within: slope  0.92 r 0.65 p 0.0002 | loom above grey 28/45 | behaviour only: slope 0.40 intercept +0.031 r within 0.31 [-0.00 0.56]
+0-2 s  RB22_261023_1314     n 11 | slope  0.31 intercept +0.049 r 0.36 | within: slope  0.31 r 0.36 p 0.1268 | loom above grey 8/11 | behaviour only: slope 0.19 intercept -0.004 r within 0.16 [-0.45 0.66]
+0-2 s  RB24_261021_1630     n 14 | slope  1.08 intercept +0.053 r 0.70 | within: slope  1.08 r 0.70 p 0.0016 | loom above grey 8/14 | behaviour only: slope 0.40 intercept +0.067 r within 0.40 [-0.04 0.75]
+0-2 s  RB24_261023_1538     n 10 | slope  0.49 intercept +0.141 r 0.45 | within: slope  0.49 r 0.45 p 0.1396 | loom above grey 7/10 | behaviour only: slope 0.32 intercept +0.027 r within 0.17 [-0.44 0.71]
+0-2 s  RB24_261105_1549     n 10 | slope  1.17 intercept +0.011 r 0.80 | within: slope  1.17 r 0.80 p 0.0044 | loom above grey 5/10 | behaviour only: slope 0.34 intercept +0.041 r within 0.19 [-0.50 0.72]
+0-4 s  all recordings       n 45 | slope  1.07 intercept +0.030 r 0.67 | within: slope  1.02 r 0.65 p 0.0002 | loom above grey 24/45 | behaviour only: slope 0.46 intercept +0.028 r within 0.31 [0.01 0.56]
+0-4 s  RB22_261023_1314     n 11 | slope  0.23 intercept +0.024 r 0.31 | within: slope  0.23 r 0.31 p 0.1620 | loom above grey 5/11 | behaviour only: slope 0.36 intercept -0.010 r within 0.27 [-0.32 0.74]
+0-4 s  RB24_261021_1630     n 14 | slope  1.20 intercept +0.070 r 0.74 | within: slope  1.20 r 0.74 p 0.0006 | loom above grey 9/14 | behaviour only: slope 0.49 intercept +0.080 r within 0.44 [0.01 0.77]
+0-4 s  RB24_261023_1538     n 10 | slope  0.62 intercept +0.070 r 0.57 | within: slope  0.62 r 0.57 p 0.0644 | loom above grey 6/10 | behaviour only: slope 0.34 intercept +0.005 r within 0.18 [-0.46 0.72]
+0-4 s  RB24_261105_1549     n 10 | slope  1.13 intercept +0.016 r 0.59 | within: slope  1.13 r 0.59 p 0.0438 | loom above grey 4/10 | behaviour only: slope -0.01 intercept +0.043 r within 0.01 [-0.64 0.59]

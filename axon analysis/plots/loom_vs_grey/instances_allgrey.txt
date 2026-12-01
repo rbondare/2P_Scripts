@@ -1,0 +1,171 @@
+main rule: {'w_cand': 64, 'w': 64, 'rise': 1.0, 'm': 150, 'gamma': 0.0, 'knn': 3, 'sig': {'whisk': 4.0, 'face': 4.0}}, 3 grey instances per loom trial, at least 4 s apart
+
+AnimalRB22_261023_1314: 11 of 15 loom trials, grey 1604 s, 471 saccades in the recording
+   whisking, running, pupil          25 different grey moments, 2 trials with too few big enough rises | grey pupil peak 100 % of loom
+      0-4 s: loom +0.034, grey +0.021, left +0.013 (behaviour only -0.025, p 0.218) | with linear correction +0.036 (p 0.283)
+      0-2 s: loom +0.066, grey +0.041, left +0.025 (behaviour only -0.033, p 0.082) | with linear correction +0.055 (p 0.114)
+   + eye movements                   25 different grey moments, 2 trials with too few big enough rises | grey pupil peak 102 % of loom
+      0-4 s: loom +0.034, grey +0.044, left -0.010 (behaviour only -0.029, p 0.539) | with linear correction +0.012 (p 0.659)
+      0-2 s: loom +0.066, grey +0.057, left +0.009 (behaviour only -0.035, p 0.170) | with linear correction +0.037 (p 0.224)
+   + eyelid, jaw                     26 different grey moments, 2 trials with too few big enough rises | grey pupil peak 102 % of loom
+      0-4 s: loom +0.034, grey +0.045, left -0.011 (behaviour only -0.029, p 0.585) | with linear correction +0.010 (p 0.673)
+      0-2 s: loom +0.066, grey +0.054, left +0.012 (behaviour only -0.036, p 0.144) | with linear correction +0.039 (p 0.184)
+   as big, all signals equal         25 different grey moments, 2 trials with too few big enough rises | grey pupil peak 103 % of loom
+      0-4 s: loom +0.034, grey +0.048, left -0.014 (behaviour only -0.048, p 0.315) | with linear correction +0.019 (p 0.455)
+      0-2 s: loom +0.066, grey +0.062, left +0.004 (behaviour only -0.055, p 0.064) | with linear correction +0.042 (p 0.118)
+   as big, whisking tightest         27 different grey moments, 2 trials with too few big enough rises | grey pupil peak 101 % of loom
+      0-4 s: loom +0.034, grey +0.045, left -0.010 (behaviour only -0.032, p 0.509) | with linear correction +0.012 (p 0.619)
+      0-2 s: loom +0.066, grey +0.055, left +0.011 (behaviour only -0.036, p 0.132) | with linear correction +0.037 (p 0.196)
+   as big, 1 instance per trial      11 different grey moments, 0 trials with too few big enough rises | grey pupil peak 98 % of loom
+      0-4 s: loom +0.034, grey +0.070, left -0.036 (behaviour only -0.022, p 0.713) | with linear correction -0.022 (p 0.661)
+      0-2 s: loom +0.066, grey +0.072, left -0.006 (behaviour only -0.030, p 0.511) | with linear correction +0.015 (p 0.563)
+   curve matched, no threshold       30 different grey moments, 0 trials with too few big enough rises | grey pupil peak 93 % of loom
+      0-4 s: loom +0.034, grey +0.037, left -0.002 (behaviour only -0.022, p 0.499) | with linear correction +0.015 (p 0.555)
+      0-2 s: loom +0.066, grey +0.048, left +0.018 (behaviour only -0.024, p 0.168) | with linear correction +0.034 (p 0.230)
+   curve matched loosely             29 different grey moments, 0 trials with too few big enough rises | grey pupil peak 85 % of loom
+      0-4 s: loom +0.034, grey +0.029, left +0.005 (behaviour only -0.020, p 0.407) | with linear correction +0.018 (p 0.469)
+      0-2 s: loom +0.066, grey +0.047, left +0.019 (behaviour only -0.024, p 0.142) | with linear correction +0.034 (p 0.222)
+   pupil rise NOT matched            33 different grey moments, 0 trials with too few big enough rises | grey pupil peak 31 % of loom
+      0-4 s: loom +0.034, grey +0.005, left +0.030 (behaviour only +0.004, p 0.391) | with linear correction +0.016 (p 0.649)
+      0-2 s: loom +0.066, grey +0.018, left +0.048 (behaviour only +0.003, p 0.108) | with linear correction +0.029 (p 0.319)
+   weighted grey, pupil first        effective n 19 | grey pupil peak 100 % of loom
+      0-4 s: loom +0.034, grey +0.046, left -0.012 (behaviour only -0.011, p 0.966) | with linear correction -0.012 (p 0.966)
+      0-2 s: loom +0.066, grey +0.061, left +0.005 (behaviour only -0.015, p 0.525) | with linear correction +0.005 (p 0.525)
+   per trial pupil peak, loom vs its grey instances: r = 0.99, mean 0.40 / 0.45
+   0-2 s, every trace by itself: ROIs median -0.007, 7/15 > 0 | blebs median +0.008, 6/12 > 0 | rejected ROIs median +0.008, 227/377 > 0
+
+AnimalRB24_261021_1630: 14 of 15 loom trials, grey 290 s, 141 saccades in the recording
+   whisking, running, pupil          37 different grey moments, 1 trials with too few big enough rises | grey pupil peak 99 % of loom
+      0-4 s: loom +0.253, grey +0.147, left +0.107 (behaviour only +0.018, p 0.152) | with linear correction +0.090 (p 0.166)
+      0-2 s: loom +0.238, grey +0.164, left +0.075 (behaviour only -0.003, p 0.184) | with linear correction +0.070 (p 0.212)
+   + eye movements                   39 different grey moments, 1 trials with too few big enough rises | grey pupil peak 100 % of loom
+      0-4 s: loom +0.253, grey +0.144, left +0.109 (behaviour only +0.019, p 0.152) | with linear correction +0.075 (p 0.208)
+      0-2 s: loom +0.238, grey +0.170, left +0.068 (behaviour only -0.019, p 0.126) | with linear correction +0.054 (p 0.228)
+   + eyelid, jaw                     37 different grey moments, 1 trials with too few big enough rises | grey pupil peak 98 % of loom
+      0-4 s: loom +0.253, grey +0.153, left +0.101 (behaviour only +0.014, p 0.144) | with linear correction +0.060 (p 0.293)
+      0-2 s: loom +0.238, grey +0.172, left +0.066 (behaviour only -0.015, p 0.148) | with linear correction +0.042 (p 0.331)
+   as big, all signals equal         37 different grey moments, 1 trials with too few big enough rises | grey pupil peak 97 % of loom
+      0-4 s: loom +0.253, grey +0.128, left +0.125 (behaviour only +0.037, p 0.140) | with linear correction +0.077 (p 0.200)
+      0-2 s: loom +0.238, grey +0.157, left +0.081 (behaviour only -0.004, p 0.132) | with linear correction +0.061 (p 0.212)
+   as big, whisking tightest         39 different grey moments, 1 trials with too few big enough rises | grey pupil peak 97 % of loom
+      0-4 s: loom +0.253, grey +0.174, left +0.079 (behaviour only -0.004, p 0.158) | with linear correction +0.053 (p 0.222)
+      0-2 s: loom +0.238, grey +0.179, left +0.059 (behaviour only -0.022, p 0.180) | with linear correction +0.044 (p 0.242)
+   as big, 1 instance per trial      14 different grey moments, 0 trials with too few big enough rises | grey pupil peak 97 % of loom
+      0-4 s: loom +0.253, grey +0.148, left +0.106 (behaviour only +0.038, p 0.329) | with linear correction +0.055 (p 0.439)
+      0-2 s: loom +0.238, grey +0.157, left +0.082 (behaviour only -0.004, p 0.210) | with linear correction +0.054 (p 0.299)
+   curve matched, no threshold       29 different grey moments, 0 trials with too few big enough rises | grey pupil peak 91 % of loom
+      0-4 s: loom +0.253, grey +0.199, left +0.054 (behaviour only -0.015, p 0.273) | with linear correction +0.034 (p 0.383)
+      0-2 s: loom +0.238, grey +0.218, left +0.020 (behaviour only -0.045, p 0.271) | with linear correction +0.019 (p 0.373)
+   curve matched loosely             33 different grey moments, 0 trials with too few big enough rises | grey pupil peak 87 % of loom
+      0-4 s: loom +0.253, grey +0.160, left +0.093 (behaviour only -0.005, p 0.112) | with linear correction +0.064 (p 0.202)
+      0-2 s: loom +0.238, grey +0.167, left +0.071 (behaviour only -0.027, p 0.080) | with linear correction +0.057 (p 0.152)
+   pupil rise NOT matched            34 different grey moments, 0 trials with too few big enough rises | grey pupil peak 157 % of loom
+      0-4 s: loom +0.253, grey +0.197, left +0.056 (behaviour only -0.042, p 0.130) | with linear correction +0.117 (p 0.076)
+      0-2 s: loom +0.238, grey +0.195, left +0.043 (behaviour only -0.055, p 0.124) | with linear correction +0.101 (p 0.074)
+   weighted grey, pupil first        effective n 15 | grey pupil peak 97 % of loom
+      0-4 s: loom +0.253, grey +0.140, left +0.113 (behaviour only +0.004, p 0.134) | with linear correction +0.113 (p 0.134)
+      0-2 s: loom +0.238, grey +0.184, left +0.054 (behaviour only -0.038, p 0.182) | with linear correction +0.054 (p 0.182)
+   per trial pupil peak, loom vs its grey instances: r = 0.97, mean 0.33 / 0.36
+   0-2 s, every trace by itself: ROIs median +0.039, 17/20 > 0 | blebs median -0.033, 5/28 > 0 | rejected ROIs median -0.008, 149/357 > 0
+
+AnimalRB24_261023_1538: 10 of 10 loom trials, grey 876 s, 1166 saccades in the recording
+   whisking, running, pupil          24 different grey moments, 1 trials with too few big enough rises | grey pupil peak 90 % of loom
+      0-4 s: loom +0.164, grey +0.180, left -0.017 (behaviour only -0.021, p 0.956) | with linear correction -0.015 (p 0.994)
+      0-2 s: loom +0.247, grey +0.215, left +0.032 (behaviour only -0.023, p 0.423) | with linear correction +0.034 (p 0.513)
+   + eye movements                   23 different grey moments, 1 trials with too few big enough rises | grey pupil peak 89 % of loom
+      0-4 s: loom +0.164, grey +0.171, left -0.008 (behaviour only -0.021, p 0.862) | with linear correction -0.003 (p 0.938)
+      0-2 s: loom +0.247, grey +0.216, left +0.031 (behaviour only -0.028, p 0.369) | with linear correction +0.041 (p 0.457)
+   + eyelid, jaw                     24 different grey moments, 1 trials with too few big enough rises | grey pupil peak 90 % of loom
+      0-4 s: loom +0.164, grey +0.151, left +0.012 (behaviour only -0.020, p 0.655) | with linear correction +0.010 (p 0.804)
+      0-2 s: loom +0.247, grey +0.215, left +0.032 (behaviour only -0.028, p 0.345) | with linear correction +0.037 (p 0.469)
+   as big, all signals equal         24 different grey moments, 1 trials with too few big enough rises | grey pupil peak 92 % of loom
+      0-4 s: loom +0.164, grey +0.148, left +0.015 (behaviour only -0.034, p 0.507) | with linear correction +0.014 (p 0.745)
+      0-2 s: loom +0.247, grey +0.194, left +0.053 (behaviour only -0.031, p 0.204) | with linear correction +0.051 (p 0.379)
+   as big, whisking tightest         23 different grey moments, 1 trials with too few big enough rises | grey pupil peak 92 % of loom
+      0-4 s: loom +0.164, grey +0.161, left +0.003 (behaviour only -0.020, p 0.754) | with linear correction +0.002 (p 0.846)
+      0-2 s: loom +0.247, grey +0.201, left +0.045 (behaviour only -0.028, p 0.267) | with linear correction +0.052 (p 0.327)
+   as big, 1 instance per trial      9 different grey moments, 1 trials with too few big enough rises | grey pupil peak 87 % of loom
+      0-4 s: loom +0.164, grey +0.124, left +0.039 (behaviour only -0.030, p 0.407) | with linear correction +0.042 (p 0.535)
+      0-2 s: loom +0.247, grey +0.179, left +0.068 (behaviour only -0.040, p 0.172) | with linear correction +0.081 (p 0.230)
+   curve matched, no threshold       19 different grey moments, 0 trials with too few big enough rises | grey pupil peak 89 % of loom
+      0-4 s: loom +0.164, grey +0.137, left +0.026 (behaviour only -0.034, p 0.391) | with linear correction +0.023 (p 0.555)
+      0-2 s: loom +0.247, grey +0.157, left +0.090 (behaviour only -0.034, p 0.064) | with linear correction +0.088 (p 0.122)
+   curve matched loosely             23 different grey moments, 0 trials with too few big enough rises | grey pupil peak 81 % of loom
+      0-4 s: loom +0.164, grey +0.097, left +0.066 (behaviour only -0.011, p 0.255) | with linear correction +0.042 (p 0.443)
+      0-2 s: loom +0.247, grey +0.143, left +0.104 (behaviour only -0.014, p 0.072) | with linear correction +0.083 (p 0.152)
+   pupil rise NOT matched            29 different grey moments, 0 trials with too few big enough rises | grey pupil peak 18 % of loom
+      0-4 s: loom +0.164, grey +0.072, left +0.092 (behaviour only +0.013, p 0.218) | with linear correction +0.029 (p 0.539)
+      0-2 s: loom +0.247, grey +0.075, left +0.172 (behaviour only +0.033, p 0.032) | with linear correction +0.086 (p 0.120)
+   weighted grey, pupil first        effective n 8 | grey pupil peak 98 % of loom
+      0-4 s: loom +0.164, grey +0.191, left -0.027 (behaviour only -0.046, p 0.836) | with linear correction -0.027 (p 0.836)
+      0-2 s: loom +0.247, grey +0.205, left +0.042 (behaviour only -0.043, p 0.226) | with linear correction +0.042 (p 0.226)
+   per trial pupil peak, loom vs its grey instances: r = 0.86, mean 0.66 / 0.66
+   0-2 s, every trace by itself: ROIs median +0.026, 11/13 > 0 | blebs median -0.011, 9/23 > 0 | rejected ROIs median -0.002, 114/242 > 0
+
+AnimalRB24_261105_1549: 10 of 10 loom trials, grey 657 s, 203 saccades in the recording
+   whisking, running, pupil          29 different grey moments, 2 trials with too few big enough rises | grey pupil peak 93 % of loom
+      0-4 s: loom +0.125, grey +0.094, left +0.032 (behaviour only -0.006, p 0.557) | with linear correction +0.029 (p 0.607)
+      0-2 s: loom +0.160, grey +0.121, left +0.039 (behaviour only +0.001, p 0.509) | with linear correction +0.041 (p 0.479)
+   + eye movements                   26 different grey moments, 2 trials with too few big enough rises | grey pupil peak 90 % of loom
+      0-4 s: loom +0.125, grey +0.072, left +0.053 (behaviour only -0.001, p 0.483) | with linear correction +0.050 (p 0.511)
+      0-2 s: loom +0.160, grey +0.112, left +0.048 (behaviour only +0.004, p 0.493) | with linear correction +0.050 (p 0.485)
+   + eyelid, jaw                     24 different grey moments, 2 trials with too few big enough rises | grey pupil peak 94 % of loom
+      0-4 s: loom +0.125, grey +0.096, left +0.029 (behaviour only -0.002, p 0.723) | with linear correction +0.034 (p 0.661)
+      0-2 s: loom +0.160, grey +0.128, left +0.033 (behaviour only +0.003, p 0.641) | with linear correction +0.041 (p 0.565)
+   as big, all signals equal         26 different grey moments, 2 trials with too few big enough rises | grey pupil peak 93 % of loom
+      0-4 s: loom +0.125, grey +0.124, left +0.002 (behaviour only -0.009, p 0.866) | with linear correction +0.009 (p 0.872)
+      0-2 s: loom +0.160, grey +0.155, left +0.005 (behaviour only -0.003, p 0.878) | with linear correction +0.018 (p 0.828)
+   as big, whisking tightest         26 different grey moments, 2 trials with too few big enough rises | grey pupil peak 90 % of loom
+      0-4 s: loom +0.125, grey +0.104, left +0.021 (behaviour only -0.010, p 0.691) | with linear correction +0.035 (p 0.627)
+      0-2 s: loom +0.160, grey +0.139, left +0.021 (behaviour only -0.005, p 0.703) | with linear correction +0.039 (p 0.601)
+   as big, 1 instance per trial      9 different grey moments, 2 trials with too few big enough rises | grey pupil peak 93 % of loom
+      0-4 s: loom +0.125, grey +0.119, left +0.006 (behaviour only -0.014, p 0.786) | with linear correction +0.029 (p 0.735)
+      0-2 s: loom +0.160, grey +0.140, left +0.021 (behaviour only -0.010, p 0.697) | with linear correction +0.052 (p 0.551)
+   curve matched, no threshold       26 different grey moments, 0 trials with too few big enough rises | grey pupil peak 94 % of loom
+      0-4 s: loom +0.125, grey +0.042, left +0.083 (behaviour only -0.004, p 0.226) | with linear correction +0.082 (p 0.236)
+      0-2 s: loom +0.160, grey +0.085, left +0.076 (behaviour only +0.001, p 0.212) | with linear correction +0.082 (p 0.212)
+   curve matched loosely             28 different grey moments, 0 trials with too few big enough rises | grey pupil peak 89 % of loom
+      0-4 s: loom +0.125, grey +0.079, left +0.046 (behaviour only +0.006, p 0.561) | with linear correction +0.049 (p 0.537)
+      0-2 s: loom +0.160, grey +0.122, left +0.038 (behaviour only +0.007, p 0.595) | with linear correction +0.048 (p 0.529)
+   pupil rise NOT matched            28 different grey moments, 0 trials with too few big enough rises | grey pupil peak 43 % of loom
+      0-4 s: loom +0.125, grey +0.049, left +0.077 (behaviour only -0.002, p 0.222) | with linear correction +0.055 (p 0.355)
+      0-2 s: loom +0.160, grey +0.068, left +0.092 (behaviour only +0.004, p 0.124) | with linear correction +0.064 (p 0.261)
+   weighted grey, pupil first        effective n 15 | grey pupil peak 99 % of loom
+      0-4 s: loom +0.125, grey +0.062, left +0.063 (behaviour only -0.011, p 0.299) | with linear correction +0.063 (p 0.299)
+      0-2 s: loom +0.160, grey +0.101, left +0.060 (behaviour only -0.004, p 0.303) | with linear correction +0.060 (p 0.303)
+   per trial pupil peak, loom vs its grey instances: r = 0.93, mean 0.52 / 0.54
+   0-2 s, every trace by itself: ROIs median +0.019, 28/46 > 0 | blebs median +0.012, 6/9 > 0 | rejected ROIs median -0.001, 140/287 > 0
+
+MEAN OVER 4 RECORDINGS
+   0-4 s: loom against all of grey, nothing matched: +0.144
+   0-2 s: loom against all of grey, nothing matched: +0.179
+   whisking, running, pupil: grey pupil peak 90 % of the loom's
+   whisking, running, pupil          0-4 s: loom +0.144, left +0.034 | behaviour only -0.008 [-0.066 +0.050] p 0.184 | corrected +0.035 p 0.224 | per rec +0.013 +0.107 -0.017 +0.032
+   whisking, running, pupil          0-2 s: loom +0.178, left +0.043 | behaviour only -0.015 [-0.066 +0.038] p 0.034 | corrected +0.050 p 0.058 | per rec +0.025 +0.075 +0.032 +0.039
+   + eye movements: grey pupil peak 91 % of the loom's
+   + eye movements                   0-4 s: loom +0.144, left +0.036 | behaviour only -0.008 [-0.065 +0.051] p 0.172 | corrected +0.033 p 0.234 | per rec -0.010 +0.109 -0.008 +0.053
+   + eye movements                   0-2 s: loom +0.178, left +0.039 | behaviour only -0.020 [-0.074 +0.035] p 0.040 | corrected +0.046 p 0.072 | per rec +0.009 +0.068 +0.031 +0.048
+   + eyelid, jaw: grey pupil peak 92 % of the loom's
+   + eyelid, jaw                     0-4 s: loom +0.144, left +0.033 | behaviour only -0.009 [-0.069 +0.050] p 0.174 | corrected +0.029 p 0.301 | per rec -0.011 +0.101 +0.012 +0.029
+   + eyelid, jaw                     0-2 s: loom +0.178, left +0.036 | behaviour only -0.019 [-0.073 +0.034] p 0.052 | corrected +0.040 p 0.104 | per rec +0.012 +0.066 +0.032 +0.033
+   as big, all signals equal: grey pupil peak 93 % of the loom's
+   as big, all signals equal         0-4 s: loom +0.144, left +0.032 | behaviour only -0.013 [-0.071 +0.047] p 0.152 | corrected +0.030 p 0.283 | per rec -0.014 +0.125 +0.015 +0.002
+   as big, all signals equal         0-2 s: loom +0.178, left +0.036 | behaviour only -0.023 [-0.078 +0.030] p 0.034 | corrected +0.043 p 0.090 | per rec +0.004 +0.081 +0.053 +0.005
+   as big, whisking tightest: grey pupil peak 90 % of the loom's
+   as big, whisking tightest         0-4 s: loom +0.144, left +0.023 | behaviour only -0.016 [-0.075 +0.042] p 0.208 | corrected +0.026 p 0.261 | per rec -0.010 +0.079 +0.003 +0.021
+   as big, whisking tightest         0-2 s: loom +0.178, left +0.034 | behaviour only -0.023 [-0.073 +0.029] p 0.036 | corrected +0.043 p 0.058 | per rec +0.011 +0.059 +0.045 +0.021
+   as big, 1 instance per trial: grey pupil peak 86 % of the loom's
+   as big, 1 instance per trial      0-4 s: loom +0.144, left +0.029 | behaviour only -0.007 [-0.071 +0.058] p 0.297 | corrected +0.026 p 0.377 | per rec -0.036 +0.106 +0.039 +0.006
+   as big, 1 instance per trial      0-2 s: loom +0.178, left +0.041 | behaviour only -0.021 [-0.081 +0.038] p 0.042 | corrected +0.051 p 0.062 | per rec -0.006 +0.082 +0.068 +0.021
+   curve matched, no threshold: grey pupil peak 91 % of the loom's
+   curve matched, no threshold       0-4 s: loom +0.144, left +0.040 | behaviour only -0.019 [-0.077 +0.039] p 0.054 | corrected +0.038 p 0.104 | per rec -0.002 +0.054 +0.026 +0.083
+   curve matched, no threshold       0-2 s: loom +0.178, left +0.051 | behaviour only -0.025 [-0.078 +0.023] p 0.008 | corrected +0.056 p 0.020 | per rec +0.018 +0.020 +0.090 +0.076
+   curve matched loosely: grey pupil peak 84 % of the loom's
+   curve matched loosely             0-4 s: loom +0.144, left +0.053 | behaviour only -0.007 [-0.066 +0.044] p 0.038 | corrected +0.043 p 0.104 | per rec +0.005 +0.093 +0.066 +0.046
+   curve matched loosely             0-2 s: loom +0.178, left +0.058 | behaviour only -0.014 [-0.064 +0.036] p 0.008 | corrected +0.055 p 0.022 | per rec +0.019 +0.071 +0.104 +0.038
+   pupil rise NOT matched: grey pupil peak 43 % of the loom's
+   pupil rise NOT matched            0-4 s: loom +0.144, left +0.064 | behaviour only -0.007 [-0.064 +0.048] p 0.016 | corrected +0.055 p 0.040 | per rec +0.030 +0.056 +0.092 +0.077
+   pupil rise NOT matched            0-2 s: loom +0.178, left +0.089 | behaviour only -0.004 [-0.056 +0.046] p 0.002 | corrected +0.070 p 0.006 | per rec +0.048 +0.043 +0.172 +0.092
+   weighted grey, pupil first: grey pupil peak 99 % of the loom's
+   weighted grey, pupil first        0-4 s: loom +0.144, left +0.034 | behaviour only -0.016 [-0.084 +0.043] p 0.102 | corrected +0.034 p 0.102 | per rec -0.012 +0.113 -0.027 +0.063
+   weighted grey, pupil first        0-2 s: loom +0.178, left +0.040 | behaviour only -0.025 [-0.086 +0.029] p 0.024 | corrected +0.040 p 0.024 | per rec +0.005 +0.054 +0.042 +0.060
