@@ -5,7 +5,8 @@ Input: the per-recording pickles of axon analysis/rb24_recordings (cache/, popul
 Recordings = the usable ones of plots/recording_pages/INDEX.md (no EXCL flag): RB23 x9, RB24 x18.
 
 What is computed (all per recording, then summarised; nothing is pooled before the per-recording numbers):
-  quiet state   = log face motion (smoothed 1 s) < QUIET_THR (0.5).  Active mode of log face motion sits at 1.0-1.5 in every recording, the quiet tail goes down to -0.8 (RB24 up to 11-05).
+  quiet state   = log face motion (smoothed 1 s) < the recording's cut-off (quiet_cut.py: ln of min(1.65, 1.10 x pad contrast) gray levels; 2026-11-30).
+                  Where it is lowered (flat picture), the values with the old one (ln 0.5 = 1.65) are kept in r['old'] and state_trends_old_new.csv.
   coupling      = peak axon-behaviour cross-correlation (from state['xc'], circular-shift null)
   burst-locked  = pupil / face / whisking / jaw / 2P shift aligned to population bursts (> 3 robust SD of the 1-30 s band-passed mean, 8 s refractory), baseline -6..-2 s, window 0..4 s,
                   null = the same burst times circularly shifted (200 draws)
@@ -19,12 +20,18 @@ import numpy as np
 from scipy.ndimage import gaussian_filter1d
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import quiet_cut as qc
 
 AX = r'c:\Users\rbondarenko\projects\2P_Scripts\axon analysis'
 CACHE = os.path.join(AX, 'plots', 'rb24_recordings', 'cache')
 OUT = os.path.join(AX, 'plots', 'state_trends'); os.makedirs(OUT, exist_ok=True)
 INDEX = os.path.join(AX, 'plots', 'recording_pages', 'INDEX.md')
-DT = 0.2; QUIET_THR = 0.5; LATE_FROM = '2026-11-06'
+DT = 0.2; QUIET_THR = qc.OLD_CUT_LN; LATE_FROM = '2026-11-06'      # QUIET_THR: the cut-off wherever the picture does not lower it
+SHOW_OLD = False   # True draws the old-cut-off values of the lowered recordings into the figures (black dashed); the csv files list both either way
+# what depends on the cut-off (everything else of a recording does not)
+STATE_KEYS = ('quiet_frac', 'P_quiet', 'P_active', 'pupil_quiet_minus_active_sd', 'act_min', 'r_face_active', 'r_whisk_active', 'r_pupil_active', 'trans_up', 'n_up',
+              'trans_dn', 'n_dn', 'n_stim_q', 'n_stim_a', 'stim_q', 'stim_a', 'ctrl_q', 'stim_minus_ctrl', 'stim_minus_ctrl_p')
 rng = np.random.default_rng(7)
 
 
@@ -45,7 +52,8 @@ def usable_sessions():
     return ['Animal' + m for m in re.findall(r'\[(RB2[34]_\d{6}_\d{4})\]', txt)]
 
 
-def analyse(name):
+def analyse(name, thr=QUIET_THR, gen=None):
+    gen = rng if gen is None else gen
     R = pickle.load(open(os.path.join(CACHE, name + '.pkl'), 'rb')); st = R['state']
     nm = name.replace('Animal', ''); date = R['meta']['date']
     out = dict(name=nm, animal=nm[:4], date=date, late=date >= LATE_FROM, group=R['meta']['group'], codec=R['meta']['codec'], minutes=float(R['dur_min']), n_sig=R['n_sig'])
@@ -54,7 +62,7 @@ def analyse(name):
     P = np.asarray(R['P'], float); Pb = bp(P); n = len(P)
     beh = {k: np.asarray(v, float) for k, v in R['beh'].items()}
     fc = beh['face']; fs = nsm(fc, 1.0); fin = np.isfinite(fs)
-    q = fin & (fs < QUIET_THR); a = fin & ~q
+    q = fin & (fs < thr); a = fin & ~q
     out['quiet_frac'] = float(q.sum() / fin.sum()); out['face_p5'], out['face_p50'], out['face_p95'] = [float(v) for v in np.nanpercentile(fc, [5, 50, 95])]
     Ps = nsm(P, 0.4)
     out['P_quiet'] = float(np.nanmean(Ps[q])) if q.sum() > 50 else np.nan; out['P_active'] = float(np.nanmean(Ps[a]))
@@ -80,7 +88,7 @@ def analyse(name):
                 A = np.stack([v[i - i0:i + i1 + 1] for i in idx]); return A - np.nanmean(A[:, (W >= -6) & (W < -2)], 1, keepdims=True)
             avg = np.nanmean(eta(ev), 0); win = (W >= 0) & (W <= 4); eff = float(np.nanmean(avg[win])); nu = []
             for _ in range(200):
-                sh = rng.integers(int(60 / DT), n - int(60 / DT)); idx = (ev + sh) % n; idx = idx[(idx >= i0) & (idx < n - i1)]
+                sh = gen.integers(int(60 / DT), n - int(60 / DT)); idx = (ev + sh) % n; idx = idx[(idx >= i0) & (idx < n - i1)]
                 if len(idx) >= 4: nu.append(np.nanmean(eta(idx)[:, win]))
             nu = np.array(nu); out['eta'][b] = dict(avg=avg, eff=eff, z=float((eff - nu.mean()) / nu.std()))
     # quiet <-> active transitions
@@ -103,37 +111,78 @@ def analyse(name):
     si = [i for i in sidx if k3 <= i < n - k3]; S_ = np.array([feat(i) for i in si]) if si else np.zeros((0, 2)); S_ = S_[np.isfinite(S_).all(1)] if len(S_) else S_
     out['stim_q'] = np.nan; out['stim_a'] = np.nan; out['ctrl_q'] = np.nan; out['stim_minus_ctrl'] = np.nan; out['stim_minus_ctrl_p'] = np.nan; out['n_stim_q'] = 0; out['n_stim_a'] = 0
     if len(S_):
-        sq, sa = S_[S_[:, 1] < QUIET_THR, 0], S_[S_[:, 1] >= QUIET_THR, 0]; out['n_stim_q'] = len(sq); out['n_stim_a'] = len(sa)
+        sq, sa = S_[S_[:, 1] < thr, 0], S_[S_[:, 1] >= thr, 0]; out['n_stim_q'] = len(sq); out['n_stim_a'] = len(sa)
         out['stim_q'] = float(sq.mean()) if len(sq) else np.nan; out['stim_a'] = float(sa.mean()) if len(sa) else np.nan
         excl = np.zeros(n, bool)
         for i in sidx: excl[max(0, i - int(10 / DT)):min(n, i + int(6 / DT))] = True
-        C_ = np.array([feat(i) for i in range(k3, n - k3, 5) if not excl[i]]); C_ = C_[np.isfinite(C_).all(1)]; cq = C_[C_[:, 1] < QUIET_THR, 0] if len(C_) else np.array([])
+        C_ = np.array([feat(i) for i in range(k3, n - k3, 5) if not excl[i]]); C_ = C_[np.isfinite(C_).all(1)]; cq = C_[C_[:, 1] < thr, 0] if len(C_) else np.array([])
         if len(sq) >= 8 and len(cq) >= 30:
             out['ctrl_q'] = float(cq.mean()); d = sq.mean() - cq.mean()
-            bt = np.array([sq[rng.integers(0, len(sq), len(sq))].mean() - cq[rng.integers(0, len(cq), len(cq))].mean() for _ in range(3000)])
+            bt = np.array([sq[gen.integers(0, len(sq), len(sq))].mean() - cq[gen.integers(0, len(cq), len(cq))].mean() for _ in range(3000)])
             out['stim_minus_ctrl'] = float(d); out['stim_minus_ctrl_p'] = float(2 * min((bt <= 0).mean(), (bt >= 0).mean()))
     return out
+
+
+def with_cut(name):
+    """the recording with its cut-off.  Where that is lowered, the old-cut-off run comes first and draws from the shared generator exactly as before (so no
+    other recording changes); the new run has its own generator, and its cut-off-dependent values replace the old ones, which are kept in r['old']."""
+    r = analyse(name); thr = qc.cut_ln(name); r['quiet_cut_ln'] = thr; r['old'] = None
+    if qc.lowered(name):
+        new = analyse(name, thr, np.random.default_rng(7))
+        r['old'] = {k: r[k] for k in STATE_KEYS}; r.update({k: new[k] for k in STATE_KEYS})
+    return r
 
 
 def main():
     names = usable_sessions(); res = []
     for nm in names:
-        try: res.append(analyse(nm)); print('ok', nm, flush=True)
+        try: res.append(with_cut(nm)); print('ok', nm, flush=True)
         except Exception as e: print('FAIL', nm, type(e).__name__, e)
     pickle.dump(res, open(os.path.join(OUT, 'state_trends_results.pkl'), 'wb'))
     keys = ['name', 'animal', 'date', 'late', 'group', 'codec', 'minutes', 'n_sig', 'quiet_frac', 'face_p5', 'face_p50', 'face_p95', 'r_face', 'lag_face', 'p_face', 'r_whisk', 'lag_whisk', 'r_jaw', 'r_pupil', 'lag_pupil', 'p_pupil',
             'r_face_active', 'r_whisk_active', 'r_pupil_active', 'act_min', 'P_quiet', 'P_active', 'pupil_quiet_minus_active_sd', 'n_burst', 'bursts_per_min', 'n_stim_q', 'n_stim_a', 'stim_q', 'stim_a', 'ctrl_q', 'stim_minus_ctrl', 'stim_minus_ctrl_p']
     with open(os.path.join(OUT, 'state_trends_table.csv'), 'w', newline='') as f:
-        w = csv.writer(f); w.writerow(keys + ['eta_pupil', 'eta_pupil_z', 'eta_face', 'eta_face_z', 'eta_whisk', 'eta_whisk_z', 'eta_shift', 'eta_shift_z'])
+        w = csv.writer(f); w.writerow(keys + ['eta_pupil', 'eta_pupil_z', 'eta_face', 'eta_face_z', 'eta_whisk', 'eta_whisk_z', 'eta_shift', 'eta_shift_z', 'quiet_cut_gray_levels'])
         for r in res:
             row = [r[k] if not isinstance(r[k], float) else round(r[k], 3) for k in keys]
             for b in ('pupil', 'face', 'whisk', 'shift'):
                 e = r['eta'].get(b); row += [round(e['eff'], 3), round(e['z'], 2)] if e else ['', '']
-            w.writerow(row)
+            w.writerow(row + [round(float(np.exp(r['quiet_cut_ln'])), 2)])
+    scalar = [k for k in STATE_KEYS if k not in ('trans_up', 'trans_dn')]
+    with open(os.path.join(OUT, 'state_trends_old_new.csv'), 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['name', 'cut', 'cut_gray_levels'] + scalar)
+        for r in res:
+            if r['old'] is None: continue
+            for tag, d, thr in (('old', r['old'], QUIET_THR), ('new', r, r['quiet_cut_ln'])):
+                w.writerow([r['name'], tag, round(float(np.exp(thr)), 2)] + [round(d[k], 3) if isinstance(d[k], float) else d[k] for k in scalar])
+    stim_split(res)
     figure(res)
 
 
-C24, C23 = '#1B4F8A', '#C2742B'; C24L = '#7FA6D6'
+def stim_split(res):
+    """per recording and stimulus type with >= 5 trials in each state: mean axon rise (0..3 s minus -3..0 s) after quiet-start and after active-start trials,
+    quiet = the 3 s before onset (face smoothed 0.5 s) below the cut-off.  No spontaneous control here: that is stim_minus_ctrl of the main table."""
+    rows = []
+    for r in res:
+        R = pickle.load(open(os.path.join(CACHE, 'Animal' + r['name'] + '.pkl'), 'rb'))
+        P = nsm(np.asarray(R['P'], float), 0.4); fs = nsm(np.asarray(R['beh']['face'], float), 0.5); t = np.asarray(R['t'], float)
+        on = np.asarray(R['stim']['on_t'], float); key = np.asarray(R['stim']['on_key']); k3 = int(3 / DT)
+        for k in sorted(set(key) - {'spont'}):
+            idx = np.round((on[key == k] - t[0]) / DT).astype(int); idx = idx[(idx >= int(10 / DT)) & (idx < len(P) - int(10 / DT))]
+            pre = np.array([np.nanmean(fs[i - k3:i]) for i in idx]); dP = np.array([np.nanmean(P[i:i + k3]) - np.nanmean(P[i - k3:i]) for i in idx])
+            ok = np.isfinite(pre) & np.isfinite(dP); pre, dP = pre[ok], dP[ok]
+            for tag, thr in (('new', r['quiet_cut_ln']),) + ((('old', QUIET_THR),) if r['old'] is not None else ()):
+                q = pre < thr
+                if q.sum() >= 5 and (~q).sum() >= 5:
+                    rows.append([r['name'], str(k), tag, round(float(np.exp(thr)), 2), int(q.sum()), int((~q).sum()), round(float(dP[q].mean()), 3), round(float(dP[~q].mean()), 3)])
+    with open(os.path.join(OUT, 'state_trends_stim_split.csv'), 'w', newline='') as f:
+        w = csv.writer(f); w.writerow(['name', 'stimulus', 'cut', 'cut_gray_levels', 'n_quiet_start', 'n_active_start', 'rise_quiet_start', 'rise_active_start']); w.writerows(rows)
+    for label, use in (('with the cut-off', [x for x in rows if x[2] == 'new']),
+                       ('with the old cut-off for all', [x for x in rows if x[2] == 'old' or all(r['old'] is None for r in res if r['name'] == x[0])])):
+        print('stimulus split %s: quiet-start rises more in %d of %d stimulus x recording comparisons' % (label, sum(x[6] > x[7] for x in use), len(use)))
+
+
+C24, C23 ='#1B4F8A', '#C2742B'; C24L = '#7FA6D6'
 INK, MUTED, GRID = '#1F2937', '#6B7280', '#E5E7EB'
 BEH = dict(pupil='#C2185B', face='#222222')
 
@@ -142,6 +191,35 @@ def style(ax):
     for s in ('top', 'right'): ax.spines[s].set_visible(False)
     for s in ('left', 'bottom'): ax.spines[s].set_color('#9CA3AF')
     ax.tick_params(colors=INK, labelsize=7.5, length=3); ax.xaxis.label.set_color(INK); ax.yaxis.label.set_color(INK)
+
+
+OLD_LINE = dict(color=INK, lw=0.8, ls=(0, (3, 2)), marker='o', ms=3.5, mfc='white', mew=0.8, zorder=4)
+
+
+def shown_old(r):
+    """the old-cut-off values of a recording, when the figures are to show them"""
+    return r['old'] if SHOW_OLD else None
+
+
+def old_bars(ax, res, xs):
+    """quiet time with the old cut-off, as a dashed outline around the new bar"""
+    old = [r for r in res if shown_old(r) is not None]
+    for r in old: ax.bar(xs[r['name']], 100 * r['old']['quiet_frac'], width=0.7, fill=False, edgecolor=INK, lw=0.9, ls='--')
+    if old: ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, fill=False, edgecolor=INK, ls='--', label='with the old cut-off (1.65)')], frameon=False, fontsize=7, loc='upper right', bbox_to_anchor=(1.0, 0.82))
+
+
+def stim_panel(ax, res):
+    """quiet-start stimulus against its control, one column per recording (with SHOW_OLD, a second, 'old' column where the cut-off is lowered)"""
+    cols = []
+    for r in sorted(res, key=lambda r: r['name']):
+        for tag, d in (('', r), (' old', shown_old(r))):
+            if d is not None and np.isfinite(d['stim_minus_ctrl']): cols.append((r, tag, d))
+    for i, (r, tag, d) in enumerate(cols):
+        col = INK if tag else (C24 if r['animal'] == 'RB24' else C23)
+        ax.plot([i, i], [d['ctrl_q'], d['stim_q']], color='#9CA3AF', lw=1, ls=(0, (2, 1)) if tag else '-')
+        ax.plot([i], [d['ctrl_q']], 'o', color='white', mec=col, mew=1.2, ms=5); ax.plot([i], [d['stim_q']], 'o', color=col, ms=5)
+    ax.set_xticks(range(len(cols))); ax.set_xticklabels([r['name'][:4] + ' ' + r['name'][7:9] + '-' + r['name'][9:11] + tag for r, tag, d in cols], fontsize=5.5, rotation=90)
+    ax.axhline(0, color='#9CA3AF', lw=0.8)
 
 
 def figure(res):
@@ -158,6 +236,7 @@ def figure(res):
     # A quiet fraction
     axA = fig.add_subplot(gs[0, :]); style(axA)
     for r in res: axA.bar(xs[r['name']], 100 * r['quiet_frac'], color=C24 if r['animal'] == 'RB24' else C23, width=0.7)
+    old_bars(axA, res, xs)
     axA.set_ylabel('time with face quiet (%)'); axA.set_xlim(-0.8, x - 0.2); axA.set_xticks([])
     axA.text(0.0, 1.03, 'A  Face-quiet state: present in RB24 up to 11-05, gone from 11-06 (RB23: only on day 1)', transform=axA.transAxes, fontsize=8.5, fontweight='bold', color=INK)
     # B coupling
@@ -178,22 +257,21 @@ def figure(res):
     for r in res:
         if np.isfinite(r['P_quiet']) and r['quiet_frac'] > 0.05:
             axC.plot([0, 1], [r['P_quiet'], r['P_active']], '-o', color=C24 if r['animal'] == 'RB24' else C23, lw=0.9, ms=3.5, alpha=0.85)
+    for r in res:
+        if shown_old(r) is not None and r['old']['quiet_frac'] > 0.05: axC.plot([0, 1], [r['old']['P_quiet'], r['old']['P_active']], **OLD_LINE)
     axC.set_xticks([0, 1]); axC.set_xticklabels(['quiet', 'active']); axC.set_xlim(-0.3, 1.3); axC.set_ylabel('axon mean dF/F'); axC.set_title('C  lower when quiet\n(recordings with > 5% quiet)', fontsize=8.5, fontweight='bold', loc='left', color=INK)
     # D transitions
     axD = fig.add_subplot(gs[2, 2:4]); style(axD); Wt = np.arange(-15, 25.01, DT)
     ups = [r['trans_up'] for r in res if r['trans_up'] is not None and r['n_up'] >= 4]
     for u in ups: axD.plot(Wt, u, color=C24L, lw=0.7, alpha=0.8)
     if ups: axD.plot(Wt, np.nanmean(ups, 0), color=C24, lw=2)
+    for r in res:
+        if shown_old(r) is not None and r['old']['trans_up'] is not None and r['old']['n_up'] >= 4: axD.plot(Wt, r['old']['trans_up'], color=INK, lw=0.8, ls=(0, (3, 2)))
     axD.axvline(0, color='#9CA3AF', lw=0.8); axD.axhline(0, color='#9CA3AF', lw=0.8); axD.set_xlabel('time from quiet -> active (s)'); axD.set_ylabel('axon mean dF/F change')
     axD.set_title('D  rises at the transition\n(%d recordings, thin = one)' % len(ups), fontsize=8.5, fontweight='bold', loc='left', color=INK)
     # E stimulus split
     axE = fig.add_subplot(gs[2, 4:6]); style(axE)
-    rs = [r for r in res if np.isfinite(r['stim_minus_ctrl'])]
-    for i, r in enumerate(sorted(rs, key=lambda r: r['name'])):
-        col = C24 if r['animal'] == 'RB24' else C23
-        axE.plot([i, i], [r['ctrl_q'], r['stim_q']], color='#9CA3AF', lw=1)
-        axE.plot([i], [r['ctrl_q']], 'o', color='white', mec=col, mew=1.2, ms=5); axE.plot([i], [r['stim_q']], 'o', color=col, ms=5)
-    axE.set_xticks(range(len(rs))); axE.set_xticklabels([r['name'][:4] + ' ' + r['name'][7:9] + '-' + r['name'][9:11] for r in sorted(rs, key=lambda r: r['name'])], fontsize=5.5, rotation=90); axE.axhline(0, color='#9CA3AF', lw=0.8)
+    stim_panel(axE, res)
     axE.set_ylabel('axon dF/F rise in 3 s'); axE.set_title('E  quiet-start: stimulus (filled)\nvs spontaneous control (open)', fontsize=8.5, fontweight='bold', loc='left', color=INK)
     # F burst-locked pupil / face by group
     groups = [('RB24 until 11-05', [r for r in res24 if not r['late']], C24, '-'), ('RB24 from 11-06', [r for r in res24 if r['late']], C24L, '-'), ('RB23', res23, C23, '-')]
@@ -206,7 +284,7 @@ def figure(res):
         ax.axvline(0, color='#9CA3AF', lw=0.8); ax.axhline(0, color='#9CA3AF', lw=0.8); ax.set_xlabel('time from axon burst (s)'); ax.set_ylabel(ttl + ' (z, baseline-subtracted)')
         ax.set_title('F  %s around axon bursts' % ttl if j == 0 else 'G  %s around axon bursts' % ttl, fontsize=8.5, fontweight='bold', loc='left', color=INK)
         if j == 0: ax.legend(frameon=False, fontsize=7, loc='upper left')
-    fig.text(0.09, 0.008, 'quiet = log face motion (1 s smoothed) < 0.5; bursts = population mean > 3 robust SD (1-30 s band-pass), 8 s refractory; transitions need 6 s each side;\n'
+    fig.text(0.09, 0.008, 'quiet: face motion below min(1.65, 1.10 x pad contrast) gray levels, contrast = edge strength of the whisker-pad box%s;\nbursts = population mean > 3 robust SD (1-30 s band-pass), 8 s refractory; transitions need 6 s each side;\n' % ('; black dashed = lowered recordings with the old 1.65' if SHOW_OLD else '') +
              'stimulus control = same pre-state, no stimulus within -10..+6 s. RB23 whisking index points the opposite way (not shown).', fontsize=6.2, color=MUTED)
     for ext in ('png', 'pdf'): fig.savefig(os.path.join(OUT, 'state_trends_overview.' + ext), dpi=200)
     plt.close(fig); print('figure written')

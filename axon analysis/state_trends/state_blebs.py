@@ -4,7 +4,9 @@ Question (user): are the quiet / active effects of the LC axons just motion?  Co
 A recording gets blebs when it has picks (axon analysis/blebs/<session>_blebs.csv) AND cached traces (2P_cache/v4_blebs/<session>.mat, v4_bleb_extract), so
 picking more recordings and re-running this script adds them.
 
-"State" is face movement only (state_trends.py): quiet = ln(whisker-pad motion energy), Gaussian-smoothed (SD 1 s), < 0.5; active = every other frame with video.
+"State" is face movement only (state_trends.py): quiet = ln(whisker-pad motion energy), Gaussian-smoothed (SD 1 s), below the recording's cut-off
+(quiet_cut.py); active = every other frame with video.  Where the cut-off is lowered, everything is also computed with the old one and listed in the table
+(drawn into the figure only with state_trends.SHOW_OLD).
 Blebs are processed exactly like the axon ROIs (neuropil factor 0.5, running-percentile dF/F, 0.2 s grid); picks with calcium-like transients are left out (as V4).
 Compared per single bleb, never as a bleb mean: motion moves different spots in opposite directions, so the mean cancels.
 
@@ -24,9 +26,9 @@ import state_trends as st
 
 PICKS = os.path.join(st.AX, 'blebs')
 BLEB_CACHE = r'C:\Users\rbondarenko\2P_cache\v4_blebs'
-DT, THR = st.DT, st.QUIET_THR
+DT, OLD = st.DT, st.QUIET_THR
 MAXLAG, SEP = int(10 / DT), int(120 / DT)                     # as state_signal (peak r within +-10 s)
-EXAMPLES = [('RB24_261105_1549', 'clearest case'), ('RB24_261023_1538', 'weakest case')]
+EXAMPLES = [('RB24_261105_1549', 'clearest case'), ('RB24_261023_1538', 'hardest to separate from motion')]
 EX_LEN_S = 180.0
 FACE_TICKS = (0.5, 1, 2, 4)                                  # gray levels per frame; the face trace is plotted in ln units and labelled in these
 WT = np.arange(-15, 25.01, DT)                                # transition window of state_trends
@@ -52,9 +54,9 @@ def load_blebs(name):
     return F[idx].astype(np.float32), Fn[idx].astype(np.float32)
 
 
-def masks(face):
+def masks(face, thr):
     """quiet / active frames and quiet -> active transitions, as state_trends.analyse"""
-    n = len(face); fs = st.nsm(face, 1.0); fin = np.isfinite(fs); q = fin & (fs < THR); a = fin & ~q
+    n = len(face); fs = st.nsm(face, 1.0); fin = np.isfinite(fs); q = fin & (fs < thr); a = fin & ~q
     k = int(6.0 / DT); cq = np.convolve(q.astype(int), np.ones(k, int), 'full')[:n]; ca = np.convolve(a.astype(int), np.ones(k, int), 'full')[:n]
     ups = [i for i in range(k, n - k) if q[i - 1] and a[i] and cq[i - 1] == k and ca[i + k - 1] == k]
     ups = [i for i in ups if i - int(15 / DT) >= 0 and i + int(25 / DT) < n]
@@ -98,15 +100,20 @@ def bleb_session(r):
     calcium = xc.signal_like_v3((F - 0.5 * Fn - F0n) / np.maximum(F0n, xc.FLOOR), F - 0.5 * Fn, S.fs)[0]
     B = G[~calcium]
     P = S.population('sig'); face = np.asarray(S.beh['face'], float); beh = {b: S.beh[b] for b in ('face', 'pupil')}
-    fs, q, a, ups = masks(face)
-    Pm = spot_metrics(P, q, a, ups, beh)
-    # the recomputed axon numbers must be the ones of the figure
-    assert abs(Pm['active'] - r['P_active']) < 1e-3 and abs(Pm['r_face'] - r['r_face']) < 1e-3, '%s: axon mean differs from state_trends_results' % name
-    assert len(ups) == r['n_up'], '%s: %d transitions here, %d in state_trends' % (name, len(ups), r['n_up'])
-    blebs = [spot_metrics(x, q, a, ups, beh) for x in B]
-    rois = [spot_metrics(x, q, a, ups, beh) for x in S.dff[S.sig]]
-    left = spot_metrics(regress_out(P, B), q, a, ups, beh)
-    return dict(name=r['name'], n_picked=len(F), n_calcium=int(calcium.sum()), n_used=len(B), blebs=blebs, rois=rois, P=Pm, left=left,
+    cleaned = regress_out(P, B)
+
+    def at_cut(thr, ref):
+        fs, q, a, ups = masks(face, thr)
+        Pm = spot_metrics(P, q, a, ups, beh)
+        # the recomputed axon numbers must be the ones of the figure
+        assert abs(Pm['active'] - ref['P_active']) < 1e-3 and abs(Pm['r_face'] - r['r_face']) < 1e-3, '%s: axon mean differs from state_trends_results' % name
+        assert len(ups) == ref['n_up'], '%s: %d transitions here, %d in state_trends' % (name, len(ups), ref['n_up'])
+        return dict(P=Pm, blebs=[spot_metrics(x, q, a, ups, beh) for x in B], rois=[spot_metrics(x, q, a, ups, beh) for x in S.dff[S.sig]],
+                    left=spot_metrics(cleaned, q, a, ups, beh), thr=thr), (fs, q, ups)
+
+    new, (fs, q, ups) = at_cut(r['quiet_cut_ln'], r)
+    old = at_cut(OLD, r['old'])[0] if r['old'] is not None else None
+    return dict(new, name=r['name'], n_picked=len(F), n_calcium=int(calcium.sum()), n_used=len(B), old=old,
                 ex=dict(t=S.t - S.t[0], face=fs, q=q, ups=ups, P=st.nsm(P, 0.4), B=np.stack([st.nsm(x, 0.4) for x in B])))
 
 
@@ -114,18 +121,22 @@ def bleb_session(r):
 def table(res_b):
     with open(os.path.join(st.OUT, 'state_blebs_table.csv'), 'w', newline='') as f:
         w = csv.writer(f)
-        head = ['name', 'blebs_picked', 'calcium_like_left_out', 'blebs_used']
+        head = ['name', 'cut', 'cut_gray_levels', 'blebs_picked', 'calcium_like_left_out', 'blebs_used']
         for k in ('d_state', 'd_trans', 'r_face', 'r_pupil'):
             head += [k + s for s in ('_axon_mean', '_bleb_median', '_bleb_min', '_bleb_max', '_frac_axon_rois_above_every_bleb', '_axon_mean_after_removing_blebs')]
         w.writerow(head)
         for d in res_b:
-            row = [d['name'], d['n_picked'], d['n_calcium'], d['n_used']]
-            for k in ('d_state', 'd_trans', 'r_face', 'r_pupil'):
-                b = np.array([m[k] for m in d['blebs']]); ax_ = np.array([m[k] for m in d['rois']])
-                row += [round(float(v), 3) for v in (d['P'][k], np.median(b), b.min(), b.max(), (ax_ > b.max()).mean() if np.isfinite(b.max()) else np.nan, d['left'][k])]
-            w.writerow(row)
-            print('%s: %d blebs | active - quiet %+.3f (blebs %+.3f..%+.3f), left %.0f %% | transition rise %+.3f (blebs %+.3f..%+.3f), left %.0f %%' % (
-                d['name'], d['n_used'], row[4], row[6], row[7], 100 * d['left']['d_state'] / d['P']['d_state'], row[10], row[12], row[13], 100 * d['left']['d_trans'] / d['P']['d_trans']))
+            for tag, v_ in (('new', d), ('old', d['old'])):
+                if v_ is None: continue
+                row = [d['name'], tag, round(float(np.exp(v_['thr'])), 2), d['n_picked'], d['n_calcium'], d['n_used']]
+                for k in ('d_state', 'd_trans', 'r_face', 'r_pupil'):
+                    b = np.array([m[k] for m in v_['blebs']]); ax_ = np.array([m[k] for m in v_['rois']])
+                    row += [round(float(v), 3) for v in (v_['P'][k], np.median(b), b.min(), b.max(), (ax_ > b.max()).mean() if np.isfinite(b.max()) else np.nan, v_['left'][k])]
+                w.writerow(row)
+                n_roi = len(row[:6])
+                print('%s (%s cut %.2f): %d blebs | active - quiet %+.3f (blebs %+.3f..%+.3f), axon ROIs above all blebs %.0f %%, left %.0f %% | rise %+.3f (blebs %+.3f..%+.3f), above %.0f %%, left %.0f %%' % (
+                    d['name'], tag, row[2], d['n_used'], row[n_roi], row[n_roi + 2], row[n_roi + 3], 100 * row[n_roi + 4], 100 * v_['left']['d_state'] / v_['P']['d_state'],
+                    row[n_roi + 6], row[n_roi + 8], row[n_roi + 9], 100 * row[n_roi + 10], 100 * v_['left']['d_trans'] / v_['P']['d_trans']))
 
 
 # ---------------------------------------------------------------- figure
@@ -145,7 +156,8 @@ def figure(res, res_b):
     fig.text(0.08, top(0.52), 'axons = mean dF/F of signal-like ROIs; blebs = bright non-axon spots (grey), processed the same way; %d usable recordings, blebs picked in %d' % (len(res), len(res_b)), fontsize=7.5, color=MUTED)
 
     # ---- definition strip: two examples
-    fig.text(0.08, top(0.90), '"Quiet" = whisker-pad motion below %.2f (dashed line, grey shading). It says nothing about pupil or running.' % np.exp(THR), fontsize=8.5, fontweight='bold', color=INK)
+    fig.text(0.08, top(0.90), '"Quiet" = whisker-pad motion below the cut-off (dashed line, grey shading): %.2f, lower where the picture is flat.' % np.exp(OLD), fontsize=8.5, fontweight='bold', color=INK)
+    fig.text(0.08, top(1.07), 'It says nothing about pupil or running.', fontsize=7.5, color=INK)
     ex = [(n, lab) for n, lab in EXAMPLES if n in bb]
     if ex:
         gx = fig.add_gridspec(2, len(ex), left=0.09, right=0.985, top=top(1.45), bottom=top(3.75), height_ratios=[0.8, 1.5], hspace=0.12, wspace=0.12)
@@ -159,7 +171,11 @@ def figure(res, res_b):
             a1 = fig.add_subplot(gx[0, j]); a2 = fig.add_subplot(gx[1, j], sharex=a1)
             for ax in (a1, a2):
                 style(ax); ax.fill_between(tt, 0, 1, where=e['q'][sl], color='#E5E7EB', lw=0, transform=ax.get_xaxis_transform(), zorder=0)
-            a1.plot(tt, e['face'][sl], color=INK, lw=0.8); a1.axhline(THR, color=INK, lw=0.8, ls=(0, (4, 3))); a1.set_ylim(-1.0, 2.2)
+            a1.plot(tt, e['face'][sl], color=INK, lw=0.8); a1.axhline(bb[n]['thr'], color=INK, lw=0.8, ls=(0, (4, 3))); a1.set_ylim(-1.0, 2.2)
+            cut_txt = 'cut-off %.2f' % np.exp(bb[n]['thr'])
+            if st.shown_old(bb[n]) is not None:
+                a1.axhline(OLD, color=MUTED, lw=0.9, ls=(0, (1, 2))); cut_txt += ' (dotted: old %.2f)' % np.exp(OLD)
+            a1.text(0.995, 0.02, cut_txt, transform=a1.transAxes, ha='right', va='bottom', fontsize=6, color=INK)
             a1.set_yticks(np.log(FACE_TICKS)); a1.set_yticklabels(['%g' % v for v in FACE_TICKS] if j == 0 else [])
             u_in = ups[(ups >= s0) & (ups < s0 + span)]
             a1.plot(t[u_in] - t[s0], np.full(len(u_in), 2.05), 'v', color=C24, ms=4)
@@ -180,6 +196,7 @@ def figure(res, res_b):
     lab = lambda r: r['name'][7:9] + '-' + r['name'][9:11] + '\n' + r['name'][-4:]
     axA = fig.add_subplot(gs[0, :]); style(axA)
     for r in res: axA.bar(xs[r['name']], 100 * r['quiet_frac'], color=C24 if r['animal'] == 'RB24' else C23, width=0.7)
+    st.old_bars(axA, res, xs)
     axA.set_ylabel('time with face quiet (%)'); axA.set_xlim(-0.8, x - 0.2); axA.set_xticks([]); axA.set_ylim(0, 100)
     axA.set_title('A  Quiet time: present in RB24 up to 11-05, gone from 11-06 (RB23: only on day 1)', fontsize=8.5, fontweight='bold', loc='left', color=INK)
 
@@ -211,6 +228,8 @@ def figure(res, res_b):
     for r in res:
         if np.isfinite(r['P_quiet']) and r['quiet_frac'] > 0.05:
             axC.plot([0, 1], [r['P_quiet'], r['P_active']], '-o', color=C24 if r['animal'] == 'RB24' else C23, lw=0.9, ms=3.5, alpha=0.9, zorder=3)
+    for r in res:
+        if st.shown_old(r) is not None and r['old']['quiet_frac'] > 0.05: axC.plot([0, 1], [r['old']['P_quiet'], r['old']['P_active']], **st.OLD_LINE)
     axC.set_xticks([0, 1]); axC.set_xticklabels(['quiet', 'active']); axC.set_xlim(-0.3, 1.3); axC.set_ylabel('mean dF/F')
     axC.set_title('C  Lower when quiet: axons,\nnot most blebs (grey)', fontsize=8.5, fontweight='bold', loc='left', color=INK)
     # D: transitions
@@ -221,18 +240,15 @@ def figure(res, res_b):
     for u in ups: axD.plot(WT, u, color=C24L, lw=0.7, alpha=0.8, zorder=2)
     axD.fill_between(WT, lo, hi, color=BLEB_C, alpha=0.45, lw=0, zorder=3); axD.plot(WT, med, color='#4B5563', lw=1.4, zorder=4)
     axD.plot(WT, np.nanmean(ups, 0), color=C24, lw=2, zorder=5)
+    for r in res:
+        if st.shown_old(r) is not None and r['old']['trans_up'] is not None and r['old']['n_up'] >= 4: axD.plot(WT, r['old']['trans_up'], color=INK, lw=0.8, ls=(0, (3, 2)), zorder=6)
     axD.axvline(0, color='#9CA3AF', lw=0.8); axD.axhline(0, color='#9CA3AF', lw=0.8); axD.set_xlabel('time from quiet -> active (s)'); axD.set_ylabel('dF/F change')
     axD.set_title('D  Rise at the transition:\naxons, not the blebs (grey)', fontsize=8.5, fontweight='bold', loc='left', color=INK)
     axD.set_ylim(-0.6, 1.4)
     axD.text(0.98, 0.02, 'blue: %d recordings\ngrey: 90 %% of %d single blebs' % (len(ups), len(allb)), transform=axD.transAxes, ha='right', va='bottom', fontsize=6, color=MUTED)
     # E: unchanged
     axE = fig.add_subplot(gs[2, 4:6]); style(axE)
-    rs = sorted([r for r in res if np.isfinite(r['stim_minus_ctrl'])], key=lambda r: r['name'])
-    for i, r in enumerate(rs):
-        col = C24 if r['animal'] == 'RB24' else C23
-        axE.plot([i, i], [r['ctrl_q'], r['stim_q']], color='#9CA3AF', lw=1)
-        axE.plot([i], [r['ctrl_q']], 'o', color='white', mec=col, mew=1.2, ms=5); axE.plot([i], [r['stim_q']], 'o', color=col, ms=5)
-    axE.set_xticks(range(len(rs))); axE.set_xticklabels([r['name'][:4] + ' ' + r['name'][7:9] + '-' + r['name'][9:11] for r in rs], fontsize=5.5, rotation=90); axE.axhline(0, color='#9CA3AF', lw=0.8)
+    st.stim_panel(axE, res)
     axE.set_ylabel('axon dF/F rise in 3 s'); axE.set_title('E  quiet-start: stimulus (filled)\nvs spontaneous control (open)', fontsize=8.5, fontweight='bold', loc='left', color=INK)
     # F, G: unchanged
     groups = [('RB24 until 11-05', [r for r in res24 if not r['late']], C24), ('RB24 from 11-06', [r for r in res24 if r['late']], C24L), ('RB23', res23, C23)]
@@ -251,13 +267,15 @@ def figure(res, res_b):
     kept = lambda k: ' / '.join('%.0f' % (100 * d['left'][k] / d['P'][k]) if np.isfinite(d['P'][k]) else '-' for d in res_b)
     no_rise = [d['name'][-4:] for d in res_b if not np.isfinite(d['P']['d_trans'])]
     foot = ('Face motion = mean absolute pixel change between successive video frames in the whisker-pad box (gray levels, 0-255 scale). Its log is Gaussian-smoothed (SD 1 s) and drawn on a log axis.\n'
-            'Quiet = below %.2f gray levels (ln %.1f); active = all other video frames. The same cut-off in every recording, not scaled to the camera.\n' % (np.exp(THR), THR) +
+            'Quiet = below min(1.65, 1.10 x pad contrast) gray levels (contrast = edge strength of the box: the picture only); active = all other video frames. Lowered: %s.\n' % ', '.join(
+                '%s-%s %s: %.2f' % (r['name'][7:9], r['name'][9:11], r['name'][-4:], np.exp(r['quiet_cut_ln'])) for r in res if r['old'] is not None) +
+            ('Black dashed lines / outlines in A and C-E: the lowered recordings with the old cut-off of 1.65.\n' if st.SHOW_OLD else '') +
             'Triangles = transitions used in D (6 s quiet then 6 s active). Bursts = axon mean > 3 robust SD (1-30 s band-pass). Stimulus control = same pre-state, no stimulus within -10..+6 s.\n'
             'Blebs: click-picked bright non-axon spots, spots with calcium-like transients left out. They are brighter than the axon ROIs, so they are not a perfect match. E-G have no blebs.\n'
             'Axon mean after removing what %d bleb components predict (held out), %% of the original left, %s:  active - quiet (C) %s;  rise 0-5 s (D) %s%s.\n'
             'This test can also remove real movement-related signal, because blebs follow movement too. Where little is left, motion is not excluded.'
             % (N_COMP, names, kept('d_state'), kept('d_trans'), ' (- = %s: fewer than 3 transitions, so no rise value and no blebs in D)' % ', '.join(no_rise) if no_rise else ''))
-    if 'RB24_261023_1538' in bb: foot +='\n1538: its face motion sits close to the cut-off (see the example at the top), so its quiet / active split is less clean than in the other recordings.'
+    if 'RB24_261023_1538' in bb: foot +='\n1538: dim picture and face motion close to the cut-off, so its quiet / active split depends on the cut-off more than in the other recordings%s.' % (' (compare dashed)' if st.SHOW_OLD else '')
     foot = '\n'.join(textwrap.fill(line, 168) for line in foot.split('\n'))
     fig.text(0.08, top(14.15), foot, fontsize=6.2, color=MUTED, va='top', linespacing=1.5)
     for ext in ('png', 'pdf'): fig.savefig(os.path.join(st.OUT, 'state_trends_overview_blebs.' + ext), dpi=200)
