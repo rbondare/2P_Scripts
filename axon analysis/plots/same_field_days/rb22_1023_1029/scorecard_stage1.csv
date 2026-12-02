@@ -1,0 +1,19 @@
+group,measure,10-23 13:14 value,10-23 13:14 ratio to ref,10-23 13:14 beyond spread,10-27 11:38 value,10-27 11:38 ratio to ref,10-27 11:38 beyond spread,10-28 15:39 value,10-28 15:39 ratio to ref,10-28 15:39 beyond spread,10-29 15:16 value,10-29 15:16 ratio to ref,10-29 15:16 beyond spread
+SETTINGS,laser power (%),60,,,60,,,60,,,60,,
+SETTINGS,zoom,1.7,,,1.7,,,1.8,,,1.9,,
+SETTINGS,detector gain (counts / photon),142.3,,,103.4,,,190.1,,,187,,
+IMAGE,field brightness (photons / pixel),0.3312,,,0.4277,1.366,yes,0.3619,1.098,,0.5182,1.609,yes
+IMAGE,  ... first 20 min of the recording,0.3169,,,0.492,1.553,yes,0.3714,1.172,yes,0.5827,1.839,yes
+IMAGE,  ... last 20 min of the recording,0.3229,,,0.3619,1.121,,0.3501,1.084,,0.4661,1.444,yes
+IMAGE,background brightness (photons / pixel),0.3157,,,0.4059,1.359,yes,0.3421,1.093,,0.4884,1.581,yes
+IMAGE,vessel-scale contrast,0.08616,,,0.1157,1.343,yes,0.12,1.392,yes,0.1766,2.050,yes
+IMAGE,fine-detail (axon-scale) contrast,0.1462,,,0.168,1.149,yes,0.1627,1.113,,0.2235,1.528,yes
+IMAGE,image similarity to reference (tile r),1,,,0.884,,,0.8126,,,0.7194,,
+AXONS,ROI brightness (photons / pixel),0.5994,,,0.7161,1.259,,0.6589,1.023,,0.7352,1.226,
+AXONS,  ... first 20 min of the recording,0.578,,,0.8753,1.514,yes,0.7129,1.233,yes,0.8384,1.451,yes
+AXONS,  ... last 20 min of the recording,0.6028,,,0.5599,0.929,,0.6007,0.996,,0.6717,1.114,yes
+AXONS,surround brightness (photons / pixel),0.3207,,,0.3925,1.259,,0.325,1.023,,0.4291,1.226,
+AXONS,contrast to surround,0.8179,,,0.9108,1.063,,0.7599,0.886,,0.629,0.616,yes
+AXONS,baseline after neuropil (photons / pixel),0.3888,,,0.448,1.234,,0.3676,1.012,,0.4293,1.150,
+AXONS,frame noise (photons / pixel),0.08157,,,0.1033,1.332,yes,0.07044,0.891,,0.07427,0.891,
+AXONS,noise / brightness,0.124,,,0.122,0.966,,0.1167,0.978,,0.1045,0.867,

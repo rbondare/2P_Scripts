@@ -8,7 +8,7 @@ Classes (per 2P frame)     0 still                       face still, distance wi
                            2 image moved                 distance above the limit (or jaw above the optional jaw limit)
                            3 camera off                  no video
 Jaw                        1 s mean motion energy of the box under the whisker pad (me_fan_down = Behav.JawME; whisker shafts hang into it).
-                           Jaw and whisking cannot be separated into classes here: while the whisking index is above 1.76 the jaw box is at its
+                           Jaw and whisking cannot be separated into classes here: while the whisking index is above its on-level (1.76, MPEG-4: these recordings) the jaw box is at its
                            face-still level 0-1.5 % of the time (these three recordings; tracked jaw, 14:56: 2.8 %).  Correlation of the two
                            1 s traces 0.69 / 0.87 / 0.74.  So the jaw is shown, with an optional limit, and is not part of the default classes.
 Stimulus trials            every white flash (flash), cyan full-field flash (fff) and training square onset, each with 10 matched moments:

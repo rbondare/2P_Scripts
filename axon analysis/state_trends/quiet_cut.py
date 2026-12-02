@@ -3,7 +3,7 @@
 moving = whisker-pad motion energy (gray levels per camera frame), Gaussian-smoothed over 60 ms (SD, 3 frames), at or above the cut-off; pauses shorter than
 0.3 s are joined, then bouts shorter than 0.3 s are dropped (moving_frames).  Quiet / still = every other frame.  On a coarser time grid a step is quiet when
 most of its frames are still (grid_state).  Until 2026-12-01 the state pages instead smoothed the log values with SD 1 s, which called short bouts still
-(31 of 94 hand-labelled movements; 0 of 94 now, 4 -> 7 of 53 still clips called moving; quiet_check/rules_score.txt).
+(33 of 94 hand-labelled movements; 0 of 94 now, 3 -> 7 of 53 still clips called moving; quiet_check/rules_score.txt).
 cut = min(1.65, 1.10 x pad contrast)  gray levels.
 Pad contrast = edge strength of the whisker-pad box (mean gradient after a 1 px blur, median over 40 frames), measured by quiet_check/video_survey.py and
 read from plots/state_trends/quiet_check/survey.csv.  It comes from the picture only: no behaviour, no axons.  The cut is only ever lowered, in recordings

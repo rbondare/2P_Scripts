@@ -124,8 +124,8 @@ function import_video_behavior(varargin)
 %                           a bout are closed, bouts < 0.3 s are dropped. NaN on WhiskArtifact frames. A binary state
 %                           is a convention: WhiskIndex / WhiskAmp carry the graded information.
 %     WhiskArtifact    Nx1  1 = motion that is not whisking (grooming, a forepaw in front of the face):
-%                           WhiskIndex, or the whole-face motion (the former two-box index of the upper whisker
-%                           region and the jaw region), above 2 x its own 95th percentile in the recording,
+%                           WhiskIndex, or the whole-face motion (the former two-box index = mean of the fan_front and
+%                           fan_down boxes), above 2 x its own 95th percentile in the recording,
 %                           widened by 0.5 s on both sides. 0 otherwise. Grooming shows mostly in the jaw / pad
 %                           boxes, hence the second criterion.
 %     JawME            Nx1  Motion energy of the jaw / lick region (chin, lower jaw, tongue and the shafts hanging

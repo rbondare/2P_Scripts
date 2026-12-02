@@ -1,4 +1,4 @@
-"""Behaviour video with the face-motion trace underneath, to see by eye that the two agree (2026-11-30).   Read-only on the data, no axon data.
+"""Behaviour video with the face-motion trace underneath, to see by eye that the two agree (2026-11-30).  NOTE 2026-12-01: this script draws the 1 s Gaussian rule that the 60 ms bout rule (quiet_cut.moving_frames) replaced; the current overlay is pipeline_summary/make_media.py.   Read-only on the data, no axon data.
     dlc-tf python:  python trace_videos.py
 One 20 s example per recording, real time.  Top left: camera picture with the whisker-pad box.  Top right: what the number is computed from (change of the pad
 box since the previous frame, brightened by the same factor in every recording).  Bottom: pad motion per frame (grey) and smoothed 1 s (black, this decides

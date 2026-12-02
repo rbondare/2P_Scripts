@@ -1,0 +1,562 @@
+{
+ "code": {
+  "face_motion": {
+   "FPS": 50.0,
+   "ANCHOR_WINDOW_S": 10.0,
+   "NOSE_MIN_LIKELIHOOD": 0.9,
+   "MIN_SAMPLE_FRAMES": 25,
+   "BLUR_SIGMA_PX": 1.0,
+   "BOXES": {
+    "fan_front": [
+     -260,
+     -110,
+     60,
+     200
+    ],
+    "front_top": [
+     -260,
+     -110,
+     60,
+     0
+    ],
+    "fan_down": [
+     60,
+     80,
+     300,
+     300
+    ],
+    "pad": [
+     60,
+     -100,
+     260,
+     60
+    ],
+    "ctrl": [
+     -320,
+     -300,
+     -200,
+     -180
+    ]
+   },
+   "WHISKER_BOX": "front_top",
+   "REST": {
+    "mpeg4": 0.473,
+    "h264": 0.952
+   },
+   "SMOOTH_SIGMA_FRAMES": 3,
+   "ON_OFF": {
+    "mpeg4": [
+     1.44,
+     1.76
+    ],
+    "h264": [
+     1.4,
+     1.45
+    ]
+   },
+   "MIN_GAP_S": 0.3,
+   "MIN_BOUT_S": 0.3,
+   "ARTIFACT_X": 2.0,
+   "ARTIFACT_BOXES": {
+    "fan_front": 0.447,
+    "fan_down": 0.45
+   },
+   "ARTIFACT_PAD_S": 0.5
+  },
+  "quiet_cut": {
+   "SMOOTH_S": 0.06,
+   "MIN_S": 0.3,
+   "GAP_S": 0.25,
+   "OLD_CUT_GRAY": 1.649,
+   "CONTRAST_FACTOR": 1.1
+  },
+  "pupil_events": {
+   "DELTA": 5.0,
+   "ONSET_FRAC": 0.1,
+   "MIN_DUR": 0.5,
+   "SLOW_DUR": 10.0,
+   "MED_S": 0.2,
+   "MAX_GAP_S": 1.0
+  },
+  "saccade": {
+   "floor_deg": 4.0,
+   "mad_mult": 8.0,
+   "refractory_s": 0.5,
+   "window_s": 0.1,
+   "onset_frac": 0.25,
+   "median_filter_samples": 5
+  },
+  "v4_defaults": {
+   "dff_source": "'best'",
+   "neuropil_factor": "0.5",
+   "base_prct": "10",
+   "base_win_s": "60",
+   "base_smooth_s": "10",
+   "dff_floor": "5",
+   "slow_ratio_thr": "4",
+   "hp_s": "30",
+   "dt": "0.2",
+   "n_shift": "1000",
+   "shift_min_s": "120",
+   "pupil_med_s": "0.2",
+   "pupil_delta": "5",
+   "pupil_onset_frac": "0.10",
+   "pupil_min_dur": "0.5",
+   "pupil_win": "[-3 5]",
+   "pupil_base": "[-3 -2]",
+   "pupil_resp": "[0 2]",
+   "pupil_lag_s": "1.2",
+   "sacc_deg": "4",
+   "sacc_mad": "8",
+   "sacc_move_s": "0.1",
+   "sacc_refrac_s": "0.5",
+   "sacc_onset_frac": "0.25",
+   "sacc_free": "[-12 3]",
+   "move_frac": "0.20",
+   "still_before_s": "1",
+   "bout_min_s": "1",
+   "clean_after_s": "3",
+   "chew_min_s": "1.5",
+   "ball_lo": "10",
+   "ball_mid": "30",
+   "ball_hi": "50",
+   "ball_quiet_s": "5",
+   "ball_rise_s": "3",
+   "lick_gap_s": "0.5",
+   "lick_min_n": "3",
+   "lick_quiet_s": "1.5",
+   "reward_rule": "'after_first_lick'",
+   "grey_win_s": "100",
+   "bleb_n_propose": "30",
+   "bleb_contrast": "3",
+   "pupil_grey_skip_s": "10",
+   "n_boot": "1000",
+   "corr_max_lag_s": "3",
+   "corr_smooth_s": "1"
+  }
+ },
+ "validation": {
+  "mpeg4_24": {
+   "n_decided": 23,
+   "n_user_whisking": 12,
+   "wrong": 2,
+   "missed_whisking": 0,
+   "false_whisking": 2,
+   "auc_window_mean_index": 0.909,
+   "wrong_clips": [
+    [
+     "clip_12",
+     "RB23_261023_1642",
+     1.59,
+     0.55
+    ],
+    [
+     "clip_13",
+     "RB23_261022_2004",
+     5.74,
+     1.0
+    ]
+   ]
+  },
+  "h264_set1": {
+   "n_decided": 21,
+   "n_user_whisking": 13,
+   "wrong": 2,
+   "missed_whisking": 1,
+   "false_whisking": 1,
+   "auc_window_mean_index": 0.981,
+   "wrong_clips": [
+    [
+     "clip_02",
+     "RB24_261106_1317",
+     1.28,
+     0.19
+    ],
+    [
+     "clip_20",
+     "RB24_261109_1506",
+     1.4,
+     0.66
+    ]
+   ]
+  },
+  "h264_strat": {
+   "n_decided": 30,
+   "n_user_whisking": 17,
+   "wrong": 1,
+   "missed_whisking": 1,
+   "false_whisking": 0,
+   "auc_window_mean_index": 0.977,
+   "wrong_clips": [
+    [
+     "clip_15",
+     "RB24_261104_1651",
+     1.29,
+     0.15
+    ]
+   ]
+  },
+  "h264_total": {
+   "n_decided": 51,
+   "n_user_whisking": 30,
+   "wrong": 3,
+   "missed_whisking": 2,
+   "false_whisking": 1,
+   "auc_window_mean_index": 0.978,
+   "wrong_under_rule_when_made": 6
+  }
+ },
+ "score_files": {
+  "class_check": {
+   "quiet": [
+    "16",
+    "20",
+    "PASS"
+   ],
+   "twitch": [
+    "6",
+    "20",
+    "FAIL"
+   ],
+   "whisking": [
+    "14",
+    "20",
+    "FAIL"
+   ],
+   "other": [
+    "9",
+    "20",
+    "FAIL"
+   ]
+  },
+  "start_check": {
+   "starts": [
+    "45",
+    "49",
+    "PASS"
+   ],
+   "quiet": [
+    "5",
+    "15",
+    "FAIL"
+   ],
+   "chewing": [
+    "13",
+    "15",
+    "PASS"
+   ]
+  },
+  "saccade_check": {
+   "precision_clips": [
+    "47",
+    "48"
+   ],
+   "recall_video": [
+    "36",
+    "48"
+   ],
+   "precision_video": [
+    "36",
+    "37"
+   ],
+   "detected_events": "703"
+  },
+  "quiet_rule_vs_labels": {
+   "until 12-01 (Gaussian SD 1 s, log)": [
+    33,
+    94,
+    3,
+    53,
+    1,
+    38,
+    7,
+    28
+   ],
+   "60 ms, bouts / pauses >= 0.3 s": [
+    0,
+    94,
+    7,
+    53,
+    0,
+    38,
+    9,
+    28
+   ]
+  },
+  "quiet_rule_windows": [
+   213,
+   221
+  ]
+ },
+ "quiet_cuts_lowered": {
+  "AnimalRB24_261021_1630": 1.276,
+  "AnimalRB24_261023_1538": 1.232,
+  "AnimalRB24_261109_1506": 1.582,
+  "AnimalRB24_261112_1408": 1.263
+ },
+ "quiet_cuts_all": {
+  "AnimalRB22_261023_1314": {
+   "pad_edge": 1.913,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB22_261027_1138": {
+   "pad_edge": 1.498,
+   "cut_gray": 1.648,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB22_261028_1539": {
+   "pad_edge": 1.941,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB22_261028_1631": {
+   "pad_edge": 1.919,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261021_1747": {
+   "pad_edge": 2.21,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261022_1908": {
+   "pad_edge": 2.437,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261023_1642": {
+   "pad_edge": 2.198,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261027_1306": {
+   "pad_edge": 2.237,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261027_1423": {
+   "pad_edge": 2.301,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261028_1714": {
+   "pad_edge": 2.389,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261029_1704": {
+   "pad_edge": 1.925,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261030_1546": {
+   "pad_edge": 1.996,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB23_261112_1746": {
+   "pad_edge": 1.515,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261021_1630": {
+   "pad_edge": 1.16,
+   "cut_gray": 1.276,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261023_1538": {
+   "pad_edge": 1.12,
+   "cut_gray": 1.232,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261027_1456": {
+   "pad_edge": 1.708,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261027_1534": {
+   "pad_edge": 1.685,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261029_1752": {
+   "pad_edge": 2.002,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261030_1744": {
+   "pad_edge": 2.128,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261104_1540": {
+   "pad_edge": 1.77,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261104_1651": {
+   "pad_edge": 2.093,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261105_1423": {
+   "pad_edge": 1.872,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261105_1520": {
+   "pad_edge": 1.888,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261105_1549": {
+   "pad_edge": 1.957,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261106_1317": {
+   "pad_edge": 1.881,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261106_1529": {
+   "pad_edge": 2.083,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261106_1604": {
+   "pad_edge": 1.987,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261109_1506": {
+   "pad_edge": 1.438,
+   "cut_gray": 1.582,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261111_1452": {
+   "pad_edge": 1.878,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261111_1626": {
+   "pad_edge": 2.036,
+   "cut_gray": 1.649,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB24_261112_1408": {
+   "pad_edge": 1.148,
+   "cut_gray": 1.263,
+   "usable": "1",
+   "codec": "h264"
+  },
+  "AnimalRB22_261017_1247": {
+   "pad_edge": 1.902,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB22_261023_1427": {
+   "pad_edge": 1.924,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB23_261022_2004": {
+   "pad_edge": 1.694,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261017_1620": {
+   "pad_edge": 2.034,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261022_2026": {
+   "pad_edge": 1.983,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261023_1453": {
+   "pad_edge": 1.84,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261023_1527": {
+   "pad_edge": 1.527,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261104_1640": {
+   "pad_edge": 2.014,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "h264"
+  },
+  "AnimalRB24_261106_1555": {
+   "pad_edge": 2.102,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "h264"
+  },
+  "AnimalRB22_261028_1503": {
+   "pad_edge": 1.868,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261028_1826": {
+   "pad_edge": 2.048,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "mpeg4"
+  },
+  "AnimalRB24_261123_1410": {
+   "pad_edge": 2.07,
+   "cut_gray": 1.649,
+   "usable": "0",
+   "codec": "h264"
+  }
+ },
+ "n_sessions_whisker": 51,
+ "codecs": {
+  "mpeg4": 29,
+  "h264": 22
+ }
+}

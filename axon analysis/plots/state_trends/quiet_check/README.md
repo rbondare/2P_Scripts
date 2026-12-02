@@ -1,5 +1,7 @@
 # Is "face quiet" measured correctly? (2026-11-30)
 
+> Current definitions, thresholds, validation and caveats of the whole pipeline: `axon analysis/PIPELINE.md` (page with the annotated videos: `plots/pipeline_summary/index.html`).
+
 ## Decision (user agreed 2026-11-30; replaces the candidate rules further down)
 **Quiet = face motion below the smaller of 1.65 and 1.10 x pad contrast** (`state_trends/quiet_cut.py`), used by the state-trend and bleb pages. How the trace is smoothed before the comparison changed on 12-01 (section "The labels, second by second").
 Labelled clips: moving called quiet 12 -> 1 of 136; still called active 17 of 85, unchanged. Balanced accuracy 0.85 -> 0.89 (optimistic: 1.10 fitted on these clips).
@@ -63,7 +65,7 @@ Labelled clips judged wrongly (moving called quiet, still called active):
 | contrast rule, held out | 12 (9 of 91, 3 of 52) | 6 (1 of 45, 5 of 33) |
 
 So the correction is needed only in the darker group, and there it changes quiet time only for 1630 (84 -> 67 %) and 1538 (39 -> 21 %).
-Current suggestion (replaces the rules above): keep 1.65 everywhere except 1630 and 1538, which get 1.10 x pad contrast (about 1.28 and 1.24 gray levels).
+SUPERSEDED by the Decision at the top: 1.10 x pad contrast is applied in four recordings (1630, 1538, 11-09 1506, 11-12 1408). Earlier suggestion: keep 1.65 everywhere except 1630 and 1538, which get 1.10 x pad contrast (about 1.28 and 1.24 gray levels).
 
 ## The labels, second by second (2026-12-01): rule changed
 **Adopted (user checked the half-speed video):** moving = pad motion smoothed over 60 ms (SD) at or above the cut-off; pauses < 0.3 s joined, then bouts < 0.3 s dropped (`quiet_cut.moving_frames`; timing taken from `face_motion.py`'s whisking detector, not fitted here). The state pages use it in 0.2 s steps (`state_trends.face_state`).

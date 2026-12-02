@@ -1,0 +1,121 @@
+{
+ "index_dist_RB24_261027_1456": {
+  "p5": 0.99,
+  "median": 2.14,
+  "p95": 3.11,
+  "frac_on": 0.7
+ },
+ "index_dist_RB24_261105_1549": {
+  "p5": 1.01,
+  "median": 1.41,
+  "p95": 1.95,
+  "frac_on": 0.49
+ },
+ "index_dist_RB24_261105_1423": {
+  "p5": 1.05,
+  "median": 1.71,
+  "p95": 2.12,
+  "frac_on": 0.82
+ },
+ "index_dist_RB23_261022_1908": {
+  "p5": 3.24,
+  "median": 4.93,
+  "p95": 5.93,
+  "frac_on": 1.0
+ },
+ "validation_mpeg4": {
+  "n": 23,
+  "wrong": 2,
+  "wrong_clips": [
+   [
+    "clip_12",
+    "RB23_261023_1642",
+    1.59
+   ],
+   [
+    "clip_13",
+    "RB23_261022_2004",
+    5.74
+   ]
+  ]
+ },
+ "validation_h264": {
+  "n": 51,
+  "wrong": 3,
+  "wrong_clips": [
+   [
+    "clip_02",
+    "RB24_261106_1317",
+    1.28
+   ],
+   [
+    "clip_15",
+    "RB24_261104_1651",
+    1.29
+   ],
+   [
+    "clip_20",
+    "RB24_261109_1506",
+    1.4
+   ]
+  ]
+ },
+ "lick_triggered": {
+  "session": "RB24_261105_1423",
+  "n_licks": 5232,
+  "me_fan_down": {
+   "peak_rel": 1.48,
+   "peak_lag_ms": 60,
+   "min_rel": 0.96,
+   "wave_pct": 51.9
+  },
+  "me_front_top": {
+   "peak_rel": 1.04,
+   "peak_lag_ms": 440,
+   "min_rel": 0.94,
+   "wave_pct": 9.7
+  },
+  "me_pad": {
+   "peak_rel": 1.12,
+   "peak_lag_ms": 460,
+   "min_rel": 0.91,
+   "wave_pct": 21.8
+  }
+ },
+ "brain_motion": {
+  "session": "RB24_261027_1456",
+  "fs": 30.0,
+  "limit_px": 1.089,
+  "frac_still": 0.218,
+  "frac_moving_steady": 0.263,
+  "frac_image_moved": 0.52,
+  "max_abs_x": 6.0,
+  "max_abs_y": 7.0
+ },
+ "four_rules": {
+  "session": "RB24_261027_1456",
+  "window_s": [
+   604.8,
+   694.8
+  ],
+  "fraction_on": [
+   0.34,
+   0.54,
+   0.6,
+   0.2
+  ],
+  "agree_whisk_vs_face": 0.74,
+  "pad_range_lo_hi": [
+   0.49,
+   4.87
+  ]
+ },
+ "overview": {
+  "session": "RB24_261105_1423",
+  "t0": 540.0,
+  "ball_sync_ok": 0,
+  "n_dilations": 16,
+  "n_saccades": 46,
+  "n_licks": 337
+ }
+}

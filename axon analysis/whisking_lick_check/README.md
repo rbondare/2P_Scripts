@@ -1,10 +1,12 @@
 # Whisking vs licking check (RB24_261109_1506) and the new WhiskIndex (2026-11-10)
 
+> Current definitions, thresholds, validation and caveats of the whole pipeline: `axon analysis/PIPELINE.md` (page with the annotated videos: `plots/pipeline_summary/index.html`).
+
 Why: the whisking index (`DLC/face_model/face_motion.py`, `Behav.WhiskIndex`) was the mean of the motion energy of two
 boxes, one of which (fan_down) holds chin, jaw and tongue. With the independent lick line of RB24_261109_1506 (4,734 licks)
 licking explained 45% of its variance and 93% of its running-vs-still contrast. The new index uses only the upper whisker
 region (`front_top`, above the lick spout; lick effect 4% of the running contrast, CI 0-9%, 0.2% lick-explained variance,
-Cohen d running vs still 1.15 vs 1.02 for the old index). `Behav.JawME` carries the old fan_down motion energy.
+Cohen d running vs still 1.15 with the production box (1.16 in the cell-grid version quoted in face_motion.py) vs 1.02 for the old index). `Behav.JawME` carries the old fan_down motion energy.
 
 - `*.py` in this folder: the lick check itself (`read_triggers.py` reads the lick line from the TIFF headers, `cell_me.py`
   makes a 20 px cell grid of motion energy, `lick_whisk*.py`, `lick_triggered.py`, `classes.py`, `maps.py`, `subbox.py`,

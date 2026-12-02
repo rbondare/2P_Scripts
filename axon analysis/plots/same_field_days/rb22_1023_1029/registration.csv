@@ -1,0 +1,4 @@
+session,label,r,r_axon,r_vessel,r_second_peak,overlap,ty,tx,affine_dev,n_acc,n_in_view_ref,n_in_view_rec,n_matched,frac_of_smaller,chance_mean,chance_sd,steps
+AnimalRB22_261027_1138,10-27 11:38,0.821,0.840,0.802,0.419,0.972,2.593,-1.008,0.000,41,50,40,22,0.550,0.083,0.076,global shift 22; translation (no gain: 22) 22; affine (no gain: 22) 22
+AnimalRB22_261028_1539,10-28 15:39,0.832,0.786,0.879,0.433,1.000,3.299,-1.474,0.000,38,46,38,21,0.553,0.057,0.068,global shift 21; translation (no gain: 21) 21; affine (no gain: 20) 21
+AnimalRB22_261029_1516,10-29 15:16,0.705,0.657,0.753,0.387,0.888,15.616,7.354,0.000,55,39,52,28,0.718,0.080,0.091,global shift 28; translation (no gain: 28) 28; affine (no gain: 27) 28

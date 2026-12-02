@@ -1,0 +1,199 @@
+{
+ "clips": [
+  {
+   "name": "v1_whisking_mpeg4_RB24_1456",
+   "session": "AnimalRB24_261027_1456",
+   "t0_s": 1185.0,
+   "dur_s": 15,
+   "codec": "mpeg4",
+   "mode": "whisk",
+   "title": "whisking on/off (MPEG-4, no spout)",
+   "note": null,
+   "size_mb": 2.94,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4400000000000002,
+    1.7600000000000002
+   ],
+   "cut": null
+  },
+  {
+   "name": "v1b_whisking_mpeg4_RB22_1138",
+   "session": "AnimalRB22_261027_1138",
+   "t0_s": 1551.0,
+   "dur_s": 15,
+   "codec": "mpeg4",
+   "mode": "whisk",
+   "title": "whisking on/off (MPEG-4, RB22)",
+   "note": null,
+   "size_mb": 3.23,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4400000000000002,
+    1.7600000000000002
+   ],
+   "cut": null
+  },
+  {
+   "name": "v2_whisking_h264_RB24_1549",
+   "session": "AnimalRB24_261105_1549",
+   "t0_s": 1072.0,
+   "dur_s": 15,
+   "codec": "h264",
+   "mode": "whisk",
+   "title": "whisking on/off (H.264, no spout)",
+   "note": null,
+   "size_mb": 4.87,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4,
+    1.45
+   ],
+   "cut": null
+  },
+  {
+   "name": "v2b_gentle_whisking_missed_h264_RB24_1317",
+   "session": "AnimalRB24_261106_1317",
+   "t0_s": 233.0,
+   "dur_s": 15,
+   "codec": "h264",
+   "mode": "whisk",
+   "title": "gentle whisking the index misses (H.264)",
+   "note": "blind clip 02 of set 1 (240.4-245.4 s): you called it whisking, the code says rest (index 1.0-1.5, below the 1.45 on-level)",
+   "size_mb": 4.8,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4,
+    1.45
+   ],
+   "cut": null
+  },
+  {
+   "name": "v3_jaw_and_licking_RB24_1423",
+   "session": "AnimalRB24_261105_1423",
+   "t0_s": 1449.0,
+   "dur_s": 15,
+   "codec": "h264",
+   "mode": "whisk",
+   "title": "jaw / licking vs whisker box (H.264, spout)",
+   "note": "window chosen for the clearest jaw-vs-whisker-box contrast during lick bouts; the average over all licks is in the figure",
+   "size_mb": 4.75,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4,
+    1.45
+   ],
+   "cut": null
+  },
+  {
+   "name": "v4_artifact_grooming_RB24_1549",
+   "session": "AnimalRB24_261105_1549",
+   "t0_s": 214.36,
+   "dur_s": 15,
+   "codec": "h264",
+   "mode": "whisk",
+   "title": "artifact: paw at the face (grooming)",
+   "note": "frames flagged as artifact are empty in WhiskAmp / WhiskOn (artifact flagged 219.4-222.4 s of the recording)",
+   "size_mb": 5.25,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4,
+    1.45
+   ],
+   "cut": null
+  },
+  {
+   "name": "v5_face_still_moving_RB24_1538",
+   "session": "AnimalRB24_261023_1538",
+   "t0_s": 251.0,
+   "dur_s": 15,
+   "codec": "mpeg4",
+   "mode": "state",
+   "title": "face still/moving (dim video, lowered cut)",
+   "note": null,
+   "size_mb": 3.41,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4400000000000002,
+    1.7600000000000002
+   ],
+   "cut": 1.2320000000000002
+  },
+  {
+   "name": "v5b_face_still_moving_RB24_1549",
+   "session": "AnimalRB24_261105_1549",
+   "t0_s": 554.0,
+   "dur_s": 15,
+   "codec": "h264",
+   "mode": "state",
+   "title": "face still/moving (cut-off 1.65)",
+   "note": null,
+   "size_mb": 4.72,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4,
+    1.45
+   ],
+   "cut": 1.6487212707001282
+  },
+  {
+   "name": "v8a_known_problem_RB23_2004",
+   "session": "AnimalRB23_261022_2004",
+   "t0_s": 733.3,
+   "dur_s": 15,
+   "codec": "mpeg4",
+   "mode": "whisk",
+   "title": "index says whisking; you saw still (RB23)",
+   "note": "blind clip 13 of the MPEG-4 set (738.3-743.3 s): you called it still; the index says whisking",
+   "size_mb": 4.04,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4400000000000002,
+    1.7600000000000002
+   ],
+   "cut": null
+  },
+  {
+   "name": "v8b_known_problem_RB23_1642",
+   "session": "AnimalRB23_261023_1642",
+   "t0_s": 30.700000000000003,
+   "dur_s": 15,
+   "codec": "mpeg4",
+   "mode": "whisk",
+   "title": "index says whisking; you saw still (RB23)",
+   "note": "blind clip 12 of the MPEG-4 set (35.7-40.7 s): you called it still; the index says whisking",
+   "size_mb": 3.16,
+   "sync_offset_frames": 0,
+   "sync_corr": 1.0,
+   "on_levels": [
+    1.4400000000000002,
+    1.7600000000000002
+   ],
+   "cut": null
+  },
+  {
+   "name": "v6_eye_pupil_saccade_RB24_1423",
+   "session": "AnimalRB24_261105_1423",
+   "t0_s": 111.0,
+   "dur_s": 15,
+   "codec": "h264",
+   "mode": "eye",
+   "title": "eye: pupil dilation and saccades",
+   "size_mb": 1.97,
+   "sync_pupil_area_r": 0.9984,
+   "n_events_session": 299,
+   "n_saccades_session": 703,
+   "saccade_threshold_deg": 4.0,
+   "note": "window chosen to hold a dilation and >= 3 saccades; detector blind check: precision 47/48 clips, recall 36/48 on continuous video (RB24_261105_1423 only)"
+  }
+ ]
+}

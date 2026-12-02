@@ -1,4 +1,4 @@
-"""Re-run the on/off rule of face_motion.classify with other THRESH_X / HYSTERESIS on the H.264 sessions (ME traces from the csv),
+"""Re-run the on/off rule of face_motion.classify with other levels on the H.264 sessions (written when THRESH_X / HYSTERESIS existed; face_motion.ON_OFF replaced them on 2026-11-10, check before re-running) (ME traces from the csv),
 score against the 51 judged blind clips, and show what changes in whole sessions. Nothing is written back."""
 import os, sys, json, csv, numpy as np, pandas as pd
 sys.path.insert(0, r'C:\Users\rbondarenko\projects\2P_Scripts\DLC\face_model')

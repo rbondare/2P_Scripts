@@ -1,5 +1,7 @@
 # RB22-24 recordings database
 
+> Current definitions, thresholds, validation and caveats of the whole pipeline: `axon analysis/PIPELINE.md` (page with the annotated videos: `plots/pipeline_summary/index.html`).
+
 One row per recording, linked tables, plain CSV (opens in Excel, `readtable` in MATLAB, `csv` in Python, diffable in git).
 Master copy: `Z:\Group Members\Rima\Recordings_DB\`   Code: `2P_Scripts\axon analysis\recordings_db\`   Browse: open `index.html` (filter box, sortable, FOV pictures).
 
@@ -66,7 +68,7 @@ Measured by `..\brightness_qc\qc_all.py` to tell a worse recording from a weaker
 | `bump_size_pct` | median rise of those peaks, % of brightness |
 | `slow_rise_pct` | fluctuations of several seconds shared between ROIs (sqrt of the mean pairwise covariance), % of brightness, median of 5-min windows |
 | `roi_corr`, `motion_px` | median correlation between ROIs; registration jitter |
-| `face_still_pct`, `face_cut` | time with the face still, by the rule of `state_trends\quiet_cut.py` (1 s smoothed pad motion below min(1.65, 1.10 x pad contrast) grey levels), and the cut used |
+| `face_still_pct`, `face_cut` | time with the face still, by the rule of `state_trends\quiet_cut.py` (pad motion below min(1.65, 1.10 x pad contrast) grey levels, still smoothed over 1 s here: the state pages use the 60 ms rule since 2026-12-01 and this column has not been switched, see PIPELINE.md caveat B3), and the cut used |
 | `qc_note` | anything that makes the row special |
 
 Read with care:
@@ -90,7 +92,7 @@ Re-run after: aggregating a session, curating `iscell.npy`, a new recording, or 
 * The Notion table: export it to CSV and run `import_notion.py <csv>`; its columns land in the `notion_*` columns of `notes.csv`.
 
 ## Caveats (read before trusting a column)
-* Blank = unknown, never a guess. `class` (signal / noise / neuropil, drawn cyan / yellow / red in the FOV pictures) is computed for every aggregated, non-stale session from its cross-session export (`2P_cache\xs\<session>_xs.mat`, same criterion as `cross_session/xs_common.py`). The build makes a missing xs file itself (`export_session_meta.m`, option `xs`); an existing xs file is never re-made, so after re-aggregating a session with the SAME ROI count delete its xs file. Green outlines = no class available (not aggregated / stale / xs export failed). `master_axon` and `pose_*` only for RB24 (FOV matching 2026-11-09).
+* Blank = unknown, never a guess. `class` (signal / noise / neuropil, drawn cyan / yellow / red in the FOV pictures) is computed for every aggregated, non-stale session from its cross-session export (`2P_cache\xs\<session>_xs.mat`; 13 of these files still hold the pre-2026-11-10 two-box whisking, harmless for `class`, see PIPELINE.md section 8, same criterion as `cross_session/xs_common.py`). The build makes a missing xs file itself (`export_session_meta.m`, option `xs`); an existing xs file is never re-made, so after re-aggregating a session with the SAME ROI count delete its xs file. Green outlines = no class available (not aggregated / stale / xs export failed). `master_axon` and `pose_*` only for RB24 (FOV matching 2026-11-09).
 * `stale = yes`: the aggregated file was made from a different ROI selection than the current `iscell.npy` (different ROI count, or `iscell.npy` newer). `agg_row` and `class` are left blank then, re-aggregate first.
 * `master_axon` ids come from `fov_matching`: no reference channel, so "silent" and "absent" axons cannot be told apart, and 1640's ROIs are junk bands. Treat as tentative.
 * `AnimalInfo` inside the aggregated files holds the dialog defaults (Ai148 / Rorb, GCaMP6f, placeholder dates), so animal facts come only from `animals.csv`.

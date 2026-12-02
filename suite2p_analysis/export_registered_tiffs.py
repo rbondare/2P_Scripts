@@ -57,15 +57,19 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("recording", help="recording folder with the raw TIFFs and suite2p/plane0/data.bin")
     ap.add_argument("--out", help="output folder (default: <recording>/motion_corrected)")
+    ap.add_argument("--bin", help="data.bin to cut (default: <recording>/suite2p/plane0/data.bin), e.g. a rigid re-registration")
+    ap.add_argument("--raw", help="folder with the raw TIFFs used to count frames (default: the recording; a local copy avoids "
+                                  "slow page counting of the 44 GB TIFF over the network)")
+    ap.add_argument("--note", default="", help="text added to motion_corrected_info.txt (e.g. 'rigid-only registration')")
     args = ap.parse_args()
 
     rec = args.recording
     plane_dir = os.path.join(rec, "suite2p", "plane0")
-    bin_path = os.path.join(plane_dir, "data.bin")
+    bin_path = args.bin or os.path.join(plane_dir, "data.bin")
     out_dir = args.out or os.path.join(rec, "motion_corrected")
 
     # suite2p reads the TIFFs of the folder in sorted order (zero-padded numbering), not recursively
-    raw = sorted(glob.glob(os.path.join(rec, "*.tif")))
+    raw = sorted(glob.glob(os.path.join(args.raw or rec, "*.tif")))
     if not raw or not os.path.exists(bin_path):
         raise SystemExit(f"need raw *.tif in {rec} and {bin_path}")
 
@@ -111,7 +115,8 @@ def main():
         print(f"  {name}: {stop - first} frames, {gb:.1f} GB, {gb * 1e3 / (time.time() - t0):.0f} MB/s", flush=True)
 
     with open(os.path.join(out_dir, "motion_corrected_info.txt"), "w") as fh:
-        fh.write(f"Registered with suite2p ({plane_dir}), one file per raw TIFF, same frame count and size ({Ly}x{Lx}, int16).\n")
+        fh.write(f"{args.note}\n" if args.note else "")
+        fh.write(f"Registered with suite2p (data.bin: {bin_path}), one file per raw TIFF, same frame count and size ({Ly}x{Lx}, int16).\n")
         fh.write("registered file\traw file\tsource in data.bin\tframes\n" + "\n".join(log) + "\n")
     print("\nDone.")
 

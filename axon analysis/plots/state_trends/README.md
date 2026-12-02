@@ -1,5 +1,7 @@
 # State-dependent LC-axon activity across RB23 / RB24 (2026-11-19)
 
+> Current definitions, thresholds, validation and caveats of the whole pipeline: `axon analysis/PIPELINE.md` (page with the annotated videos: `plots/pipeline_summary/index.html`).
+
 Code: `axon analysis/state_trends/state_trends.py` (reads the per-recording pickles of `plots/rb24_recordings/cache`, 27 usable recordings = RB23 x9, RB24 x18 of `plots/recording_pages/INDEX.md`).
 Files: `state_trends_overview.png/pdf` (figure), `state_trends_table.csv` (one row per recording), `state_trends_results.pkl`, `state_trends_old_new.csv`, `state_trends_stim_split.csv`, `state_trends_label_change.csv`; `before_fine_rule/` = the pages as they were with the 1 s smoothing.
 

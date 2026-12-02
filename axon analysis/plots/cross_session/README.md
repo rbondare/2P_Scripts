@@ -1,5 +1,7 @@
 # Cross-session LC-axon analysis (RB22-24), first pass: analyses 1-4 (start with SUMMARY_what_the_data_support.png)
 
+> **STALE whisking / face-state panels:** built 2026-11-08/09 from `2P_cache\xs` before the front_top whisking index (2026-11-10) and the quiet cut-off (2026-11-30). Current definitions, thresholds, validation and caveats of the whole pipeline: `axon analysis/PIPELINE.md` (page with the annotated videos: `plots/pipeline_summary/index.html`).
+
 Everything here is **exploratory**. 19 aggregated sessions of RB22 / RB23 / RB24 went through ONE standardised pipeline (code in `axon analysis/cross_session/`).
 Common 5 Hz grid, dF/F = (Fc - F0)/F0 (Fc = F - 0.5 Fneu, F0 = running 10th percentile +-60 s), population signal = mean of the signal-like ROIs (V3 criterion) of a session.
 Controls: the noise-like ROIs the experimenter left in on purpose (amber), and random sets of REJECTED suite2p ROIs of the same size (grey). Nulls are circular shifts (state analysis) or onsets shifted inside their own block (stimulus analysis).

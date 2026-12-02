@@ -1,5 +1,7 @@
 # Why "face motion" and "whisking" disagree in the camera data (RB22-24)
 
+> Current definitions, thresholds, validation and caveats of the whole pipeline: `axon analysis/PIPELINE.md` (page with the annotated videos: `plots/pipeline_summary/index.html`). (The on-level of 1.76 discussed in section 8 is the MPEG-4 level; see PIPELINE.md caveat A4.)
+
 Check of 2026-11-25. The rest test (section 3b) covers 35 of 36 videos (RB24_261111_1452 was still running).
 
 ## 1. Short answer

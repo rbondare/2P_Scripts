@@ -1,5 +1,7 @@
 # Per-recording figure set: single events / single trials as heatmaps + every ROI outline (2026-11-20)
 
+> Saccade events on these pages and in `INDEX.md` use onsets ~100 ms early (detector fixed 2026-11-25, caches not rebuilt). Current definitions, thresholds, validation and caveats of the whole pipeline: `axon analysis/PIPELINE.md` (page with the annotated videos: `plots/pipeline_summary/index.html`).
+
 One folder per usable RB22 / RB23 / RB24 recording (31, the same list as `plots/recording_pages`), `<recording>.pdf` = all pages of that recording (vector), `all_recordings.pdf` = everything in one file (138 pages, 1300 px wide),
 `INDEX.md` = table with links, ROI counts, number of events / trials and flags. Nothing is pooled across recordings.
 
