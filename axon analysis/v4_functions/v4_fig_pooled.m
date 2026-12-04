@@ -4,9 +4,12 @@ function v4_fig_pooled(kind, P, A, grp, name)
 % One line per recording, thick line = mean of the mouse means (only with >= 2 recordings); no statistics across recordings.
 % Dotted lines = mean of the control blebs of the same recording (same colour), where blebs were picked.
 s = v4_style();
+A = v4_pool_drop_whisk(A, P);
 N = numel(A);
 names = cellfun(@(r) r.short, A, 'UniformOutput', false);
 mice = cellfun(@(r) r.animal, A, 'UniformOutput', false);
+nw = {};  if isfield(P, 'pool_no_whisk'); nw = intersect(unique(mice), P.pool_no_whisk); end
+wnote = '';  if ~isempty(nw); wnote = [' | whisking without ' strjoin(nw, ', ')]; end
 col = lines(max(N, 7));
 mouse_note = sprintf('%d recording(s), %d mouse / mice (%s)', N, numel(unique(mice)), strjoin(unique(mice), ', '));
 switch kind
@@ -45,7 +48,7 @@ switch kind
             h(end + 1) = plot(a, t, mouse_mean(Mb, mice), ls{b}, 'Color', s.col.(bl{b}), 'LineWidth', 1.5); lg{end + 1} = s.lab.(bl{b}); %#ok<AGROW>
         end
         xline(a, 0, 'k--');  yline(a, 0, ':');  xlabel(a, 's from onset');  ylabel(a, 'behaviour change (SD)');  legend(a, h, lg, 'FontSize', 6);
-        title(a, 'behaviour at the same onsets (mean of mouse means)', 'FontWeight', 'normal', 'FontSize', 7);
+        title(a, ['behaviour at the same onsets (mean of mouse means)' wnote], 'FontWeight', 'normal', 'FontSize', 7);
         s.save(fh, P, 'pooled_V4', ['stim_' name]);
         if isfield(A{1}.stim.(k), 'pop_hit')
             fh = s.fig(['Pooled hit / miss: ' name], 18, 8);
@@ -105,7 +108,11 @@ switch kind
             X = A{i}.xc;
             for j = 1:numel(gb)
                 a = nexttile(tl, (i - 1) * numel(gb) + j);  hold(a, 'on');
-                if ~isfield(X, gb{j}); axis(a, 'off'); continue; end
+                if ~isfield(X, gb{j})
+                    axis(a, 'off');
+                    if strcmp(gb{j}, 'whisk') && ismember(mice{i}, nw); text(a, 0.5, 0.5, {names{i}, 'whisking not used'}, 'Units', 'normalized', 'HorizontalAlignment', 'center', 'FontSize', 7); end
+                    continue;
+                end
                 d = X.(gb{j});
                 fill(a, [X.lags, fliplr(X.lags)], [d.hi, fliplr(d.lo)], [0.6 0.6 0.6], 'FaceAlpha', 0.35, 'EdgeColor', 'none');
                 yline(a, [-1 1] * d.peak95, '--', 'Color', [0.6 0.6 0.6]);  yline(a, 0, ':');  xline(a, 0, ':');
@@ -131,7 +138,8 @@ switch kind
                 plot(a, A{find(has, 1)}.xc.lags, mouse_mean(M, mice(has)), 'k', 'LineWidth', 2);
             end
             yline(a, 0, ':');  xline(a, 0, ':');  ylim(a, [-0.45 1]);  xlabel(a, 'lag (s)');
-            title(a, [s.lab.(gb{j}) ': all recordings'], 'FontWeight', 'normal', 'FontSize', 7);
+            t_ = [s.lab.(gb{j}) ': all recordings'];  if strcmp(gb{j}, 'whisk') && ~isempty(nw); t_ = [s.lab.(gb{j}) ': without ' strjoin(nw, ', ')]; end
+            title(a, t_, 'FontWeight', 'normal', 'FontSize', 7);
         end
         s.save(fh, P, 'pooled_V4', ['corr_' name]);
         %% per-ROI coupling
@@ -155,6 +163,9 @@ switch kind
                 end
             end
             yline(a, 0, ':');  xlim(a, [0.4, N + 0.6]);  xticks(a, 1:N);  xticklabels(a, names);  xtickangle(a, 30);
+            if strcmp(fb{j}, 'whisk')
+                for i = find(ismember(mice, nw)); text(a, i, 0, 'not used', 'Rotation', 90, 'HorizontalAlignment', 'center', 'FontSize', 6); end
+            end
             ylabel(a, 'r');  title(a, s.lab.(fb{j}), 'FontWeight', 'normal');
         end
         s.save(fh, P, 'pooled_V4', ['perroi_' name]);

@@ -11,6 +11,9 @@ B = readtable(fullfile(P.db_dir, 'blocks.csv'), 'Delimiter', ',', 'TextType', 's
 S = readtable(fullfile(P.db_dir, 'sessions.csv'), 'Delimiter', ',', 'TextType', 'string', 'VariableNamingRule', 'preserve');
 B = B(ismember(B.session, string(yes)), :);
 if ismember('interrupted', B.Properties.VariableNames); B = B(~(tonum(B.interrupted) == 1), :); end
+left = false(height(B), 1);                                    % blocks of pool_skip_blocks take no part in the grouping
+for i = 1:numel(yes); left = left | (B.session == string(yes{i}) & ismember(tonum(B.block), v4_pool_skip(P, yes{i}))); end
+B = B(~left, :);
 id = strings(height(B), 1);  key = strings(height(B), 1);
 for i = 1:height(B)
     k = str(B.key(i));  key(i) = k;
@@ -24,6 +27,14 @@ for i = 1:height(B)
     end
 end
 B.id = id;  B.k = key;
+for i = 1:numel(yes)                                           % trials are pooled by type within a recording: warn about two versions of one stimulus
+    m = B.session == string(yes{i}) & ~ismember(B.k, ["spont", "alleyCL"]) & ~startsWith(B.k, "other");
+    for k = reshape(unique(B.k(m)), 1, [])
+        if numel(unique(B.id(m & B.k == k))) > 1
+            fprintf(2, 'NOTE: %s holds more than one version of %s; its trials are averaged together. List the block to leave out in v4_defaults pool_skip_blocks.\n', yes{i}, k);
+        end
+    end
+end
 ids = unique(id, 'stable');
 stimg = struct('id', {}, 'key', {}, 'label', {}, 'sessions', {});
 for i = 1:numel(ids)

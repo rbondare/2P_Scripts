@@ -31,6 +31,11 @@ P.slow_ratio_thr  = 4;          % signal-like: var(smoothed pipeline dF/F) >= th
 P.sig_smooth_s    = 0.5;
 P.hp_s            = 30;         % high-pass of the event-locked and stimulus traces on the grid
 P.max_interp_s    = 0.5;        % behaviour gaps up to this long are interpolated
+P.pool_no_whisk   = {'RB23'};   % pooled script only: mice whose whisking index is not interpretable (PIPELINE.md A1), left out of its whisking means and panels
+% pooled script only: {recording, block number} whose trials are left out of the stimulus responses (the rest of the recording is used as usual).  Trials are
+% pooled by stimulus type, so a second version of a stimulus in one recording has to be listed here.  1555 block 1: 4 looming discs at speed 1.4 and another
+% position; block 2 (kept) matches the other recordings (speed 1)
+P.pool_skip_blocks = {'AnimalRB24_261106_1555', 1};
 
 %% correlations with the shuffled control
 P.n_shift        = 1000;        % circular shifts of the behaviour

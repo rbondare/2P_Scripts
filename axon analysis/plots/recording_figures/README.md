@@ -1,30 +1,78 @@
-# Per-recording figure set: single events / single trials as heatmaps + every ROI outline (2026-11-20)
+# First-look figure set (rebuilt 2026-12-03)
 
-> Saccade events on these pages and in `INDEX.md` use onsets ~100 ms early (detector fixed 2026-11-25, caches not rebuilt). Current definitions, thresholds, validation and caveats of the whole pipeline: `axon analysis/PIPELINE.md` (page with the annotated videos: `plots/pipeline_summary/index.html`).
+One folder and one PDF per aggregated RB22 / RB23 / RB24 recording, for a first judgement of recording quality.
+Nothing is pooled across recordings and there is no automatic verdict.
 
-One folder per usable RB22 / RB23 / RB24 recording (31, the same list as `plots/recording_pages`), `<recording>.pdf` = all pages of that recording (vector), `all_recordings.pdf` = everything in one file (138 pages, 1300 px wide),
-`INDEX.md` = table with links, ROI counts, number of events / trials and flags. Nothing is pooled across recordings.
+## Where to start
 
-## Pages (same analyses and colours as the summary figures `plots/summary_figures`)
+1. [quality_overview.pdf](quality_overview.pdf): every recording on one line, sorted by signal-to-noise of its 10 best ROIs.
+2. [quality_overview.csv](quality_overview.csv): the same numbers, with an empty `your_verdict` column. A rebuild keeps what you type there.
+3. [INDEX.md](INDEX.md): links to every page.  `all_recordings.pdf`: all pages in one file.
 
-| page | content | summary figure |
+## Page 1, "quality"
+
+**Tiles** (grey ticks = all recordings, blue dot = this one)
+
+| tile | meaning |
+|---|---|
+| signal-to-noise, 10 best / median ROI | height of a typical bump / frame noise; bumps are found on even frames and measured on odd frames, so pure noise scores 0 (`brightness_qc/rank_signal.py`) |
+| signal-like ROIs | ROIs passing the V3 criterion, of all accepted ROIs |
+| frame noise, image motion | from the recordings database |
+| face still | share of time still by the 60 ms rule (`state_trends/quiet_cut.py`) |
+| length | minutes |
+
+**a, traces.** Raster of all ROIs, mean dF/F of the signal-like ROIs, then the 3 best ROIs on the same scale, then behaviour and image shift.
+The best 3 have the highest signal-to-noise among accepted ROIs that rise with the others (r >= 0.2) and do not sit on a picked control bleb.
+Behaviour plays no part in the choice. The yellow stretch is the 3 minutes where whisking and pupil vary most.
+
+**b, c, whisking and pupil.** Lag curve, whole recording, 3 min zoom. Overlays are z-scored and not shifted in time.
+The whole-recording overlay is smoothed over 5 s if the recording is longer than 10 min (else 1 s). r is computed on 1-30 s band-passed traces.
+
+**d** face motion, jaw and ball lag curves.  **e** ROI x ROI correlation and per-ROI r.
+
+### Reading the timing
+
+- "pupil **follows** the axons by 1.2 s": the pupil changes 1.2 s after the calcium signal. "**leads**": before it.
+- It is the lag with the largest |r|, in 0.2 s steps. On the curves, positive lag = behaviour after the axons.
+- "95%" is the range of that lag when 60 s blocks of the recording are resampled. "(vague)" = wider than 3 s. Recordings under 6 min have no range.
+- No timing is given where r is not above chance.
+- It is the lag to the **calcium** signal, so the indicator's own delay is inside it.
+- With stimuli that drive both, the lag partly reflects how fast each answers the stimulus.
+
+## Pages 2-5
+
+2 field of view with every suite2p outline (best 3 marked) and per-ROI coupling; 3 behavioural events; 4 stimulus trials; 5 lick categories (lick-task recordings).
+
+| event (page 3) | definition | shown / baseline / response (s) |
 |---|---|---|
-| 1 overview | raster of all accepted ROIs + face / whisking / jaw / pupil / ball / licks, ROI x ROI correlation, axon-behaviour cross-correlation against time-shifted behaviour (panel c, changed 2026-11-25: grey = 95% of 1000 shifts of >= 120 s at every lag, dashed = 95% of the highest \|r\| of a shift; before, grey was random sets of rejected ROIs), per-ROI sign (panel d, grey = rejected ROIs) | Fig 1, 2, 9 |
-| 2 outlines | FOV with **every suite2p ROI outline** (accepted: blue signal-like, amber noise-like, purple Fc <= 0; other ROIs thin grey), max projection with the accepted ROIs numbered, ROIs coloured by their coupling with face motion, ROI table (r with face / whisking / pupil, class), r vs distance, PCA, tuning curves | Fig 3 (tuning), 4, 12 |
-| 3 events | face-motion bouts, whisking bouts, pupil dilations, locomotion onsets (ball), saccade-like eye movements: **every single event as a heatmap**, the behaviour that defines it (heatmap), mean +- SEM with circular-shift null, all behaviours, ROI x time average, response per event vs time in the recording | Fig 3 |
-| 4 stimuli | each stimulus type present (flash, full-field flash, bar, expanding / receding loom, square): **every single trial as a heatmap** (axon mean) and the same trials of face motion, ROI x time, mean raw / movement removed, behaviour, ROI x trial response matrix, trial-by-trial scatter of axon response vs evoked behaviour | Fig 5, 10 |
-| 5 lick task | lick-task recordings: spontaneous lick (wait), spontaneous lick (grey break), hit, hit aligned to the first lick, miss: **every single event as a heatmap**, mean, behaviour, lick rate, movement-matched difference | Fig 6, 11 |
+| face movement start | >= 1 s moving after >= 1 s still (`quiet_cut.moving_frames`) | -5..8 / -3..-1 / 0..2 |
+| whisking start | >= 1 s `WhiskOn` after >= 1 s off | -5..8 / -3..-1 / 0..2 |
+| pupil dilation | `pupil_dilation/pupil_events.py` | -3..5 / -3..-2 / 0..2 |
+| locomotion onset | ball speed detector with hysteresis | -10..20 / -8..-3 / 0..5 |
+| saccade | `detect_saccades`; no stimulus from 12 s before to 3 s after | -3..4 / -1..-0.2 / 0.2..1.4 |
 
-## Conventions
-- Colour scales are **common to all recordings** (axon dF/F +-0.5 for trials, +-1 for behavioural events, ROI averages +-0.4 / +-0.6, behaviour z +-2.5), so a pale heatmap = small response, not rescaled.
-- Single events / trials are in **chronological order** (first on top); white lines in trial heatmaps = block boundaries, so drift and block effects stay visible.
-- dF/F = BestDFF recipe (Fc = F - 0.5 Fneu, running 10th-percentile baseline +-60 s); trial / event traces 30 s high-passed (stimulus, lick) or baseline-subtracted (behavioural events), same as `cross_session/stim_response.py` and `paper_figures/event_triggered.py`.
-- Flags of `rb24_recordings/flags.py` are printed on every page (red = probably exclude, amber = caveat, grey = info); recordings with a CAVEAT are included, the usable rule is the one of `recording_pages`.
-- Outlines: accepted ROIs are matched to suite2p footprints by position (all but one ROI of RB24_261029_1752 matched); constituents of merged ROIs are not drawn; RB24_261106_1604 has only its 160 curated ROIs stored in suite2p (no "other" ROIs).
-- Behavioural events need quiescence before the onset (>= 5 s, pupil 8 s): recordings in which the mouse is nearly always moving have few or no bouts (RB24_261030_1744: 5 face bouts, RB24_261105_1549: none); saccade-like events are detection-limited.
-- Square sessions have one stimulus column; the free columns of page 4 show the trial-by-trial scatter against whisking and pupil.
+The other events leave out onsets from 2 s before to 6 s after a stimulus. The grey band is 500 time shifts of at least 60 s.
+
+## Before you trust a number
+
+- **Best 3** is the highest of many ROIs, which favours luck. In some recordings two of them are nearly identical traces; that may be one axon or two sharing a signal.
+- **Movement and whisking starts** need only 1 s of stillness before them, so averages dip just before the onset and the response reads small.
+- **Rejected ROIs** (panel e): if they follow behaviour as strongly as the axons, in both directions, image movement is likely part of the signal.
+- **RB23**: the whisking index is not interpretable (`PIPELINE.md` A1).
+- **Under 4 min 20 s** the single-ROI significance test cannot run (panel e says so).
+- Videos in H.264 and MPEG-4 give whisking values that are not comparable in size.
 
 ## Rebuild
-`axon analysis/recording_figures/`: `rec_data.py [session ...] [--force]` (data cache `cache/`, ~4 min for all, 4 processes) then `rec_figures.py [session ...]` (~4 min for all; without arguments it also writes INDEX.md and all_recordings.pdf).
-Run with `miniforge3\envs\suite2p_venv\python.exe`. Needs the caches `plots/rb24_recordings/cache` (state, stimulus averages, movement-removed responses) and `plots/lick_classes/cache` (lick classes), Z: for the suite2p footprints and images.
-Checked: trial counts of every stimulus type equal the earlier cached analysis, and the signal-like mean of the ROI-level trial matrices reproduces the cached population trials (max difference < 0.02 dF/F).
+
+Python: `miniforge3\envs\suite2p_venv`.
+
+For a new recording: add it to `ALL_SESSIONS` in `rb24_recordings/rb24_common.py`, run `analyse_rb24.py` on it (and, for a lick task, the task export and `lick_classes.py`).
+
+    cd "axon analysis\recording_figures"
+    python rec_data.py [session ...] [--force]     # data caches
+    python rec_figures.py                          # all pages, overview, INDEX.md
+    python rec_figures.py <session> [--page1]      # one recording only
+
+Each page ranks its recording among all the others, so after adding recordings run `rec_figures.py` without arguments.
+
+The previous set is in [../old/recording_figures_2026-11-25/](../old/recording_figures_2026-11-25/).

@@ -34,7 +34,12 @@ G = v4_blebs(D, G, Q);
 R = struct('session', session, 'short', D.short, 'animal', D.animal, 'is_task', is_task, 'stamp', stamp, 'n_roi', D.nROI, 'n_sig', sum(G.sig), 'sig', G.sig(:), 'sel', G.sel(:));
 R.n_bleb = 0;  if ~isempty(G.bleb); R.n_bleb = G.bleb.n; end
 %% stimuli on a common time axis (0.1 s)
-Rs = v4_stim(D, G, Q, on_t, on_key, on_blk, spans);
+% blocks of pool_skip_blocks give no trials here; their onsets still count as stimuli everywhere else (saccades, running starts, correlations)
+skip = v4_pool_skip(P, session);
+assert(~is_task || isempty(skip), 'pool_skip_blocks is for visual recordings only (%s is a lick task)', session);
+use_s = ~ismember(on_blk(:), skip);
+if any(~use_s); fprintf('%s: %d trials of block(s) %s left out of the stimulus responses (pool_skip_blocks)\n', D.short, sum(~use_s), mat2str(skip)); end
+Rs = v4_stim(D, G, Q, on_t(use_s), on_key(use_s), on_blk(use_s), spans);
 R.stim = struct();
 fk = fieldnames(Rs);
 for i = 1:numel(fk)
@@ -59,6 +64,9 @@ end
 %% behaviour events
 R.ev = struct();
 ev = v4_pupil(D, G, Q, T);
+for i = reshape(find(~use_s), 1, [])                                  % nor do dilations that follow a left-out trial
+    ev.cls(ev.cls == on_key(i) & abs(ev.t - ev.lat - on_t(i)) < 1e-3) = "left out";
+end
 o = struct('win', Q.pupil_win, 'base', Q.pupil_base, 'resp', Q.pupil_resp, 'n_shift', Q.pupil_n_shift);
 R.ev.pupil = pack(v4_events(G, Q, ev.t(ev.cls == "spontaneous"), o));              % grey periods only
 R.ev.pupil_pause = pack(v4_events(G, Q, ev.t(ev.cls == "task pause"), o));
@@ -111,9 +119,11 @@ function s = settings_stamp(P, session)
 % every setting that changes a number (paths and drawing switches left out)
 drop = {'repo', 'agg_dir', 'data_dir', 'db_dir', 'video_dirs', 'cache_dir', 'extras_dir', 'starts_csv', 'save_figs', 'fig_root', 'out_name', 'show_rejected', 'run_matched', 'n_rel', ...
     'show_block', 'match_n_shift', 'licks_n_null', 'bleb_dir', 'bleb_cache', 'bleb_pick_if_missing', 'trace_win', 'trace_win_s', 'trace_zoom_s', 'trace_n_roi', ...
-    'odd_drop', 'odd_max', 'pupil_show_z'};     % odd_*: only which ROIs figures 4 and 6 label; pupil_show_z: drawing only
+    'odd_drop', 'odd_max', 'pupil_show_z', 'pool_no_whisk', 'pool_skip_blocks'};   % odd_*: only which ROIs figures 4 and 6 label; pupil_show_z, pool_no_whisk: drawing only
+skip = v4_pool_skip(P, session);               % pool_skip_blocks enters the stamp only for the recordings it names (added below)
 T = v4_bleb_picks(session, P);                 % new picks recompute the recording (read before the paths are dropped)
 picks = '';  if ~isempty(T); picks = jsonencode([T.row(T.selected > 0), T.col(T.selected > 0)]); end
 P = rmfield(P, intersect(drop, fieldnames(P)));
+if ~isempty(skip); picks = [picks ' skip ' mat2str(skip)]; end
 s = [jsonencode(orderfields(P)) picks ' v2'];  % change the tag when v4_pool_session stores something new
 end

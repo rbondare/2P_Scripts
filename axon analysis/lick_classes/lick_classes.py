@@ -36,7 +36,7 @@ TASK_DIRS = [os.path.join(CACHE_ROOT, 'xs_lick'), rc.XS_V2, os.path.join(CACHE_R
 SESSIONS = ['AnimalRB22_261028_1539', 'AnimalRB22_261029_1516',
             'AnimalRB23_261028_1714', 'AnimalRB23_261029_1704', 'AnimalRB23_261030_1546', 'AnimalRB23_261112_1746',
             'AnimalRB24_261029_1752', 'AnimalRB24_261030_1744', 'AnimalRB24_261104_1540', 'AnimalRB24_261105_1423', 'AnimalRB24_261105_1520', 'AnimalRB24_261106_1317', 'AnimalRB24_261109_1506',
-            'AnimalRB24_261111_1452', 'AnimalRB24_261111_1626']
+            'AnimalRB24_261111_1452', 'AnimalRB24_261111_1626', 'AnimalRB24_261028_1826']
 CLASSES = ['spont', 'grey', 'hit_on', 'hit_lick', 'miss_on']
 TAU = np.arange(-5.0, 10.0 + DT / 2, DT)
 GREY_MIN_S = 20.0

@@ -129,20 +129,35 @@ def lag_pearson(x, y):
 def shift_control(R, b, d):
     """chance level of panel c: the axon mean against the behaviour circularly shifted by >= MIN_SHIFT_S (N_SHIFT random shifts), same band-pass and lags as the observed curve.
     -> lo / mid / hi (2.5 / 50 / 97.5 % of the shifted r at every lag), peak95 and p of the observed peak |r| against the highest |r| (over all lags) of every shift.
-    The observed peak of that test is computed exactly like the shifted ones (the drawn blue curve, from state_signal, normalises a little differently: <= 0.04)."""
+    The observed peak of that test is computed exactly like the shifted ones (the drawn blue curve, from state_signal, normalises a little differently: <= 0.04).
+    Recordings under 4 x MIN_SHIFT_S use a quarter of their length as the smallest shift (the rule of v4_defaults)."""
     full = lag_pearson(xc.bandpass(R['P'].astype(float)), xc.bandpass(R['beh'][b].astype(float))); n = len(full)
-    lags = np.round(np.asarray(d['lags_s']) / DT).astype(int); sep = int(round(MIN_SHIFT_S / DT)) + int(np.abs(lags).max())        # no lag of the window comes closer than MIN_SHIFT_S
+    lags = np.round(np.asarray(d['lags_s']) / DT).astype(int); sep = int(round(min(MIN_SHIFT_S, n * DT / 4) / DT)) + int(np.abs(lags).max())        # no lag of the window comes closer than that
     rng = np.random.default_rng(zlib.crc32((R['name'] + b).encode()))
     null = full[(rng.integers(sep, n - sep, N_SHIFT)[:, None] + lags[None, :]) % n]                     # shifts x lags
     lo, mid, hi = np.percentile(null, [2.5, 50, 97.5], axis=0); peak = np.abs(null).max(1)
     return dict(lo=lo, mid=mid, hi=hi, peak95=float(np.percentile(peak, 95)), p=float((1 + (peak >= np.abs(full[lags % n]).max()).sum()) / (1 + N_SHIFT)))
 
 
-def corr_panels(fig, spec, R, control='rejected'):
-    """control = the grey of panel c: 'rejected' (mean +- 2 SD of random sets of rejected ROIs) or 'shift' (the same axon mean against time-shifted behaviour)"""
-    gs = spec.subgridspec(1, 3, width_ratios=[1.0, 2.15, 1.0], wspace=0.34)
-    # b
-    a = fig.add_subplot(gs[0]); K = R['corr']; C = K['C']; n = len(C)
+def lag_curve(a, R, b, d, control, mark_col):
+    """one axon-behaviour cross-correlation: grey = control, amber = noise-like ROIs, blue = the axon mean, dot = its peak, dashed = 95% of the null peak -> (95% null peak, p)"""
+    lg = d['lags_s']
+    null95, p = d['null95'], d['p']
+    if control == 'shift':
+        sc = shift_control(R, b, d); null95, p = sc['peak95'], sc['p']
+        a.fill_between(lg, sc['lo'], sc['hi'], color=C_REJ, alpha=0.35, lw=0); a.plot(lg, sc['mid'], color=C_REJ, lw=0.7)
+    elif d.get('r_rej_curves') is not None:
+        Rc = np.asarray(d['r_rej_curves']); m = Rc.mean(0); s = Rc.std(0); a.fill_between(lg, m - 2 * s, m + 2 * s, color=C_REJ, alpha=0.35, lw=0); a.plot(lg, m, color=C_REJ, lw=0.7)
+    if d.get('r_noise') is not None: a.plot(lg, d['r_noise'], color=C_NOISE, lw=0.7)
+    a.plot(lg, d['r'], color=C_SIG, lw=1.2); a.axhline(null95, color=MUTED, lw=0.4, ls='--'); a.axhline(0, color=MUTED, lw=0.4); a.axvline(0, color=MUTED, lw=0.4, ls=':')
+    a.plot([d['peak_lag_s']], [d['peak_r']], 'o', ms=2.8, mfc=mark_col, mec='white', mew=0.4, zorder=5)
+    a.set_xlim(-10, 10); a.set_ylim(-0.45, 1.0)
+    return null95, p
+
+
+def corr_matrix(fig, a, R):
+    """ROI x ROI correlation of all accepted ROIs (clustered order) with the coherence summary underneath"""
+    K = R['corr']; C = K['C']; n = len(C)
     im = a.imshow(C, cmap='RdBu_r', vmin=-1, vmax=1, interpolation='nearest', aspect='equal'); a.set_xticks([]); a.set_yticks([])
     for sp in a.spines.values(): sp.set_visible(False)
     sg = np.asarray(K['sig_ordered'], bool)
@@ -155,6 +170,31 @@ def corr_panels(fig, spec, R, control='rejected'):
     if rr: txt += '\nrejected-ROI sets: r %.2f, PC1 %.0f%%' % (np.median(rr), 100 * np.median(pc))
     a.set_title('ROI x ROI correlation\n(%d accepted ROIs, clustered)' % n, fontsize=6.0, loc='left'); a.text(0, -0.03, txt, transform=a.transAxes, fontsize=5.2, va='top', ha='left', color=INK)
     cax = a.inset_axes([1.03, 0.0, 0.035, 0.45]); cb = fig.colorbar(im, cax=cax); cb.ax.tick_params(labelsize=4.8, length=1.2, pad=1); cb.set_label('r', fontsize=5, labelpad=1)
+
+
+def roi_sign_hist(a, R, b, lab, col_title, counts=True):
+    """histogram of the per-ROI r with one behaviour: signal-like (filled), noise-like, rejected ROIs.
+    counts=False leaves out the shares of significant ROIs (for recordings too short for that test to reach its level)"""
+    rr_ = (R['state'].get('roi') or {}).get(b)
+    a.set_title('per-ROI r: ' + lab, fontsize=6.0, loc='left', color=col_title, fontweight='bold')
+    if not rr_: a.text(0.5, 0.5, 'not available', transform=a.transAxes, ha='center', fontsize=5.4, color=MUTED); return
+    bins = np.linspace(-1.0, 1.0, 41); txt = []
+    for g, col in (('rej', C_REJ), ('noise', C_NOISE), ('sig', C_SIG)):
+        if g not in rr_ or rr_[g]['n'] < 3: continue
+        h, _ = np.histogram(rr_[g]['r'], bins=bins); a.stairs(h / h.sum(), bins, color=col, lw=0.9, fill=(g == 'sig'), alpha=0.45 if g == 'sig' else 1.0)
+        if g in ('sig', 'rej'):
+            who = '%s n=%d' % ('axons' if g == 'sig' else 'rejected', rr_[g]['n'])
+            txt.append((col, '%s: +%.0f%% / -%.0f%%' % (who, 100 * rr_[g]['pos'] / rr_[g]['n'], 100 * rr_[g]['neg'] / rr_[g]['n']) if counts else who))
+    if not counts: a.text(0.98, 0.98, 'too short to test\nsingle ROIs', transform=a.transAxes, fontsize=4.9, color=MUTED, va='top', ha='right')
+    a.axvline(0, color=MUTED, lw=0.4); a.set_xlim(-1.0, 1.0); a.set_yticks([]); a.spines['left'].set_visible(False); a.tick_params(labelsize=5)
+    for i, (col, s_) in enumerate(txt[::-1]): a.text(0.02, 0.98 - 0.16 * i, s_, transform=a.transAxes, fontsize=4.9, color=col, va='top', ha='left')
+
+
+def corr_panels(fig, spec, R, control='rejected'):
+    """control = the grey of panel c: 'rejected' (mean +- 2 SD of random sets of rejected ROIs) or 'shift' (the same axon mean against time-shifted behaviour)"""
+    gs = spec.subgridspec(1, 3, width_ratios=[1.0, 2.15, 1.0], wspace=0.34)
+    # b
+    a = fig.add_subplot(gs[0]); corr_matrix(fig, a, R)
     plabel(a, 'b', dx=-8, dy=18)
     # c
     sub = gs[1].subgridspec(2, 3, wspace=0.30, hspace=0.62); X = R['state'].get('xc') or {}; order = [('face', 'face motion'), ('whisk', 'whisking'), ('jaw', 'jaw / chin'), ('pupil', 'pupil area'), ('loco', 'ball speed')]
@@ -165,17 +205,7 @@ def corr_panels(fig, spec, R, control='rejected'):
         a.set_title(lab, fontsize=6.0, loc='left', color=cmap[b], fontweight='bold')
         if d is None:
             a.text(0.5, 0.5, 'not available' + ('\n(ball not used)' if b == 'loco' else ''), transform=a.transAxes, ha='center', va='center', fontsize=5.4, color=MUTED); a.set_xticks([]); a.set_yticks([]); continue
-        lg = d['lags_s']
-        null95, p = d['null95'], d['p']
-        if control == 'shift':
-            sc = shift_control(R, b, d); null95, p = sc['peak95'], sc['p']
-            a.fill_between(lg, sc['lo'], sc['hi'], color=C_REJ, alpha=0.35, lw=0); a.plot(lg, sc['mid'], color=C_REJ, lw=0.7)
-        elif d.get('r_rej_curves') is not None:
-            Rc = np.asarray(d['r_rej_curves']); m = Rc.mean(0); s = Rc.std(0); a.fill_between(lg, m - 2 * s, m + 2 * s, color=C_REJ, alpha=0.35, lw=0); a.plot(lg, m, color=C_REJ, lw=0.7)
-        if d.get('r_noise') is not None: a.plot(lg, d['r_noise'], color=C_NOISE, lw=0.7)
-        a.plot(lg, d['r'], color=C_SIG, lw=1.2); a.axhline(null95, color=MUTED, lw=0.4, ls='--'); a.axhline(0, color=MUTED, lw=0.4); a.axvline(0, color=MUTED, lw=0.4, ls=':')
-        a.plot([d['peak_lag_s']], [d['peak_r']], 'o', ms=2.8, mfc=cmap[b], mec='white', mew=0.4, zorder=5)
-        a.set_xlim(-10, 10); a.set_ylim(-0.45, 1.0)
+        _, p = lag_curve(a, R, b, d, control, cmap[b])
         a.text(0.97, 0.97, 'peak r %.2f\nat %+.1f s%s' % (d['peak_r'], d['peak_lag_s'], '' if p < 0.01 else '  (n.s.)'), transform=a.transAxes, fontsize=5.2, ha='right', va='top', color=INK)
         if j // 3 == 1 or True: a.tick_params(labelsize=5)
         if j % 3: a.tick_params(labelleft=False)
@@ -189,20 +219,12 @@ def corr_panels(fig, spec, R, control='rejected'):
         lines += ['', 'ridge R²: %.2f' % rg['sig']['full']] + (['(rejected sets %.2f)' % np.median(rj)] if rj else [])
     a.text(0, 1.0, '\n'.join(lines), fontsize=5.0, va='top', ha='left', color=INK, linespacing=1.5)
     # d
-    sub = gs[2].subgridspec(2, 1, hspace=0.75); ROI = R['state'].get('roi') or {}
+    sub = gs[2].subgridspec(2, 1, hspace=0.75)
     for j, (b, lab) in enumerate((('face', 'face motion'), ('whisk', 'whisking'))):
-        a = fig.add_subplot(sub[j]); rr_ = ROI.get(b)
-        a.set_title('per-ROI r: ' + lab, fontsize=6.0, loc='left', color=cmap[b], fontweight='bold')
+        a = fig.add_subplot(sub[j])
         if j == 0: plabel(a, 'd', dx=-18, dy=10)
-        if not rr_: a.text(0.5, 0.5, 'not available', transform=a.transAxes, ha='center', fontsize=5.4, color=MUTED); continue
-        bins = np.linspace(-1.0, 1.0, 41); txt = []
-        for g, col in (('rej', C_REJ), ('noise', C_NOISE), ('sig', C_SIG)):
-            if g not in rr_ or rr_[g]['n'] < 3: continue
-            h, _ = np.histogram(rr_[g]['r'], bins=bins); a.stairs(h / h.sum(), bins, color=col, lw=0.9, fill=(g == 'sig'), alpha=0.45 if g == 'sig' else 1.0)
-            if g in ('sig', 'rej'): txt.append((col, '%s n=%d: +%.0f%% / -%.0f%%' % ('axons' if g == 'sig' else 'rejected', rr_[g]['n'], 100 * rr_[g]['pos'] / rr_[g]['n'], 100 * rr_[g]['neg'] / rr_[g]['n'])))
-        a.axvline(0, color=MUTED, lw=0.4); a.set_xlim(-1.0, 1.0); a.set_yticks([]); a.spines['left'].set_visible(False); a.tick_params(labelsize=5)
-        for i, (col, s_) in enumerate(txt[::-1]): a.text(0.02, 0.98 - 0.16 * i, s_, transform=a.transAxes, fontsize=4.9, color=col, va='top', ha='left')
-        if j == 1: a.set_xlabel('r at the population lag', fontsize=5.4, labelpad=1)
+        roi_sign_hist(a, R, b, lab, cmap[b])
+        if j == 1 and (R['state'].get('roi') or {}).get(b): a.set_xlabel('r at the population lag', fontsize=5.4, labelpad=1)
     return gs
 
 

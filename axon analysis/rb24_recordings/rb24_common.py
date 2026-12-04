@@ -36,7 +36,8 @@ SESSIONS = ['AnimalRB24_261021_1630', 'AnimalRB24_261023_1527', 'AnimalRB24_2610
             'AnimalRB24_261111_1452', 'AnimalRB24_261111_1626', 'AnimalRB24_261112_1408']
 ALL_SESSIONS = (['AnimalRB22_261023_1314', 'AnimalRB22_261023_1427', 'AnimalRB22_261027_1138', 'AnimalRB22_261028_1503', 'AnimalRB22_261028_1539', 'AnimalRB22_261028_1631', 'AnimalRB22_261029_1516',
                  'AnimalRB23_261021_1747', 'AnimalRB23_261022_1908', 'AnimalRB23_261023_1642', 'AnimalRB23_261027_1306', 'AnimalRB23_261027_1423', 'AnimalRB23_261028_1714', 'AnimalRB23_261029_1704',
-                 'AnimalRB23_261030_1546', 'AnimalRB23_261112_1746'] + SESSIONS)          # every aggregated RB22 / RB23 / RB24 recording (2026-11-19)
+                 'AnimalRB23_261030_1546', 'AnimalRB23_261112_1746'] + SESSIONS           # every aggregated RB22 / RB23 / RB24 recording (2026-11-19)
+                + ['AnimalRB24_261023_1453', 'AnimalRB24_261028_1826', 'AnimalRB24_261123_1410'])          # aggregated after that (not part of the RB24 comparison = SESSIONS)
 XS_DIRS = [XS_RB24, r'C:\Users\rbondarenko\2P_cache\xs_lick', r'C:\Users\rbondarenko\2P_cache\xs']
 GROUPS_ALL = ['lick task (spout)', 'passive square (no spout)', 'open-loop visual', 'corridor (visuomotor)']
 GROUPS = ['lick task (spout)', 'passive square (no spout)', 'open-loop visual']

@@ -340,7 +340,7 @@ The two MPEG-4 blind clips the index gets wrong, shown as video (you called both
 | `2P_cache\xs` for 13 sessions (RB24 1630, 1527, 1538, 1456, 1534, 1752, 1744, 1651, 1423, 1520, 1317, 1529, 1604) | no `JawME`, WhiskIndex is the original two-box index, WhiskOn ~100 % | re-export with `export_xs.m` or point `xs_common.XS_DIR` to `xs_rb24` (verified today) |
 | everything built from `xs` by default: `cross_session/*`, `paper_figures/*` (Fig 1-12), `matched_behaviour` without `MB_XS`, `axon_groups`, `axon_factors`, task V1 `_task.mat` | read the old whisking | re-run after the re-export |
 | `xs_v2` for 7 sessions older than their aggregated file | re-aggregated 11-19 (ROI count may differ; whisking fields unchanged) | re-export |
-| saccade onsets ~100 ms early (before 11-25): `recording_figures/cache`, `rb24_recordings/cache`, `summary_figures/cache` and the pages / `INDEX.md` saccade counts | fixed `detect_saccades` | rebuild the pages |
+| saccade onsets ~100 ms early (before 11-25): `rb24_recordings/cache` (all but the 3 recordings added 12-03), `summary_figures/cache` and the pages / `INDEX.md` saccade counts; the archived `plots/old/recording_figures_2026-11-25` (`plots/recording_figures` was rebuilt 12-03 with the fixed onsets) | fixed `detect_saccades` | rebuild the pages |
 | `face_still_pct` in the database and `brightness_qc/qc_all.py`, `events_pair.py` | 1 s smoothing instead of the 60 ms rule | rebuild the DB |
 | `plots/state_trends/before_fine_rule`, `plots/matched_behaviour/backup_*_old_whisking` | kept on purpose | -- |
 

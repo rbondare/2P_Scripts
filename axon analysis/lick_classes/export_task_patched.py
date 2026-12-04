@@ -20,6 +20,7 @@ PATCH = {
     'AnimalRB22_261028_1539': [A3],
     'AnimalRB23_261028_1714': [A3],
     'AnimalRB23_261030_1546': [A1, A2],          # 3 of the 4 planned subsessions were run (90 lick columns, 4 x 30 planned)
+    'AnimalRB24_261028_1826': [A3],              # same 10-28 stimulus code (without the patch every lick time came out as -inf)
 }
 
 
