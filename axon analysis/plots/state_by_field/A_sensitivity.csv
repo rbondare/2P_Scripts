@@ -1,0 +1,96 @@
+variant,state,recording,windows,activity_pct,ratio_to_ref,ratio_lo,ratio_hi,differs
+main (20 s),all,11-05 15:20,67,4.917,0.925,0.701,1.180,
+main (20 s),all,11-05 15:49,61,7.827,1.473,1.117,1.855,yes
+main (20 s),all,11-06 13:17,285,2.690,0.506,0.264,0.693,yes
+main (20 s),all,11-04 15:40,30,6.566,1.134,0.859,1.436,no
+main (20 s),all,11-06 15:29,62,2.314,0.435,0.155,0.634,yes
+main (20 s),moving,11-05 15:20,41,3.703,0.783,0.476,1.153,
+main (20 s),moving,11-05 15:49,14,3.943,0.834,0.314,1.284,no
+main (20 s),moving,11-06 13:17,279,2.600,0.550,0.272,0.780,yes
+main (20 s),moving,11-04 15:40,10,5.008,0.980,0.545,1.370,no
+main (20 s),moving,11-06 15:29,59,2.173,0.459,0.103,0.718,yes
+main (20 s),mostly,11-05 15:20,16,6.352,1.121,0.874,1.410,
+main (20 s),mostly,11-05 15:49,14,10.310,1.820,1.100,2.554,yes
+main (20 s),mostly,11-04 15:40,16,7.530,1.218,0.928,1.604,no
+main (20 s),still,11-05 15:20,10,6.419,1.044,0.676,1.353,
+main (20 s),still,11-05 15:49,28,8.138,1.323,1.031,1.716,yes
+10 s windows,all,11-05 15:20,136,4.140,0.946,0.690,1.203,
+10 s windows,all,11-05 15:49,123,5.993,1.369,1.115,1.685,yes
+10 s windows,all,11-06 13:17,570,2.215,0.506,0.287,0.692,yes
+10 s windows,all,11-04 15:40,60,5.299,1.115,0.831,1.387,no
+10 s windows,all,11-06 15:29,126,2.018,0.461,0.230,0.656,yes
+10 s windows,moving,11-05 15:20,94,3.296,0.871,0.559,1.241,
+10 s windows,moving,11-05 15:49,37,3.971,1.049,0.664,1.390,no
+10 s windows,moving,11-06 13:17,559,2.062,0.545,0.296,0.732,yes
+10 s windows,moving,11-04 15:40,31,4.756,1.166,0.893,1.467,no
+10 s windows,moving,11-06 15:29,121,1.923,0.508,0.257,0.737,yes
+10 s windows,mostly,11-05 15:20,21,5.285,1.085,0.842,1.329,
+10 s windows,mostly,11-05 15:49,18,6.917,1.420,0.954,1.811,no
+10 s windows,mostly,11-04 15:40,17,6.005,1.129,0.776,1.584,no
+10 s windows,still,11-05 15:20,21,5.870,1.064,0.756,1.323,
+10 s windows,still,11-05 15:49,61,6.859,1.244,1.034,1.547,yes
+10 s windows,still,11-04 15:40,12,5.560,0.923,0.523,1.286,no
+60 s windows,all,11-05 15:20,22,6.766,1.083,0.724,1.574,
+60 s windows,all,11-05 15:49,20,11.074,1.773,1.144,2.377,yes
+60 s windows,all,11-06 13:17,95,3.250,0.520,0.281,0.717,yes
+60 s windows,all,11-04 15:40,10,8.896,1.311,0.934,1.757,no
+60 s windows,all,11-06 15:29,21,2.788,0.446,-0.311,0.718,yes
+60 s windows,moving,11-05 15:20,13,4.867,0.744,0.435,1.147,
+60 s windows,moving,11-06 13:17,92,3.103,0.475,0.255,0.646,yes
+60 s windows,moving,11-06 15:29,20,2.465,0.377,-0.280,0.633,yes
+first 20 min only,all,11-05 15:20,59,4.864,1.037,0.760,1.361,
+first 20 min only,all,11-05 15:49,60,7.867,1.678,1.233,2.085,yes
+first 20 min only,all,11-06 13:17,60,2.793,0.596,0.364,0.856,yes
+first 20 min only,all,11-04 15:40,30,6.566,1.280,0.944,1.685,no
+first 20 min only,all,11-06 15:29,59,2.323,0.495,0.126,0.773,yes
+no flash / loom windows,all,11-05 15:20,67,4.917,0.925,0.686,1.151,
+no flash / loom windows,all,11-05 15:49,39,6.546,1.232,0.999,1.506,no
+no flash / loom windows,all,11-06 13:17,285,2.690,0.506,0.276,0.708,yes
+no flash / loom windows,all,11-04 15:40,30,6.566,1.134,0.855,1.430,no
+no flash / loom windows,all,11-06 15:29,62,2.314,0.435,0.102,0.634,yes
+first 20 min only,moving,11-05 15:20,39,3.746,1.029,0.624,1.530,
+first 20 min only,moving,11-05 15:49,14,3.943,1.083,0.483,1.726,no
+first 20 min only,moving,11-06 13:17,54,2.325,0.639,0.376,1.035,no
+first 20 min only,moving,11-04 15:40,10,5.008,1.275,0.611,1.878,no
+first 20 min only,moving,11-06 15:29,56,2.175,0.598,-0.118,0.999,yes
+no flash / loom windows,moving,11-05 15:20,41,3.703,0.783,0.466,1.101,
+no flash / loom windows,moving,11-05 15:49,8,4.271,0.903,0.294,1.606,no
+no flash / loom windows,moving,11-06 13:17,279,2.600,0.550,0.309,0.795,yes
+no flash / loom windows,moving,11-04 15:40,10,5.008,0.980,0.569,1.392,no
+no flash / loom windows,moving,11-06 15:29,59,2.173,0.459,-0.083,0.722,yes
+first 20 min only,mostly,11-05 15:20,12,6.445,1.253,0.884,1.701,
+first 20 min only,mostly,11-05 15:49,14,10.310,2.004,1.214,2.933,yes
+first 20 min only,mostly,11-04 15:40,16,7.530,1.334,1.019,1.808,yes
+no flash / loom windows,mostly,11-05 15:20,16,6.352,1.121,0.866,1.405,
+no flash / loom windows,mostly,11-05 15:49,9,8.147,1.438,1.050,2.068,yes
+no flash / loom windows,mostly,11-04 15:40,16,7.530,1.218,0.900,1.583,no
+no flash / loom windows,still,11-05 15:20,10,6.419,1.044,0.668,1.307,
+no flash / loom windows,still,11-05 15:49,17,6.647,1.081,0.842,1.321,no
+matched on face-motion level,moving,11-05 15:20,41,3.466,0.733,0.436,1.031,
+matched on face-motion level,moving,11-05 15:49,14,3.792,0.802,0.313,1.393,no
+matched on face-motion level,moving,11-06 13:17,279,2.742,0.580,0.323,0.818,yes
+matched on face-motion level,moving,11-04 15:40,10,5.239,1.025,0.508,1.462,no
+matched on face-motion level,moving,11-06 15:29,59,2.041,0.432,0.103,0.686,yes
+added: moving also in the 40 s before,moving,11-05 15:20,23,3.274,0.685,0.365,1.278,
+added: moving also in the 40 s before,moving,11-06 13:17,273,2.589,0.542,0.295,0.991,yes
+added: moving also in the 40 s before,moving,11-06 15:29,53,1.934,0.405,-0.140,0.760,yes
+added: matched on pupil size,moving,11-05 15:20,41,3.725,0.788,0.428,1.247,
+added: matched on pupil size,moving,11-05 15:49,14,3.557,0.752,0.315,1.231,no
+added: matched on pupil size,moving,11-06 13:17,279,2.173,0.460,0.253,0.666,yes
+added: matched on pupil size,moving,11-04 15:40,10,4.071,0.796,0.132,1.333,no
+added: matched on pupil size,moving,11-06 15:29,59,3.883,0.821,0.223,1.287,no
+added: % of axon-only brightness,all,11-05 15:20,67,9.792,0.906,0.712,1.139,
+added: % of axon-only brightness,all,11-05 15:49,61,15.737,1.456,1.058,1.844,yes
+added: % of axon-only brightness,all,11-06 13:17,285,6.094,0.564,0.274,0.861,yes
+added: % of axon-only brightness,all,11-04 15:40,30,14.310,1.243,0.923,1.610,no
+added: % of axon-only brightness,all,11-06 15:29,62,4.361,0.403,0.134,0.617,yes
+added: % of axon-only brightness,moving,11-05 15:20,41,7.303,0.781,0.499,1.115,
+added: % of axon-only brightness,moving,11-05 15:49,14,8.007,0.856,0.352,1.459,no
+added: % of axon-only brightness,moving,11-06 13:17,279,5.921,0.633,0.317,0.974,yes
+added: % of axon-only brightness,moving,11-04 15:40,10,10.608,1.082,0.568,1.624,no
+added: % of axon-only brightness,moving,11-06 15:29,59,4.078,0.436,0.097,0.706,yes
+added: running windows only (video),run,11-05 15:20,32,3.346,0.855,0.442,1.326,
+added: running windows only (video),run,11-05 15:49,9,4.143,1.059,0.505,1.714,no
+added: running windows only (video),run,11-06 13:17,280,2.615,0.668,0.377,0.921,yes
+added: running windows only (video),run,11-04 15:40,13,6.086,1.443,1.031,1.980,yes
+added: running windows only (video),run,11-06 15:29,58,2.283,0.584,0.157,0.904,yes

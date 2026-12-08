@@ -1,0 +1,74 @@
+TRIALS
+  RB22 10-23 13:14  pool yes  flash still 2 / run 20 (held 2 / 20)  loom_expand still 3 / run 10 (held 3 / 7)
+  RB22 10-27 11:38  pool no   flash still 10 / run 16 (held 6 / 10)  loom_expand still 1 / run 4 (held 0 / 2)
+  RB22 10-28 15:03  pool no   square still 8 / run 41 (held 5 / 35)
+  RB22 10-28 15:39  pool no   square still 22 / run 49 (held 15 / 42)
+  RB22 10-28 16:31  pool no   flash still 1 / run 14 (held 0 / 14)  loom_expand still 0 / run 4 (held 0 / 4)
+  RB23 10-21 17:47  pool yes  flash still 7 / run 34 (held 6 / 30)  loom_expand still 2 / run 13 (held 1 / 13)
+  RB23 10-22 19:08  pool no   flash still 0 / run 17 (held 0 / 17)  loom_expand still 0 / run 3 (held 0 / 3)
+  RB23 10-23 16:42  pool no   flash still 12 / run 1 (held 10 / 1)  loom_expand still 0 / run 5 (held 0 / 5)
+  10-27 13:06: could not be loaded - AssertionError: AnimalRB23_261027_1306: 117565 video frames, 117384 camera times
+  RB23 10-27 14:23  pool no   square still 5 / run 46 (held 4 / 43)
+  RB23 10-28 17:14  pool no   square still 0 / run 85 (held 0 / 82)
+  RB23 10-29 17:04  pool no   square still 3 / run 64 (held 2 / 56)
+  RB23 10-30 15:46  pool no   square still 0 / run 89 (held 0 / 88)
+  RB24 10-23 15:38  pool yes  flash still 8 / run 15 (held 1 / 13)  loom_expand still 1 / run 8 (held 0 / 8)
+  RB24 10-27 14:56  pool yes  square still 18 / run 26 (held 9 / 23)
+  RB24 10-27 15:34  pool no   flash still 4 / run 25 (held 2 / 25)  loom_expand still 0 / run 8 (held 0 / 8)
+  RB24 10-28 18:26  pool yes  square still 29 / run 26 (held 24 / 23)
+  RB24 10-29 17:52  pool yes  square still 69 / run 42 (held 62 / 39)
+  RB24 11-04 15:40  pool yes  square still 8 / run 10 (held 6 / 9)
+  RB24 11-05 14:23  pool yes  square still 26 / run 51 (held 16 / 41)
+  RB24 11-05 15:20  pool yes  square still 10 / run 27 (held 6 / 25)
+  RB24 11-05 15:49  pool yes  flash still 5 / run 4 (held 5 / 1)  loom_expand still 4 / run 6 (held 3 / 4)
+  RB24 11-06 13:17  pool yes  square still 2 / run 102 (held 1 / 100)
+  RB24 11-06 15:29  pool no   square still 1 / run 55 (held 1 / 53)
+  RB24 11-06 15:55  pool yes  loom_expand still 2 / run 6 (held 0 / 5)
+  RB24 11-06 16:04  pool no   loom_expand still 1 / run 11 (held 1 / 7)
+  RB24 11-09 15:06  pool yes  square still 6 / run 101 (held 4 / 98)
+  RB24 11-11 14:52  pool -    square still 0 / run 60 (held 0 / 57)
+  RB24 11-11 16:26  pool yes  square still 1 / run 36 (held 0 / 32)
+
+STILL against RUNNING (response in % of brightness)
+  flash        held trials, pool = yes        still +1.15 [+0.31, +2.08] (n 14)  running +1.17 [+0.64, +1.70] (n 64)  difference -0.02 [-1.04, +1.01] p 0.981  (4 recordings) -> no clear difference
+  flash        held trials, all recordings    still +1.20 [+0.42, +2.02] (n 32)  running +0.65 [+0.27, +1.03] (n 100)  difference +0.56 [-0.34, +1.47] p 0.479  (7 recordings) -> no clear difference
+  flash        all trials, pool = yes         still +6.60 [+4.84, +8.35] (n 22)  running -0.00 [-1.18, +1.20] (n 73)  difference +6.61 [+4.45, +8.75] p 0.000  (4 recordings) -> yes, larger when still
+  flash        all trials, all recordings     still +5.38 [+4.05, +6.72] (n 49)  running -0.18 [-0.94, +0.53] (n 129)  difference +5.56 [+4.09, +7.12] p 0.000  (8 recordings) -> yes, larger when still
+       with half the surroundings subtracted    still +1.13  running +1.05  difference +0.09 p 0.929
+       surroundings alone (screen light check)  still -0.02  running -0.24  difference +0.22 p 0.301
+  loom_expand  held trials, pool = yes        still +0.39 [-1.43, +2.42] (n 7)  running +2.01 [+0.83, +3.25] (n 24)  difference -1.63 [-3.82, +0.61] p 0.288  (3 recordings) -> no clear difference
+  loom_expand  held trials, all recordings    still +0.18 [-1.32, +1.88] (n 8)  running +1.70 [+0.73, +2.76] (n 31)  difference -1.52 [-3.40, +0.41] p 0.236  (4 recordings) -> no clear difference
+  loom_expand  all trials, pool = yes         still +2.72 [+0.98, +4.59] (n 12)  running +2.83 [+1.59, +4.18] (n 43)  difference -0.10 [-2.34, +2.10] p 0.948  (5 recordings) -> no clear difference
+  loom_expand  all trials, all recordings     still +2.60 [+1.11, +4.12] (n 14)  running +2.28 [+1.22, +3.43] (n 58)  difference +0.32 [-1.53, +2.06] p 0.822  (7 recordings) -> no clear difference
+       with half the surroundings subtracted    still +0.31  running +2.26  difference -1.95 p 0.221
+       surroundings alone (screen light check)  still -0.15  running +0.49  difference -0.64 p 0.244
+  square       held trials, pool = yes        still -0.53 [-1.37, +0.29] (n 128)  running -0.02 [-0.51, +0.48] (n 358)  difference -0.50 [-1.48, +0.46] p 0.319  (8 recordings) -> no clear difference
+  square       held trials, all recordings    still -0.38 [-1.03, +0.27] (n 155)  running +0.06 [-0.32, +0.45] (n 587)  difference -0.44 [-1.19, +0.30] p 0.253  (13 recordings) -> no clear difference
+  square       all trials, pool = yes         still +1.12 [+0.32, +1.94] (n 169)  running -0.15 [-0.62, +0.30] (n 421)  difference +1.27 [+0.35, +2.20] p 0.008  (9 recordings) -> yes, larger when still
+  square       all trials, all recordings     still +1.06 [+0.45, +1.67] (n 208)  running -0.07 [-0.40, +0.27] (n 676)  difference +1.12 [+0.42, +1.83] p 0.004  (14 recordings) -> yes, larger when still
+       with half the surroundings subtracted    still -0.52  running -0.01  difference -0.52 p 0.300
+       surroundings alone (screen light check)  still +0.00  running +0.03  difference -0.03 p 0.699
+
+WITHOUT RB23, whose running the ball cannot confirm (held trials):
+  flash        pool = yes      still +2.91 (n 8)  running +0.81 (n 34)  difference +2.10 [+0.65, +4.00] p 0.382 -> no clear difference
+  flash        all             still +1.96 (n 16)  running +0.24 (n 69)  difference +1.72 [+0.52, +2.93] p 0.139 -> no clear difference
+  loom_expand  pool = yes      still +1.97 (n 6)  running +2.40 (n 11)  difference -0.43 [-3.12, +2.35] p 0.800 -> no clear difference
+  loom_expand  all             still +1.43 (n 7)  running +1.96 (n 18)  difference -0.52 [-2.65, +1.62] p 0.706 -> no clear difference
+  square       pool = yes      still -0.53 (n 128)  running -0.02 (n 358)  difference -0.50 [-1.51, +0.48] p 0.322 -> no clear difference
+  square       all             still -0.44 (n 149)  running +0.06 (n 488)  difference -0.50 [-1.28, +0.27] p 0.236 -> no clear difference
+
+BY MOUSE (held trials, all recordings):
+  flash        RB22  still +1.29 (n 8)  running -0.42 (n 30)  difference +1.71 p 0.008
+  flash        RB23  still +0.02 (n 16)  running +1.28 (n 31)  difference -1.26 p 0.178
+  flash        RB24  still +3.00 (n 8)  running +1.26 (n 39)  difference +1.74 p 0.507
+  loom_expand  RB22  still +0.82 (n 3)  running +2.70 (n 7)  difference -1.88 p 0.376
+  loom_expand  RB23  still -6.12 (n 1)  running +0.42 (n 13)  difference -6.55 p 0.132
+  loom_expand  RB24  still +1.93 (n 4)  running +1.35 (n 11)  difference +0.58 p 0.790
+  square       RB22  still +0.02 (n 20)  running +0.41 (n 77)  difference -0.39 p 0.350
+  square       RB23  still +0.54 (n 6)  running +0.13 (n 99)  difference +0.41 p 0.551
+  square       RB24  still -0.54 (n 129)  running -0.02 (n 411)  difference -0.52 p 0.293
+
+DOES THE STIMULUS MAKE A STILL MOUSE RUN?  Share of still trials with running in the next 3 s, against random still moments of the same recordings
+  flash         49 still trials: 35 %   at random still moments 39 %   p(this many or more) 0.78
+  loom_expand   14 still trials: 43 %   at random still moments 33 %   p(this many or more) 0.27
+  square       208 still trials: 25 %   at random still moments 24 %   p(this many or more) 0.32

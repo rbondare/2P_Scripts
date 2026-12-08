@@ -1,0 +1,91 @@
+  10-23 14:53  pool yes   31 ROIs on 11 fibres  running  56 %  switches face/start/stop 0/1/2  windows still/in place/running 0/0/4  
+  10-23 15:27  pool no    27 ROIs on 16 fibres  running  51 %  switches face/start/stop 0/4/4  windows still/in place/running 4/0/3  
+  10-23 15:38  pool yes   13 ROIs on 10 fibres  running  77 %  switches face/start/stop 0/14/11  windows still/in place/running 2/0/72  
+  10-27 14:56  pool yes   11 ROIs on 11 fibres  running  64 %  switches face/start/stop 0/8/6  windows still/in place/running 6/0/18  
+  10-27 15:34  pool no    11 ROIs on 10 fibres  running  87 %  switches face/start/stop 0/8/8  windows still/in place/running 3/0/90  
+  10-28 18:26  pool yes   18 ROIs on 12 fibres  running  50 %  switches face/start/stop 2/9/9  windows still/in place/running 29/1/29  
+  10-29 17:52  pool yes   12 ROIs on  9 fibres  running  46 %  switches face/start/stop 0/19/20  windows still/in place/running 61/3/48  
+  10-30 17:44: only 4 fibres, left out
+  11-04 15:40  pool yes  119 ROIs on 18 fibres  running  80 %  switches face/start/stop 0/5/6  windows still/in place/running 3/1/13  
+  11-05 14:23  pool yes   60 ROIs on 14 fibres  running  65 %  switches face/start/stop 0/37/36  windows still/in place/running 12/8/66  
+  11-05 15:20  pool yes   79 ROIs on 19 fibres  running  72 %  switches face/start/stop 0/12/13  windows still/in place/running 5/0/32  
+  11-05 15:49  pool yes   68 ROIs on 16 fibres  running  33 %  switches face/start/stop 0/5/7  windows still/in place/running 26/2/8  
+  11-06 13:17  pool yes  134 ROIs on 28 fibres  running  98 %  switches face/start/stop 0/2/0  windows still/in place/running 2/0/280  
+  11-06 15:29  pool no   140 ROIs on 36 fibres  running  96 %  switches face/start/stop 0/1/1  windows still/in place/running 0/0/58  
+  11-06 15:55  pool yes   66 ROIs on 23 fibres  running  89 %  switches face/start/stop 0/1/0  windows still/in place/running 0/0/8  
+  11-06 16:04  pool no   140 ROIs on 57 fibres  running  94 %  switches face/start/stop 0/1/1  windows still/in place/running 0/0/48  
+  11-09 15:06  pool yes  107 ROIs on 17 fibres  running  90 %  switches face/start/stop 0/7/4  windows still/in place/running 6/4/234  
+  11-11 14:52  pool -    111 ROIs on 20 fibres  running  98 %  switches face/start/stop 0/1/1  windows still/in place/running 0/0/236  
+  11-11 16:26  pool yes   99 ROIs on 14 fibres  running  91 %  switches face/start/stop 0/4/8  windows still/in place/running 0/1/114  
+  11-12 14:08: LEFT OUT - 11 % of the camera frames were lost, behaviour cannot be timed
+  11-23 14:10: LEFT OUT - video and ball agree in only 71 % of frames
+
+LEVEL: change 2-8 s after the switch, % of brightness (mean over recordings [95 %]; primary = pool yes)
+  face starts moving, no running   primary         too few recordings
+  face starts moving, no running   all recordings  too few recordings
+  starts running                   primary         +9.68 [+5.10, +15.34]  up in 9 of 10 recordings, 120 switches -> up;  control spots -1.52 against 9.19 in the same 4 recordings
+  starts running                   all recordings  +10.58 [+6.22, +15.46]  up in 11 of 12 recordings, 132 switches -> up;  control spots -1.52 against 9.19 in the same 4 recordings
+       20-40 s after (state still on)   mean +10.07 over 6 recordings (6 above 0)
+       without neuropil subtraction     mean +9.82 over 10 recordings (9 above 0)
+       switches taken from the ball     mean +5.77 over 5 recordings (5 above 0)
+       field shift (um)                 mean +0.45 over 10 recordings (10 above 0)
+  stops running                    primary         -7.21 [-10.94, -3.90]  up in 0 of 10 recordings, 120 switches -> down;  control spots 1.19 against -8.51 in the same 4 recordings
+  stops running                    all recordings  -8.58 [-12.62, -5.12]  up in 0 of 12 recordings, 132 switches -> down;  control spots 1.19 against -8.51 in the same 4 recordings
+       20-40 s after (state still on)   mean -12.87 over 3 recordings (0 above 0)
+       without neuropil subtraction     mean -7.23 over 10 recordings (0 above 0)
+       switches taken from the ball     mean -4.83 over 5 recordings (0 above 0)
+       field shift (um)                 mean +0.41 over 10 recordings (10 above 0)
+
+FLUCTUATION: ratio of shared fluctuation (geometric mean over recordings [95 %])
+  run/inplace      primary         too few recordings
+  run/inplace      all recordings  too few recordings
+       10 s windows                     0.61 [0.46, 0.83]  above 1 in 0 of 3 -> down
+  run/norun        primary         0.61 [0.44, 0.82]  above 1 in 0 of 5 -> down
+  run/norun        all recordings  0.61 [0.43, 0.80]  above 1 in 0 of 5 -> down
+       10 s windows                     0.67 [0.52, 0.83]  above 1 in 1 of 10 -> down
+       no flash / loom windows          0.63 [0.50, 0.82]  above 1 in 0 of 4 -> down
+       time matched (5-min blocks)      0.68 [0.49, 0.96]  above 1 in 0 of 4 -> down
+       no switch inside window          0.64 [0.48, 0.81]  above 1 in 0 of 7 -> down
+  inplace/still    primary         too few recordings
+  inplace/still    all recordings  too few recordings
+       10 s windows                     1.03 [0.73, 1.36]  above 1 in 2 of 3 -> no clear change
+  run/still        primary         0.64 [0.44, 0.86]  above 1 in 0 of 4 -> down
+  run/still        all recordings  0.64 [0.44, 0.86]  above 1 in 0 of 4 -> down
+       10 s windows                     0.64 [0.51, 0.80]  above 1 in 0 of 8 -> down
+
+CONTROLS at "start running" (pool yes):
+   surroundings (neuropil) move +0.22;  share of fibres that rise 78 % (median)
+
+CONTROLS at "stop running" (pool yes):
+   surroundings (neuropil) move -0.15;  share of fibres that rise 25 % (median)
+
+WAS THE FACE ALREADY MOVING when it started to run?  (>= 3 switches of the kind)
+   10-23 15:38  from still +17.9 (n 10)   face already moving - (n 1)
+   10-27 14:56  from still +10.1 (n 4)   face already moving - (n 0)
+   10-28 18:26  from still +28.1 (n 7)   face already moving - (n 0)
+   10-29 17:52  from still +19.4 (n 4)   face already moving +10.8 (n 4)
+   11-05 14:23  from still - (n 0)   face already moving +4.2 (n 13)
+   11-05 15:20  from still - (n 2)   face already moving +3.0 (n 6)
+   11-09 15:06  from still - (n 0)   face already moving +5.4 (n 3)
+
+BRIEF PAUSES (added after the planned test): change 0.5-3 s after the stop, % of brightness
+   10-23 14:53  pool yes  -10.5 [-15.3, -6.3]  chance -5.1..+5.4   8 pauses  fibres down 100 %  (running 56 % of the time)
+   10-23 15:27  pool no   -15.9 [-26.4, -5.7]  chance -9.1..+8.4   5 pauses  fibres down 75 %  (running 51 % of the time)
+   10-23 15:38  pool yes  -8.2 [-12.7, -3.8]  chance -2.5..+2.6  56 pauses  fibres down 90 %  (running 77 % of the time)
+   10-27 14:56  pool yes  -6.4 [-11.7, -1.1]  chance -2.4..+2.5  34 pauses  fibres down 82 %  (running 64 % of the time)
+   10-27 15:34  pool no   -6.9 [-11.1, -3.0]  chance -2.4..+2.5  19 pauses  fibres down 80 %  (running 87 % of the time)
+   10-28 18:26  pool yes  -4.7 [-10.5, +0.2]  chance -4.3..+4.5  13 pauses  fibres down 75 %  (running 50 % of the time)
+   10-29 17:52  pool yes  -3.7 [-7.7, +0.2]  chance -2.0..+2.2  30 pauses  fibres down 67 %  (running 46 % of the time)
+   11-04 15:40  pool yes  -1.3 [-5.6, +2.1]  chance -1.9..+2.2   9 pauses  fibres down 78 %  (running 80 % of the time)
+   11-05 14:23  pool yes  -1.4 [-4.6, +1.8]  chance -1.3..+1.3  64 pauses  fibres down 64 %  (running 65 % of the time)
+   11-05 15:20  pool yes  -2.6 [-5.8, -0.1]  chance -1.5..+1.6  25 pauses  fibres down 63 %  (running 72 % of the time)
+   11-05 15:49  pool yes  -6.4 [-13.2, -0.2]  chance -3.2..+3.7  12 pauses  fibres down 75 %  (running 33 % of the time)
+   11-06 13:17  pool yes  -0.0 [-2.3, +2.1]  chance -1.1..+1.1   9 pauses  fibres down 50 %  (running 98 % of the time)
+   11-06 15:29  pool no   +0.7 [-2.8, +3.8]  chance -1.3..+1.2   8 pauses  fibres down 50 %  (running 96 % of the time)
+   11-06 16:04  pool no   +1.3 [-1.5, +4.5]  chance -1.5..+1.5   4 pauses  fibres down 44 %  (running 94 % of the time)
+   11-09 15:06  pool yes  -4.2 [-6.7, -1.8]  chance -0.7..+0.7  52 pauses  fibres down 88 %  (running 90 % of the time)
+   11-11 14:52  pool -    -0.4 [-2.5, +2.1]  chance -0.8..+0.8  16 pauses  fibres down 45 %  (running 98 % of the time)
+   11-11 16:26  pool yes  -0.2 [-3.2, +3.1]  chance -1.1..+1.1  25 pauses  fibres down 57 %  (running 91 % of the time)
+   mean over 12 recordings (pool yes) -4.1 [-6.4, -2.1], down in 12
+
+control spots, shared fluctuation (still / moving in place / running): 10-23 15:38 - / - / -0.17;  11-05 14:23 0.20 / 0.26 / -0.14;  11-05 15:20 - / - / 0.38;  11-05 15:49 0.65 / - / 1.48

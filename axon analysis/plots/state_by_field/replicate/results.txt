@@ -1,0 +1,42 @@
+== RB22  (paw threshold 1.84)
+  10-23 13:14  pool yes   57 ROIs on 14 fibres  running  71 %  switches start/stop 14/13  windows running/not 56/11  
+  10-23 14:27  pool no    22 ROIs on 16 fibres  running  90 %  switches start/stop 3/2  windows running/not 39/0  
+  10-27 11:38  pool no    41 ROIs on 19 fibres  running  73 %  switches start/stop 16/15  windows running/not 77/1  
+  10-28 15:03  pool no    46 ROIs on 37 fibres  running  75 %  switches start/stop 10/8  windows running/not 31/0  
+  10-28 15:39  pool no    38 ROIs on 21 fibres  running  70 %  switches start/stop 33/32  windows running/not 46/4  
+  10-28 16:31  pool no    37 ROIs on 19 fibres  running  69 %  switches start/stop 8/9  windows running/not 25/3  
+  10-29 15:16: could not be analysed - KeyError: 'AnimalRB22_261029_1516 has no pad contrast in C:\\Users\\rbondarenko\\projects\\2P_Scripts\\axon analysis\\plots\\state_trends\\quiet_check\\survey.c
+== RB23  (paw threshold 4.96)
+  10-21 17:47  pool yes   81 ROIs on 24 fibres  running  78 %  switches start/stop 2/2  windows running/not 59/10  
+  10-22 19:08  pool no    64 ROIs on 12 fibres  running  98 %  switches start/stop 0/0  windows running/not 39/0  
+  10-23 16:42  pool no    92 ROIs on  7 fibres  running  87 %  switches start/stop 1/2  windows running/not 91/7  
+  10-27 13:06: could not be analysed - AssertionError: AnimalRB23_261027_1306: 117565 video frames, 117384 camera times
+  10-27 14:23  pool no    33 ROIs on 11 fibres  running  84 %  switches start/stop 2/4  windows running/not 46/3  
+  10-28 17:14  pool no    16 ROIs on 11 fibres  running  97 %  switches start/stop 0/0  windows running/not 106/0  
+  10-29 17:04  pool no    29 ROIs on  6 fibres  running  86 %  switches start/stop 3/1  windows running/not 66/1  
+  10-30 15:46  pool no    21 ROIs on 11 fibres  running  99 %  switches start/stop 0/0  windows running/not 188/0  
+  11-12 17:46: LEFT OUT - video and ball agree in only 1 % of frames
+
+SAME RECORDINGS WITH THE OTHER THRESHOLD (2.89, the RB24 value)
+  RB22 Step when it starts running          mean +3.15 over 5 recordings, above 0 in 4
+  RB22 Step when it stops                   mean -3.61 over 5 recordings, above 0 in 1
+  RB22 Up-and-down: running / not running   mean +1.10 over 2 recordings, above 1 in 2
+
+BY MOUSE (mean over recordings [95 %]; verdict by the reading rule of within.py)
+  RB22 pool=yes  Step when it starts running          +4.73 [+2.07, +7.83]  above 0 in 1 of 1 -> one recording
+  RB22 pool=yes  Step when it stops                   -6.49 [-9.95, -3.65]  above 0 in 0 of 1 -> one recording
+  RB22 pool=yes  Up-and-down: running / not running   +1.08 [+0.62, +1.77]  above 1 in 1 of 1 -> one recording
+  RB22 all       Step when it starts running          +3.03 [+0.27, +5.59]  above 0 in 4 of 5 -> up
+  RB22 all       Step when it stops                   -3.91 [-6.81, -0.68]  above 0 in 1 of 5 -> down
+  RB22 all       Up-and-down: running / not running   +1.08 [+0.62, +1.77]  above 1 in 1 of 1 -> one recording
+  RB22 surroundings at running start: +0.20
+  RB23 pool=yes  Up-and-down: running / not running   +0.41 [+0.28, +0.57]  above 1 in 0 of 1 -> one recording
+  RB23 all       Step when it stops                   -3.31 [-16.72, +4.56]  above 0 in 0 of 1 -> one recording
+  RB23 all       Up-and-down: running / not running   +0.41 [+0.28, +0.57]  above 1 in 0 of 1 -> one recording
+  RB24 pool=yes  Step when it starts running          +9.68 [+5.14, +15.31]  above 0 in 9 of 10 -> up
+  RB24 pool=yes  Step when it stops                   -7.21 [-10.81, -3.97]  above 0 in 0 of 10 -> down
+  RB24 pool=yes  Up-and-down: running / not running   +0.61 [+0.45, +0.82]  above 1 in 0 of 5 -> down
+  RB24 all       Step when it starts running          +10.58 [+6.19, +15.52]  above 0 in 11 of 12 -> up
+  RB24 all       Step when it stops                   -8.58 [-12.17, -5.10]  above 0 in 0 of 12 -> down
+  RB24 all       Up-and-down: running / not running   +0.61 [+0.45, +0.82]  above 1 in 0 of 5 -> down
+  RB24 surroundings at running start: +0.08

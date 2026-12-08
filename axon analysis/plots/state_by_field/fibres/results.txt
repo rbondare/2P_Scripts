@@ -1,0 +1,45 @@
+RECORDINGS
+  RB24 10-23 15:27  pool no   16 fibres  starts  4 stops  4  mean r +19.3  fibres with r > 0: 12  spread beyond chance p 0.000  corr(r, strength) +0.93
+  RB24 10-23 15:38  pool yes  10 fibres  starts 14 stops 11  mean r +13.1  fibres with r > 0:  9  spread beyond chance p 0.000  corr(r, strength) +0.95
+  RB24 10-27 14:56  pool yes  11 fibres  starts  8 stops  6  mean r +8.6  fibres with r > 0:  9  spread beyond chance p 0.000  corr(r, strength) +0.97
+  RB24 10-27 15:34  pool no   10 fibres  starts  8 stops  8  mean r +11.7  fibres with r > 0:  9  spread beyond chance p 0.000  corr(r, strength) +0.91
+  RB24 10-28 18:26  pool yes  12 fibres  starts  9 stops  9  mean r +20.6  fibres with r > 0: 11  spread beyond chance p 0.000  corr(r, strength) +1.00
+  RB24 10-29 17:52  pool yes   9 fibres  starts 19 stops 20  mean r +11.8  fibres with r > 0:  6  spread beyond chance p 0.000  corr(r, strength) +0.99
+  RB24 11-04 15:40  pool yes  18 fibres  starts  5 stops  6  mean r +2.6  fibres with r > 0: 13  spread beyond chance p 0.000  corr(r, strength) +0.74
+  RB24 11-05 14:23  pool yes  14 fibres  starts 37 stops 36  mean r +5.5  fibres with r > 0: 11  spread beyond chance p 0.000  corr(r, strength) +0.76
+  RB24 11-05 15:20  pool yes  19 fibres  starts 12 stops 13  mean r +5.4  fibres with r > 0: 16  spread beyond chance p 0.000  corr(r, strength) +0.87
+  RB24 11-05 15:49  pool yes  16 fibres  starts  5 stops  7  mean r +11.4  fibres with r > 0: 12  spread beyond chance p 0.000  corr(r, strength) +0.82
+  RB24 11-09 15:06  pool yes  17 fibres  starts  7 stops  4  mean r +5.2  fibres with r > 0: 14  spread beyond chance p 0.000  corr(r, strength) +0.95
+  RB24 11-11 16:26  pool yes  14 fibres  starts  4 stops  8  mean r +0.4  fibres with r > 0:  9  spread beyond chance p 0.000  corr(r, strength) +0.22
+  RB22 10-23 13:14  pool yes  14 fibres  starts 14 stops 13  mean r +5.6  fibres with r > 0: 13  spread beyond chance p 0.000  corr(r, strength) +0.96
+  RB22 10-27 11:38  pool no   19 fibres  starts 16 stops 15  mean r +4.6  fibres with r > 0: 14  spread beyond chance p 0.000  corr(r, strength) +0.91
+  RB22 10-28 15:03  pool no   37 fibres  starts 10 stops  8  mean r -1.6  fibres with r > 0: 15  spread beyond chance p 0.000  corr(r, strength) -0.98
+  RB22 10-28 15:39  pool no   21 fibres  starts 33 stops 32  mean r +3.8  fibres with r > 0: 15  spread beyond chance p 0.000  corr(r, strength) +0.92
+  RB22 10-28 16:31  pool no   19 fibres  starts  8 stops  9  mean r +5.0  fibres with r > 0: 13  spread beyond chance p 0.000  corr(r, strength) +0.95
+
+MATCHED PAIRS
+  RB24 11-05 14:23 / 11-05 15:20: 11 shared fibres   r correlates +0.84   left over +0.27   strength +0.74
+  RB24 11-05 14:23 / 11-05 15:49:  8 shared fibres   r correlates +0.96   left over +0.78   strength +0.87
+  RB24 11-05 14:23 / 11-04 15:40:  6 shared fibres   r correlates +0.93   left over +0.89   strength +0.74
+  RB24 11-05 15:20 / 11-05 15:49: 12 shared fibres   r correlates +0.70   left over +0.28   strength +0.42
+  RB24 11-05 15:20 / 11-04 15:40: 11 shared fibres   r correlates +0.63   left over -0.37   strength +0.54
+  RB24 11-05 15:49 / 11-04 15:40:  8 shared fibres   r correlates +0.79   left over +0.84   strength +0.83
+  RB24 10-27 14:56 / 10-27 15:34:  8 shared fibres   r correlates +0.92   left over +0.87   strength +0.88
+  RB22 10-23 13:14 / 10-27 11:38: 14 shared fibres   r correlates +0.72   left over +0.81   strength +0.90
+  RB22 10-23 13:14 / 10-28 15:39: 13 shared fibres   r correlates -0.02   left over +0.24   strength +0.46
+  RB22 10-27 11:38 / 10-28 15:39:  9 shared fibres   r correlates -0.22   left over +0.59   strength -0.24
+
+WITHIN RECORDINGS (17 recordings, 276 fibres)
+  response in odd against even switches          r +0.95  p 0.0002  above 0 in 17 of 17 recordings
+  response against strength                      r +0.61  p 0.0002  above 0 in 16 of 17 recordings
+  left over, odd against even                    r +0.80  p 0.0002  above 0 in 17 of 17 recordings
+  response against axon share of the ROI light   r +0.02  p 0.6897  above 0 in 12 of 17 recordings
+  spread of responses beyond chance (p < 0.05) in 17 of 17 recordings
+  fibres with a positive response: median 75 % per recording;  fibres at or below 0 in BOTH halves: 69 of 276
+
+BETWEEN RECORDINGS OF THE SAME FIELD (10 pairs)
+  response     r +0.59  p 0.0002  above 0 in 8 of 10 pairs  (100 fibre pairs)
+  left over    r +0.47  p 0.0002  above 0 in 9 of 10 pairs  (100 fibre pairs)
+  strength     r +0.60  p 0.0002  above 0 in 9 of 10 pairs  (100 fibre pairs)
+     same day        4 pairs: response r +0.84 (p 0.000), left over r +0.50 (p 0.003)
+     different days  6 pairs: response r +0.44 (p 0.001), left over r +0.46 (p 0.000)

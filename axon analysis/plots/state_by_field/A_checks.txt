@@ -1,0 +1,44 @@
+left out (plane drift / sudden darkening): 11-06 13:17 95-102 min; 11-04 15:40 10-15 min, 15-20 min, 20-25 min, 25-30 min, 30-35 min, 35-40 min, 40-47 min
+ALIGNMENT (same clock for imaging and behaviour)
+  11-05 14:23: mean trace vs old cache r 0.91 at lag +0.0 s;  moving share per window vs old face trace r 0.99
+  11-05 15:20: mean trace vs old cache r 0.91 at lag +0.0 s;  moving share per window vs old face trace r 0.99
+  11-05 15:49: mean trace vs old cache r 0.95 at lag +0.0 s;  moving share per window vs old face trace r 1.00
+  11-06 13:17: mean trace vs old cache r 0.87 at lag +0.0 s;  moving share per window vs old face trace r 0.99
+  11-04 15:40: mean trace vs old cache r 0.93 at lag +0.0 s;  moving share per window vs old face trace r 1.00
+  11-06 15:29: mean trace vs old cache r 0.63 at lag +0.0 s;  moving share per window vs old face trace r 0.98
+
+DARKENING: half the photons with the matching extra noise; the activity must change by less than 10 %
+  11-05 14:23: 5.315 -> 5.305 %  (ratio 0.998; frame noise / brightness 15.9 -> 22.4 %)
+  11-05 15:49: 7.827 -> 7.781 %  (ratio 0.994; frame noise / brightness 16.0 -> 23.5 %)
+  11-06 13:17: 2.690 -> 2.674 %  (ratio 0.994; frame noise / brightness 16.3 -> 23.2 %)
+
+CONTROL SPOTS (not axons): shared fluctuation must be at most 0.33 of the axons'
+  11-05 14:23: 12 spots -0.329 %, axons 5.315 %  (ratio -0.06)
+  11-05 15:20: 12 spots -0.817 %, axons 4.917 %  (ratio -0.17)
+  11-05 15:49: 9 spots 1.313 %, axons 7.827 %  (ratio 0.17)
+  11-06 13:17: no spots picked
+  11-04 15:40: no spots picked
+  11-06 15:29: no spots picked
+
+DATABASE slow_rise_pct (all accepted ROIs, 5-min windows) next to the new whole-recording value (shared axons, 20 s windows)
+  11-05 14:23: database 6.597   new 5.32
+  11-05 15:20: database 6.368   new 4.92
+  11-05 15:49: database 10.48   new 7.83
+  11-06 13:17: database 2.288   new 2.69
+  11-04 15:40: database 3.436   new 6.57
+  11-06 15:29: database 2.703   new 2.31
+
+ALL CHECKS PASSED
+
+RUNNING FROM THE BODY CAMERA (added after the face result): paw-strip motion against the ball in 11-05 14:23, 11-05 15:20, 11-05 15:49, 11-04 15:40
+  5016 running and 2192 not-running 1 s bins: AUC 0.978, balanced accuracy 0.95 at threshold 2.89 gray levels
+  11-05 14:23: running in 65 % of the time (video)
+  11-05 15:20: running in 72 % of the time (video)
+  11-05 15:49: running in 34 % of the time (video)
+  11-06 13:17: running in 98 % of the time (video)
+  11-04 15:40: running in 65 % of the time (video)
+  11-06 15:29: running in 96 % of the time (video)
+  11-05: running / not running windows: 0.52 [0.40, 0.71]  (104 and 52 windows)
+  other day / reference day, running windows only: 0.68 [0.35, 0.90]  (338 and 104 windows)
+  other day / reference day, all face-moving windows: 0.58 [0.30, 0.78]  (338 and 127 windows)
+  control spots by running state: 11-05 14:23 norun -0.52 %;  11-05 14:23 partly -0.22 %;  11-05 14:23 run -0.36 %;  11-05 15:20 partly -1.14 %;  11-05 15:20 run -0.38 %;  11-05 15:49 norun 0.67 %;  11-05 15:49 partly 1.85 %;  11-05 15:49 run 1.48 %
