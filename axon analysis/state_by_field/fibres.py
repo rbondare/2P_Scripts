@@ -192,7 +192,7 @@ MC = {'RB24': '#2f6f9f', 'RB22': '#2a8a5f'}
 
 def figure(recs, pairs, S, path):
     fig = plt.figure(figsize=(17, 10.6))
-    gs = fig.add_gridspec(2, 3, width_ratios=[1.15, 1.0, 1.0], left=0.045, right=0.985, top=0.84, bottom=0.07, hspace=0.5, wspace=0.24)
+    gs = fig.add_gridspec(2, 3, width_ratios=[1.15, 1.0, 1.0], left=0.045, right=0.975, top=0.825, bottom=0.07, hspace=0.5, wspace=0.24)
 
     def head(ax, title, sub_):
         ax.set_title(title, fontsize=11, fontweight='bold', loc='left', pad=21)
@@ -228,10 +228,10 @@ def figure(recs, pairs, S, path):
     head(ax, 'Beyond strength, something repeats' if sig(S['left']) else 'Beyond strength, nothing repeats', sub(S['left'], 'recordings'))
     if 'cross' in S:
         ax = fig.add_subplot(gs[1, 2]); scatter(ax, S['cross'], 'response, one recording', 'response, another of the same field', 'pair')
-        head(ax, 'Same fibres follow most again' if sig(S['cross']) else 'Not clearly the same fibres next time', sub(S['cross'], 'pairs') + '   left over: r = %+.2f, p = %.3f' % (S['cross_left']['r'], S['cross_left']['p']))
+        head(ax, 'Same fibres follow most again' if sig(S['cross']) else 'Not clearly the same fibres next time', sub(S['cross'], 'pairs') + '   (left over %+.2f)' % S['cross_left']['r'])
     fig.suptitle('Do all axons follow running equally?', fontsize=14, fontweight='bold', color=INK, x=0.012, ha='left', y=0.965)
-    fig.text(0.012, 0.912, 'One dot per fibre, values standardised inside each recording (blue = RB24, green = RB22).  "Strength" is measured away from every start and stop; "left over" is the response that strength does not predict.',
-             fontsize=9.5, color=INK2)
+    fig.text(0.012, 0.912, 'One dot per fibre, values standardised inside each recording (blue = RB24, green = RB22).  "Strength" is measured away from every start and stop; "left over" is the response that strength does not predict.\n'
+             'Repeating is not proof of biology, because movement of the brain repeats too: the fibres that go down cannot be told apart from that (fibre_checks.png).', fontsize=9.5, color=INK2, va='top')
     fig.savefig(path, dpi=110); plt.close(fig); print('written', path)
 
 

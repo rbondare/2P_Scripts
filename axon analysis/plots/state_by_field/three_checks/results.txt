@@ -1,0 +1,44 @@
+  RB24 10-23 14:53 pool yes | 1: signal 0.93 chance 0.19 ok   | 2: not running  44 %  pupil  18.4 %  face 0.59 -> varied | 3: r +0.74 (lag +0) | follows
+  RB24 10-23 15:27 pool no  | 1: signal 0.73 chance 0.26 FAIL | 2: not running  49 %  pupil  31.0 %  face 0.70 -> varied | 3: r +0.78 (lag +0) | can't tell: signal or length
+  RB24 10-23 15:38 pool yes | 1: signal 0.93 chance 0.08 ok   | 2: not running  23 %  pupil  26.2 %  face 0.39 -> varied | 3: r +0.62 (lag +0) | follows
+  RB24 10-27 14:56 pool yes | 1: signal 0.89 chance 0.14 ok   | 2: not running  35 %  pupil  19.7 %  face 0.62 -> varied | 3: r +0.72 (lag +0) | follows
+  RB24 10-27 15:34 pool no  | 1: signal 0.92 chance 0.09 ok   | 2: not running  12 %  pupil  24.3 %  face 0.34 -> varied | 3: r +0.51 (lag +0) | follows
+  RB24 10-28 18:26 pool yes | 1: signal 0.97 chance 0.24 ok   | 2: not running  50 %  pupil  39.5 %  face 0.79 -> varied | 3: r +0.81 (lag +0) | follows
+  RB24 10-29 17:52 pool yes | 1: signal 0.92 chance 0.13 ok   | 2: not running  54 %  pupil  35.4 %  face 0.70 -> varied | 3: r +0.71 (lag +0) | follows
+  RB24 11-04 15:40 pool yes | 1: signal 0.83 chance 0.13 ok   | 2: not running  36 %  pupil  17.0 %  face 0.48 -> varied | 3: r +0.48 (lag +0) | follows
+  RB24 11-05 14:23 pool yes | 1: signal 0.88 chance 0.11 ok   | 2: not running  35 %  pupil  18.6 %  face 0.43 -> varied | 3: r +0.51 (lag +0) | follows
+  RB24 11-05 15:20 pool yes | 1: signal 0.84 chance 0.19 ok   | 2: not running  28 %  pupil   8.9 %  face 0.45 -> varied | 3: r +0.61 (lag +0) | follows
+  RB24 11-05 15:49 pool yes | 1: signal 0.88 chance 0.20 ok   | 2: not running  67 %  pupil  27.1 %  face 0.55 -> varied | 3: r +0.81 (lag +0) | follows
+  RB24 11-06 13:17 pool yes | 1: signal 0.28 chance 0.08 FAIL | 2: not running   2 %  pupil   9.2 %  face 0.12 -> little | 3: r +0.04 (lag -1) | can't tell: signal or length
+  RB24 11-06 15:29 pool no  | 1: signal 0.24 chance 0.17 FAIL | 2: not running   4 %  pupil  11.3 %  face 0.16 -> little | 3: r +0.02 (lag -2) | can't tell: signal or length
+  RB24 11-06 15:55 pool yes | 1: signal 0.00 chance 0.54 FAIL | 2: not running  11 %  pupil  42.2 %  face 0.20 -> little | 3: r -0.13 (lag -2) | can't tell: signal or length
+  RB24 11-06 16:04 pool no  | 1: signal 0.19 chance 0.15 FAIL | 2: not running   6 %  pupil   8.8 %  face 0.20 -> little | 3: r -0.05 (lag +2) | can't tell: signal or length
+  RB24 11-09 15:06 pool yes | 1: signal 0.77 chance 0.08 ok   | 2: not running  10 %  pupil  14.4 %  face 0.20 -> little | 3: r +0.43 (lag +0) | follows
+  RB24 11-11 14:52 pool -   | 1: signal 0.54 chance 0.07 ok   | 2: not running   2 %  pupil   5.9 %  face 0.11 -> little | 3: r +0.15 (lag +1) | follows weakly
+  RB24 11-11 16:26 pool yes | 1: signal 0.73 chance 0.15 ok   | 2: not running   9 %  pupil  12.9 %  face 0.21 -> varied | 3: r -0.03 (lag +3) | does not follow
+  RB22 10-23 13:14 pool yes | 1: signal 0.92 chance 0.15 ok   | 2: not running  28 %  pupil  48.2 %  face 0.49 -> varied | 3: r +0.47 (lag +0) | follows
+  RB22 10-23 14:27 pool no  | 1: signal 0.87 chance 0.21 ok   | 2: not running  11 %  pupil  11.6 %  face 0.35 -> little | 3: r +0.21 (lag +0) | follows weakly
+  RB22 10-27 11:38 pool no  | 1: signal 0.90 chance 0.10 ok   | 2: not running  27 %  pupil  32.6 %  face 0.39 -> varied | 3: r +0.61 (lag +0) | follows
+  RB22 10-28 15:03 pool no  | 1: signal 0.79 chance 0.14 ok   | 2: not running  24 %  pupil  21.1 %  face 0.44 -> varied | 3: r -0.47 (lag +0) | does not follow
+  RB22 10-28 15:39 pool no  | 1: signal 0.83 chance 0.13 ok   | 2: not running  30 %  pupil  35.6 %  face 0.67 -> varied | 3: r +0.66 (lag +0) | follows
+  RB22 10-28 16:31 pool no  | 1: signal 0.79 chance 0.18 ok   | 2: not running  31 %  pupil  38.9 %  face 0.60 -> varied | 3: r +0.62 (lag +0) | follows
+
+FACTS AGAINST THE LINK (RB24, rank correlation; also its correlation with date)
+  face variability               r +0.86  p 0.001  with date -0.55  (n 13)
+  time running                   r -0.84  p 0.000  with date +0.43  (n 13)
+  pupil variability              r +0.75  p 0.005  with date -0.60  (n 13)
+  recording length               r -0.66  p 0.014  with date +0.44  (n 13)
+  imaging depth setting          r -0.66  p 0.020  with date +0.80  (n 13)
+  date (days since 10-17)        r -0.63  p 0.023  with date +1.00  (n 13)
+  number of ROIs                 r -0.57  p 0.042  with date +0.75  (n 13)
+  rewards in this recording      r -0.45  p 0.134  with date +0.53  (n 13)
+  frame noise (% of brightness)  r -0.42  p 0.147  with date +0.94  (n 13)
+  licks per minute               r -0.36  p 0.218  with date +0.51  (n 13)
+  brain movement (px)            r -0.32  p 0.286  with date +0.70  (n 13)
+  time of day                    r +0.25  p 0.415  with date -0.06  (n 13)
+  photons per axon pixel         r +0.02  p 0.966  with date -0.01  (n 13)
+  rewards earlier that day       r -0.01  p 0.991  with date +0.49  (n 13)
+
+LOOMING DISC as an outside push (running, held trials): response against random running moments of the same recordings
+  11-06            12 trials: +2.57 %   random moments -0.08 % (95 % range -0.97 to +0.84)   p 0.0001   fibres of 11-06 15:55, 11-06 16:04
+  other RB24 days  20 trials: +3.06 %   random moments -0.45 % (95 % range -2.41 to +1.56)   p 0.0006   fibres of 10-23 15:38, 10-27 15:34, 11-05 15:49

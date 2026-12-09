@@ -1,0 +1,138 @@
+
+==============================================================================================================
+top8_free  (PRIMARY: best 8 fibres, stimulus-free time, all no-spout recordings)
+==============================================================================================================
+
+[same day] 2026-11-04   spout: 261104_1540 | no spout: 261104_1651
+   windows 21 / 16, activity 3.72 vs 5.54 %   leave-one-recording-out raw ratio nan - nan
+   raw ratio 1.49 [0.62, 3.00]: no difference shown; matched states: not testable (support 0 %); regression: not testable (support 0 %)
+
+[same day] 2026-11-05   spout: 261105_1423 261105_1520 | no spout: 261105_1549
+   windows 218 / 76, activity 4.53 vs 4.85 %   leave-one-recording-out raw ratio 0.99 - 1.18
+   raw ratio 1.07 [0.61, 1.60]: no difference shown; matched states 1.18 [0.63, 2.22], support 100 %: no difference after adjustment; regression 1.30 [0.63, 2.76], support 54 %: no difference after adjustment
+
+[same day] 2026-11-06   spout: 261106_1317 | no spout: 261106_1529 261106_1604
+   windows 380 / 74, activity 1.45 vs 1.06 %   leave-one-recording-out raw ratio 0.62 - 0.82
+   raw ratio 0.73 [0.20, 2.71]: no difference shown; matched states 0.74 [0.19, 2.64], support 100 %: no difference after adjustment; regression: not testable (support 3 %)
+
+[regime] early   spout: 261030_1744 261104_1540 261105_1423 261105_1520 | no spout: 261104_1651 261105_1549
+   windows 284 / 92, activity 4.02 vs 5.21 %   leave-one-recording-out raw ratio 1.21 - 1.42
+   raw ratio 1.30 [0.79, 1.94]: no difference shown; matched states 1.46 [0.79, 3.26], support 100 %: no difference after adjustment; regression: not testable (support 29 %)
+
+[regime] late   spout: 261106_1317 261109_1506 261111_1452 261111_1626 | no spout: 261106_1529 261106_1604 261112_1408 261123_1410
+   windows 1294 / 170, activity 1.95 vs 2.29 %   leave-one-recording-out raw ratio 0.52 - 1.33
+   raw ratio 1.18 [0.76, 1.82]: no difference shown; raw ratio on the recordings with behaviour (261106_1317 261109_1506 261111_1452 261111_1626 261106_1529 261106_1604 261123_1410): 1.33 [0.86, 2.05]; matched states 1.20 [0.75, 1.87], support 99 %: no difference after adjustment; regression 1.47 [0.25, 2.61], support 64 %: no difference after adjustment
+
+[passive square only] early   spout: 261030_1744 261104_1540 261105_1423 261105_1520 | no spout: 261104_1651
+   windows 284 / 16, activity 4.02 vs 5.54 %   leave-one-recording-out raw ratio 1.29 - 1.51
+   raw ratio 1.38 [0.62, 2.16]: no difference shown; matched states 1.71 [0.67, 4.56], support 100 %: no difference after adjustment; regression: not testable (support 0 %)
+
+[passive square only] late   spout: 261106_1317 261109_1506 261111_1452 261111_1626 | no spout: 261106_1529 261112_1408
+   windows 1294 / 60, activity 1.95 vs 0.91 %   leave-one-recording-out raw ratio 0.43 - 0.51
+   raw ratio 0.47 [0.13, 0.97]: different; raw ratio on the recordings with behaviour (261106_1317 261109_1506 261111_1452 261111_1626 261106_1529): 0.46 [0.13, 1.25]; matched states 0.57 [0.15, 1.56], support 100 %: no difference after adjustment; regression 0.42 [0.12, 1.35], support 100 %: no difference after adjustment
+
+recordings with >= 10 windows: 14
+  RB24_261030_1744   task     early    45 windows   4 fibres  behaviour yes
+  RB24_261104_1540   task     early    21 windows  18 fibres  behaviour yes
+  RB24_261104_1651   passive  early    16 windows  15 fibres  behaviour yes
+  RB24_261105_1423   task     early   154 windows  14 fibres  behaviour yes
+  RB24_261105_1520   task     early    64 windows  19 fibres  behaviour yes
+  RB24_261105_1549   visual   early    76 windows  16 fibres  behaviour yes
+  RB24_261106_1317   task     late    380 windows  28 fibres  behaviour yes
+  RB24_261106_1529   passive  late     19 windows  36 fibres  behaviour yes
+  RB24_261106_1604   visual   late     55 windows  57 fibres  behaviour yes
+  RB24_261109_1506   task     late    337 windows  17 fibres  behaviour yes
+  RB24_261111_1452   task     late    375 windows  20 fibres  behaviour yes
+  RB24_261111_1626   task     late    202 windows  14 fibres  behaviour yes
+  RB24_261112_1408   passive  late     41 windows  37 fibres  behaviour NO
+  RB24_261123_1410   visual   late     55 windows  12 fibres  behaviour yes
+
+==============================================================================================================
+all_free  (every fibre, stimulus-free time)
+==============================================================================================================
+
+[same day] 2026-11-04   spout: 261104_1540 | no spout: 261104_1651
+   windows 21 / 16, activity 1.98 vs 3.27 %   leave-one-recording-out raw ratio nan - nan
+   raw ratio 1.65 [0.65, 4.52]: no difference shown; matched states: not testable (support 0 %); regression: not testable (support 0 %)
+
+[same day] 2026-11-05   spout: 261105_1423 261105_1520 | no spout: 261105_1549
+   windows 218 / 76, activity 2.83 vs 3.03 %   leave-one-recording-out raw ratio 0.89 - 1.43
+   raw ratio 1.07 [0.49, 1.77]: no difference shown; matched states 1.18 [0.52, 2.23], support 100 %: no difference after adjustment; regression 1.17 [0.45, 2.55], support 54 %: no difference after adjustment
+
+[same day] 2026-11-06   spout: 261106_1317 | no spout: 261106_1529 261106_1604
+   windows 380 / 74, activity 0.53 vs 0.40 %   leave-one-recording-out raw ratio 0.53 - 0.92
+   raw ratio 0.75 [0.21, 2.76]: no difference shown; matched states 0.76 [0.20, 2.71], support 100 %: no difference after adjustment; regression: not testable (support 3 %)
+
+[regime] early   spout: 261030_1744 261104_1540 261105_1423 261105_1520 | no spout: 261104_1651 261105_1549
+   windows 284 / 92, activity 2.72 vs 3.15 %   leave-one-recording-out raw ratio 1.08 - 1.28
+   raw ratio 1.16 [0.63, 2.08]: no difference shown; matched states 1.30 [0.66, 3.07], support 100 %: no difference after adjustment; regression: not testable (support 29 %)
+
+[regime] late   spout: 261106_1317 261109_1506 261111_1452 261111_1626 | no spout: 261106_1529 261106_1604 261112_1408 261123_1410
+   windows 1294 / 170, activity 1.12 vs 1.73 %   leave-one-recording-out raw ratio 0.44 - 1.86
+   raw ratio 1.55 [0.99, 2.61]: no difference shown; raw ratio on the recordings with behaviour (261106_1317 261109_1506 261111_1452 261111_1626 261106_1529 261106_1604 261123_1410): 1.76 [1.10, 2.96]; matched states 1.62 [1.04, 2.70], support 99 %: behaviour does NOT explain it; regression 2.09 [0.28, 4.18], support 64 %: behaviour explains it
+
+[passive square only] early   spout: 261030_1744 261104_1540 261105_1423 261105_1520 | no spout: 261104_1651
+   windows 284 / 16, activity 2.72 vs 3.27 %   leave-one-recording-out raw ratio 1.12 - 1.33
+   raw ratio 1.20 [0.52, 2.26]: no difference shown; matched states 1.45 [0.57, 4.05], support 100 %: no difference after adjustment; regression: not testable (support 0 %)
+
+[passive square only] late   spout: 261106_1317 261109_1506 261111_1452 261111_1626 | no spout: 261106_1529 261112_1408
+   windows 1294 / 60, activity 1.12 vs 0.49 %   leave-one-recording-out raw ratio 0.25 - 0.57
+   raw ratio 0.44 [0.12, 0.91]: different; raw ratio on the recordings with behaviour (261106_1317 261109_1506 261111_1452 261111_1626 261106_1529): 0.25 [0.11, 1.10]; matched states 0.31 [0.13, 1.40], support 100 %: no difference after adjustment; regression 0.40 [nan, nan], support 100 %: opposite side after adjustment
+
+==============================================================================================================
+top8_alltime  (best 8 fibres, all usable time incl. squares / rewards / licks (task + passive square only))
+==============================================================================================================
+
+[same day] 2026-11-04   spout: 261104_1540 | no spout: 261104_1651
+   windows 60 / 85, activity 3.66 vs 5.40 %   leave-one-recording-out raw ratio nan - nan
+   raw ratio 1.47 [0.84, 2.78]: no difference shown; matched states: not testable (support 46 %); regression: not testable (support 13 %)
+
+[same day] 2026-11-06   spout: 261106_1317 | no spout: 261106_1529
+   windows 568 / 126, activity 1.46 vs 1.06 %   leave-one-recording-out raw ratio nan - nan
+   raw ratio 0.73 [0.22, 2.51]: no difference shown; matched states 0.68 [0.20, 2.34], support 99 %: no difference after adjustment; regression 0.58 [0.15, 2.08], support 84 %: no difference after adjustment
+
+[regime] early   spout: 261030_1744 261104_1540 261105_1423 261105_1520 | no spout: 261104_1651
+   windows 663 / 85, activity 4.02 vs 5.40 %   leave-one-recording-out raw ratio 1.26 - 1.44
+   raw ratio 1.34 [0.80, 2.05]: no difference shown; matched states 1.38 [0.81, 2.18], support 100 %: no difference after adjustment; regression: not testable (support 42 %)
+
+[regime] late   spout: 261106_1317 261109_1506 261111_1452 261111_1626 | no spout: 261106_1529 261112_1408
+   windows 1876 / 264, activity 2.01 vs 1.02 %   leave-one-recording-out raw ratio 0.47 - 0.55
+   raw ratio 0.51 [0.22, 0.85]: different; raw ratio on the recordings with behaviour (261106_1317 261109_1506 261111_1452 261111_1626 261106_1529): 0.53 [0.17, 1.05]; matched states 0.56 [0.17, 1.13], support 99 %: no difference after adjustment; regression 0.55 [0.16, 1.18], support 98 %: no difference after adjustment
+
+[passive square only] early   spout: 261030_1744 261104_1540 261105_1423 261105_1520 | no spout: 261104_1651
+   windows 663 / 85, activity 4.02 vs 5.40 %   leave-one-recording-out raw ratio 1.26 - 1.44
+   raw ratio 1.34 [0.80, 2.05]: no difference shown; matched states 1.38 [0.81, 2.18], support 100 %: no difference after adjustment; regression: not testable (support 42 %)
+
+[passive square only] late   spout: 261106_1317 261109_1506 261111_1452 261111_1626 | no spout: 261106_1529 261112_1408
+   windows 1876 / 264, activity 2.01 vs 1.02 %   leave-one-recording-out raw ratio 0.47 - 0.55
+   raw ratio 0.51 [0.22, 0.85]: different; raw ratio on the recordings with behaviour (261106_1317 261109_1506 261111_1452 261111_1626 261106_1529): 0.53 [0.17, 1.05]; matched states 0.56 [0.17, 1.13], support 99 %: no difference after adjustment; regression 0.55 [0.16, 1.18], support 98 %: no difference after adjustment
+
+==============================================================================================================
+all_alltime  (every fibre, all usable time (task + passive square only))
+==============================================================================================================
+
+[same day] 2026-11-04   spout: 261104_1540 | no spout: 261104_1651
+   windows 60 / 85, activity 2.05 vs 3.05 %   leave-one-recording-out raw ratio nan - nan
+   raw ratio 1.49 [0.62, 3.57]: no difference shown; matched states: not testable (support 46 %); regression: not testable (support 13 %)
+
+[same day] 2026-11-06   spout: 261106_1317 | no spout: 261106_1529
+   windows 568 / 126, activity 0.55 vs 0.59 %   leave-one-recording-out raw ratio nan - nan
+   raw ratio 1.07 [0.27, 2.90]: no difference shown; matched states 1.05 [0.25, 2.95], support 99 %: no difference after adjustment; regression 1.02 [0.24, 3.05], support 84 %: no difference after adjustment
+
+[regime] early   spout: 261030_1744 261104_1540 261105_1423 261105_1520 | no spout: 261104_1651
+   windows 663 / 85, activity 2.73 vs 3.05 %   leave-one-recording-out raw ratio 1.04 - 1.21
+   raw ratio 1.12 [0.45, 2.30]: no difference shown; matched states 1.17 [0.47, 2.34], support 100 %: no difference after adjustment; regression: not testable (support 42 %)
+
+[regime] late   spout: 261106_1317 261109_1506 261111_1452 261111_1626 | no spout: 261106_1529 261112_1408
+   windows 1876 / 264, activity 1.15 vs 0.59 %   leave-one-recording-out raw ratio 0.46 - 0.61
+   raw ratio 0.52 [0.21, 0.96]: different; raw ratio on the recordings with behaviour (261106_1317 261109_1506 261111_1452 261111_1626 261106_1529): 0.52 [0.15, 1.13]; matched states 0.56 [0.15, 1.23], support 99 %: no difference after adjustment; regression 0.71 [0.19, 1.91], support 98 %: no difference after adjustment
+
+[passive square only] early   spout: 261030_1744 261104_1540 261105_1423 261105_1520 | no spout: 261104_1651
+   windows 663 / 85, activity 2.73 vs 3.05 %   leave-one-recording-out raw ratio 1.04 - 1.21
+   raw ratio 1.12 [0.45, 2.30]: no difference shown; matched states 1.17 [0.47, 2.34], support 100 %: no difference after adjustment; regression: not testable (support 42 %)
+
+[passive square only] late   spout: 261106_1317 261109_1506 261111_1452 261111_1626 | no spout: 261106_1529 261112_1408
+   windows 1876 / 264, activity 1.15 vs 0.59 %   leave-one-recording-out raw ratio 0.46 - 0.61
+   raw ratio 0.52 [0.21, 0.96]: different; raw ratio on the recordings with behaviour (261106_1317 261109_1506 261111_1452 261111_1626 261106_1529): 0.52 [0.15, 1.13]; matched states 0.56 [0.15, 1.23], support 99 %: no difference after adjustment; regression 0.71 [0.19, 1.91], support 98 %: no difference after adjustment
+
+written C:\Users\rbondarenko\projects\2P_Scripts\axon analysis\spout_vs_passive\results\contrasts.csv

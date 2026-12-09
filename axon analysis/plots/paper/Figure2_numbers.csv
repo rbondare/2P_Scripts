@@ -1,0 +1,155 @@
+mouse,recording,behaviour,usable_s,peak_r,lag_s_behaviour_after_axons,p_shift,chance_95
+RB24,RB24 10-21 16:30,pad,497,0.893,-0.2,0.0010,0.509
+RB24,RB24 10-21 16:30,whisk,497,0.802,-0.2,0.0010,0.478
+RB24,RB24 10-21 16:30,pupil,501,0.818,1.2,0.0010,0.530
+RB24,RB24 10-21 16:30,run,497,0.799,0.2,0.0010,0.497
+RB24,RB24 10-21 16:30,surroundings vs pad,,0.638
+RB24,RB24 10-21 16:30,surroundings vs whisk,,0.580
+RB24,RB24 10-21 16:30,surroundings vs pupil,,0.581
+RB24,RB24 10-21 16:30,surroundings vs run,,0.637
+RB24,RB24 10-21 16:30,control spots vs pad,,0.163
+RB24,RB24 10-21 16:30,control spots vs whisk,,0.124
+RB24,RB24 10-21 16:30,control spots vs pupil,,0.046
+RB24,RB24 10-21 16:30,control spots vs run,,0.079
+RB24,RB24 10-23 14:53,pad,314,0.581,0.0,0.0010,0.199
+RB24,RB24 10-23 14:53,whisk,314,0.356,0.0,0.0010,0.280
+RB24,RB24 10-23 14:53,pupil,311,0.615,1.0,0.0010,0.250
+RB24,RB24 10-23 14:53,run,314,0.663,0.0,0.0010,0.165
+RB24,RB24 10-23 14:53,surroundings vs pad,,0.157
+RB24,RB24 10-23 14:53,surroundings vs whisk,,0.054
+RB24,RB24 10-23 14:53,surroundings vs pupil,,0.212
+RB24,RB24 10-23 14:53,surroundings vs run,,0.301
+RB24,RB24 10-23 15:38,pad,1015,0.529,-0.2,0.0010,0.226
+RB24,RB24 10-23 15:38,whisk,1015,0.516,0.0,0.0010,0.234
+RB24,RB24 10-23 15:38,pupil,1007,0.509,1.0,0.0010,0.255
+RB24,RB24 10-23 15:38,run,1015,0.553,0.0,0.0010,0.249
+RB24,RB24 10-23 15:38,surroundings vs pad,,0.187
+RB24,RB24 10-23 15:38,surroundings vs whisk,,0.173
+RB24,RB24 10-23 15:38,surroundings vs pupil,,0.434
+RB24,RB24 10-23 15:38,surroundings vs run,,0.234
+RB24,RB24 10-23 15:38,control spots vs pad,,0.180
+RB24,RB24 10-23 15:38,control spots vs whisk,,0.126
+RB24,RB24 10-23 15:38,control spots vs pupil,,0.459
+RB24,RB24 10-23 15:38,control spots vs run,,0.260
+RB24,RB24 10-27 14:56,pad,645,0.713,-0.2,0.0010,0.210
+RB24,RB24 10-27 14:56,whisk,645,0.706,-0.2,0.0010,0.192
+RB24,RB24 10-27 14:56,pupil,682,0.719,0.8,0.0010,0.185
+RB24,RB24 10-27 14:56,run,645,0.606,0.2,0.0010,0.215
+RB24,RB24 10-27 14:56,surroundings vs pad,,0.525
+RB24,RB24 10-27 14:56,surroundings vs whisk,,0.567
+RB24,RB24 10-27 14:56,surroundings vs pupil,,0.562
+RB24,RB24 10-27 14:56,surroundings vs run,,0.584
+RB24,RB24 10-28 18:26,pad,908,0.804,-0.4,0.0010,0.225
+RB24,RB24 10-28 18:26,whisk,908,0.857,-0.4,0.0010,0.248
+RB24,RB24 10-28 18:26,pupil,952,0.737,1.0,0.0010,0.212
+RB24,RB24 10-28 18:26,run,908,0.764,-0.6,0.0010,0.279
+RB24,RB24 10-28 18:26,surroundings vs pad,,0.341
+RB24,RB24 10-28 18:26,surroundings vs whisk,,0.357
+RB24,RB24 10-28 18:26,surroundings vs pupil,,0.441
+RB24,RB24 10-28 18:26,surroundings vs run,,0.350
+RB24,RB24 10-29 17:52,pad,1673,0.733,-0.6,0.0010,0.165
+RB24,RB24 10-29 17:52,whisk,1673,0.761,-0.6,0.0010,0.157
+RB24,RB24 10-29 17:52,pupil,1757,0.634,0.6,0.0010,0.176
+RB24,RB24 10-29 17:52,run,1673,0.685,-0.8,0.0010,0.156
+RB24,RB24 10-29 17:52,surroundings vs pad,,0.222
+RB24,RB24 10-29 17:52,surroundings vs whisk,,0.170
+RB24,RB24 10-29 17:52,surroundings vs pupil,,0.132
+RB24,RB24 10-29 17:52,surroundings vs run,,0.229
+RB24,RB24 10-30 17:44,pad,940,0.633,-0.2,0.0010,0.194
+RB24,RB24 10-30 17:44,whisk,940,0.772,-0.4,0.0010,0.243
+RB24,RB24 10-30 17:44,pupil,940,0.628,0.6,0.0010,0.276
+RB24,RB24 10-30 17:44,run,940,0.719,-0.4,0.0010,0.240
+RB24,RB24 10-30 17:44,surroundings vs pad,,-0.004
+RB24,RB24 10-30 17:44,surroundings vs whisk,,0.066
+RB24,RB24 10-30 17:44,surroundings vs pupil,,0.085
+RB24,RB24 10-30 17:44,surroundings vs run,,0.046
+RB24,RB24 11-04 15:40,pad,390,0.314,-0.2,0.0220,0.293
+RB24,RB24 11-04 15:40,whisk,390,0.351,-0.4,0.1039,0.380
+RB24,RB24 11-04 15:40,pupil,389,0.645,0.6,0.0010,0.370
+RB24,RB24 11-04 15:40,run,390,0.313,-0.6,0.1139,0.352
+RB24,RB24 11-04 15:40,surroundings vs pad,,0.099
+RB24,RB24 11-04 15:40,surroundings vs whisk,,0.099
+RB24,RB24 11-04 15:40,surroundings vs pupil,,0.004
+RB24,RB24 11-04 15:40,surroundings vs run,,0.078
+RB24,RB24 11-05 14:23,pad,2284,0.389,-0.4,0.0010,0.100
+RB24,RB24 11-05 14:23,whisk,2284,0.381,-0.4,0.0010,0.103
+RB24,RB24 11-05 14:23,pupil,2275,0.526,0.6,0.0010,0.164
+RB24,RB24 11-05 14:23,run,2284,0.389,-0.6,0.0010,0.109
+RB24,RB24 11-05 14:23,surroundings vs pad,,0.104
+RB24,RB24 11-05 14:23,surroundings vs whisk,,0.122
+RB24,RB24 11-05 14:23,surroundings vs pupil,,0.142
+RB24,RB24 11-05 14:23,surroundings vs run,,0.072
+RB24,RB24 11-05 14:23,control spots vs pad,,-0.045
+RB24,RB24 11-05 14:23,control spots vs whisk,,-0.074
+RB24,RB24 11-05 14:23,control spots vs pupil,,0.115
+RB24,RB24 11-05 14:23,control spots vs run,,0.002
+RB24,RB24 11-05 15:20,pad,969,0.485,-0.2,0.0010,0.141
+RB24,RB24 11-05 15:20,whisk,969,0.468,0.0,0.0010,0.179
+RB24,RB24 11-05 15:20,pupil,969,0.542,0.6,0.0010,0.205
+RB24,RB24 11-05 15:20,run,969,0.443,0.2,0.0010,0.164
+RB24,RB24 11-05 15:20,surroundings vs pad,,0.079
+RB24,RB24 11-05 15:20,surroundings vs whisk,,0.080
+RB24,RB24 11-05 15:20,surroundings vs pupil,,0.030
+RB24,RB24 11-05 15:20,surroundings vs run,,0.061
+RB24,RB24 11-05 15:20,control spots vs pad,,0.217
+RB24,RB24 11-05 15:20,control spots vs whisk,,0.231
+RB24,RB24 11-05 15:20,control spots vs pupil,,0.271
+RB24,RB24 11-05 15:20,control spots vs run,,0.196
+RB24,RB24 11-05 15:49,pad,750,0.533,-0.2,0.0010,0.213
+RB24,RB24 11-05 15:49,whisk,750,0.586,-0.2,0.0010,0.244
+RB24,RB24 11-05 15:49,pupil,750,0.722,0.8,0.0010,0.199
+RB24,RB24 11-05 15:49,run,750,0.499,0.0,0.0010,0.237
+RB24,RB24 11-05 15:49,surroundings vs pad,,0.241
+RB24,RB24 11-05 15:49,surroundings vs whisk,,0.340
+RB24,RB24 11-05 15:49,surroundings vs pupil,,0.182
+RB24,RB24 11-05 15:49,surroundings vs run,,0.379
+RB24,RB24 11-05 15:49,control spots vs pad,,-0.059
+RB24,RB24 11-05 15:49,control spots vs whisk,,-0.195
+RB24,RB24 11-05 15:49,control spots vs pupil,,-0.088
+RB24,RB24 11-05 15:49,control spots vs run,,-0.280
+RB24,RB24 11-06 13:17,pad,4642,0.040,-1.4,0.2757,0.074
+RB24,RB24 11-06 13:17,whisk,4642,0.036,0.6,0.3626,0.080
+RB24,RB24 11-06 13:17,pupil,4642,0.106,0.0,0.0899,0.125
+RB24,RB24 11-06 13:17,run,4642,0.053,0.4,0.1848,0.076
+RB24,RB24 11-06 13:17,surroundings vs pad,,-0.018
+RB24,RB24 11-06 13:17,surroundings vs whisk,,0.006
+RB24,RB24 11-06 13:17,surroundings vs pupil,,-0.038
+RB24,RB24 11-06 13:17,surroundings vs run,,0.015
+RB24,RB24 11-09 15:06,pad,4365,0.254,0.2,0.0010,0.077
+RB24,RB24 11-09 15:06,whisk,4365,0.372,0.0,0.0010,0.079
+RB24,RB24 11-09 15:06,pupil,4358,0.468,0.8,0.0010,0.106
+RB24,RB24 11-09 15:06,run,4365,0.515,0.2,0.0010,0.097
+RB24,RB24 11-09 15:06,surroundings vs pad,,0.127
+RB24,RB24 11-09 15:06,surroundings vs whisk,,0.138
+RB24,RB24 11-09 15:06,surroundings vs pupil,,0.200
+RB24,RB24 11-09 15:06,surroundings vs run,,0.235
+RB24,RB24 11-11 16:26,pad,2367,-0.071,-0.4,0.9620,0.106
+RB24,RB24 11-11 16:26,whisk,2367,-0.147,1.2,1.0000,0.112
+RB24,RB24 11-11 16:26,pupil,2354,0.333,0.6,0.0010,0.198
+RB24,RB24 11-11 16:26,run,2367,0.003,0.6,0.6214,0.170
+RB24,RB24 11-11 16:26,surroundings vs pad,,-0.011
+RB24,RB24 11-11 16:26,surroundings vs whisk,,0.013
+RB24,RB24 11-11 16:26,surroundings vs pupil,,0.126
+RB24,RB24 11-11 16:26,surroundings vs run,,0.103
+RB24,RB24 11-23 14:10,pad,551,0.346,-0.2,0.0150,0.311
+RB24,RB24 11-23 14:10,whisk,551,0.350,0.4,0.0080,0.296
+RB24,RB24 11-23 14:10,pupil,528,0.079,0.8,0.4356,0.476
+RB24,RB24 11-23 14:10,surroundings vs pad,,0.114
+RB24,RB24 11-23 14:10,surroundings vs whisk,,0.155
+RB24,RB24 11-23 14:10,surroundings vs pupil,,0.203
+RB22,RB22 10-23 13:14,pad,1809,0.434,0.0,0.0010,0.115
+RB22,RB22 10-23 13:14,whisk,1809,0.343,0.4,0.0010,0.152
+RB22,RB22 10-23 13:14,pupil,1643,0.432,0.8,0.0010,0.178
+RB22,RB22 10-23 13:14,run,1809,0.476,0.4,0.0010,0.122
+RB22,RB22 10-23 13:14,surroundings vs pad,,0.095
+RB22,RB22 10-23 13:14,surroundings vs whisk,,0.005
+RB22,RB22 10-23 13:14,surroundings vs pupil,,0.110
+RB22,RB22 10-23 13:14,surroundings vs run,,0.094
+RB22,RB22 10-23 13:14,control spots vs pad,,0.077
+RB22,RB22 10-23 13:14,control spots vs whisk,,0.064
+RB22,RB22 10-23 13:14,control spots vs pupil,,0.045
+RB22,RB22 10-23 13:14,control spots vs run,,0.092
+RB23,RB23 10-21 17:47,pad,496,0.545,0.0,0.0130,0.350
+RB23,RB23 10-21 17:47,pupil,504,0.317,2.4,0.2108,0.463
+RB23,RB23 10-21 17:47,surroundings vs pad,,0.309
+RB23,RB23 10-21 17:47,surroundings vs pupil,,0.175

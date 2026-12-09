@@ -1,0 +1,21 @@
+  RB24 10-23 15:27  up 12 down  4 of 16 | DOWN fibres: r -10.1, without neuropil subtr. -10.5, neuropil itself -0.9 | immobile corr with pupil: up - down - | spots: - | sharpness -5.63 %
+  RB24 10-23 15:38  up  9 down  1 of 10 | DOWN fibres: r -4.5, without neuropil subtr. -4.5, neuropil itself +0.1 | immobile corr with pupil: up - down - | spots: SD 6.7, 17 of 29 below 0 (axons SD 9.1) | sharpness +2.41 %
+  RB24 10-27 14:56  up  9 down  2 of 11 | DOWN fibres: r -14.4, without neuropil subtr. -14.2, neuropil itself +0.4 | immobile corr with pupil: up +0.43 down +0.00 | spots: - | sharpness +0.76 %
+  RB24 10-27 15:34  up  8 down  1 of 10 | DOWN fibres: r -1.8, without neuropil subtr. -0.9, neuropil itself +1.8 | immobile corr with pupil: up - down - | spots: - | sharpness +2.75 %
+  RB24 10-28 18:26  up 11 down  1 of 12 | DOWN fibres: r -2.1, without neuropil subtr. -2.2, neuropil itself -0.3 | immobile corr with pupil: up +0.47 down -0.04 | spots: - | sharpness +1.94 %
+  RB24 10-29 17:52  up  6 down  3 of  9 | DOWN fibres: r -2.6, without neuropil subtr. -2.7, neuropil itself -0.3 | immobile corr with pupil: up +0.39 down -0.10 | spots: - | sharpness -0.90 %
+  RB24 11-04 15:40  up 12 down  5 of 18 | DOWN fibres: r -5.1, without neuropil subtr. -4.9, neuropil itself +0.3 | immobile corr with pupil: up - down - | spots: - | sharpness -3.02 %
+  RB24 11-05 14:23  up 10 down  3 of 14 | DOWN fibres: r -5.2, without neuropil subtr. -5.2, neuropil itself +0.0 | immobile corr with pupil: up +0.40 down -0.10 | spots: SD 5.2, 13 of 21 below 0 (axons SD 8.7) | sharpness +5.65 %
+  RB24 11-05 15:20  up 15 down  3 of 19 | DOWN fibres: r -3.1, without neuropil subtr. -2.7, neuropil itself +0.7 | immobile corr with pupil: up +0.32 down +0.12 | spots: SD 7.2, 9 of 16 below 0 (axons SD 6.5) | sharpness +5.66 %
+  RB24 11-05 15:49  up 11 down  4 of 16 | DOWN fibres: r -8.5, without neuropil subtr. -8.8, neuropil itself -0.6 | immobile corr with pupil: up +0.40 down +0.16 | spots: SD 6.7, 12 of 16 below 0 (axons SD 17.5) | sharpness +8.21 %
+  RB24 11-09 15:06  up 13 down  2 of 17 | DOWN fibres: r -3.2, without neuropil subtr. -3.1, neuropil itself +0.2 | immobile corr with pupil: up +0.48 down -0.09 | spots: - | sharpness +8.24 %
+  RB24 11-11 16:26  up  7 down  4 of 14 | DOWN fibres: r -10.7, without neuropil subtr. -11.0, neuropil itself -0.6 | immobile corr with pupil: up - down - | spots: - | sharpness +6.76 %
+  RB22 10-23 13:14  up 11 down  1 of 14 | DOWN fibres: r -0.2, without neuropil subtr. +0.0, neuropil itself +0.5 | immobile corr with pupil: up +0.32 down +0.27 | spots: SD 6.2, 6 of 13 below 0 (axons SD 5.0) | sharpness +0.22 %
+  RB22 10-27 11:38  up 13 down  3 of 19 | DOWN fibres: r -3.1, without neuropil subtr. -3.3, neuropil itself -0.4 | immobile corr with pupil: up - down - | spots: - | sharpness -3.15 %
+  RB22 10-28 15:03  up 14 down 20 of 37 | DOWN fibres: r -5.2, without neuropil subtr. -5.0, neuropil itself +0.5 | immobile corr with pupil: up - down - | spots: - | sharpness -4.91 %
+  RB22 10-28 15:39  up 15 down  6 of 21 | DOWN fibres: r -8.1, without neuropil subtr. -7.9, neuropil itself +0.3 | immobile corr with pupil: up +0.24 down -0.01 | spots: - | sharpness -3.64 %
+  RB22 10-28 16:31  up 13 down  6 of 19 | DOWN fibres: r -8.2, without neuropil subtr. -8.1, neuropil itself +0.2 | immobile corr with pupil: up +0.22 down -0.01 | spots: - | sharpness -2.96 %
+
+ALL: 276 fibres, 189 UP (68 %), 69 DOWN (25 %);  sharpness change at switches, median +0.76 %
+immobile: DOWN below UP in 10 of 10 recordings; mean correlation with the pupil UP +0.37, DOWN +0.02
+across fibres, response to running against immobile pupil correlation: median r +0.60, above 0 in 10 of 10 recordings
