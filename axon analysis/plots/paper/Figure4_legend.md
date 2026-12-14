@@ -8,9 +8,12 @@ noise; what counts is whether the rise starts at 0.  A recording with too little
 **b**, Mean over recordings of all mice at the stimulus (black) and at grey-screen moments of the same recordings in which the mouse moved the same way (grey);
 the difference is shaded.  **c**, Whisker-pad and forepaw motion (both matched) and pupil change (not matched) for the same, in SD.  The flash pupil has its
 own scale.
-**d**, What is left beyond movement, one row per comparison: for each stimulus, for looms also with the pupil change matched too, and expanding minus receding loom
-in recordings that have both.  Dots, recordings (mice with more than one); diamonds, mouse means with 95 % interval.  Shaded, what is left (RB24) at starts of pad
-movement without any stimulus (supplement).  The raw changes are the black traces in b and are listed below.
+**d**, What is left beyond movement.  Black bar, the response at the stimulus; grey bar, the response at grey-screen moments in which the mouse moved the same way;
+for looms a hatched bar, the stimulus bar minus what is left when the pupil change is matched too (the bar the pupil would explain).  Bars are the RB24 mean of recordings,
+dots every recording (colour = mouse).  Bold, the difference of black and grey in RB24 with its 95 % interval below; for looms in grey the same with the pupil matched too.
+The pupil is not matched for flashes and the bar: the light itself moves the pupil.  Right-most group: the same analysis at starts of whisker-pad movement without any stimulus.
+**e**, The same recordings, one marker each: response at the stimulus against the response at the same movement without it.  Above the dashed line, more than the movement
+predicts.  Hollow markers, pupil matched too; faint crosses, no stimulus.  Expanding minus receding loom is in the numbers below.
 
 - Expanding loom, RB24: raw +4.1 % [+1.6, +7.5] (5 rec.); beyond movement +3.9 % [+2.0, +5.8] (4 rec.); with the pupil change matched too +2.5 % [+1.2, +4.2]; with all grey time +3.7 % [+1.5, +6.1].
 - Expanding loom, RB22: raw +1.5 % [+0.4, +2.8] (1 rec.); beyond movement +1.9 % [+0.4, +3.5] (1 rec.); with the pupil change matched too +1.6 % [+0.0, +3.4]; with all grey time +2.1 % [+0.7, +3.6].

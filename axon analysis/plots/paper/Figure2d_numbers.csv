@@ -1,0 +1,67 @@
+mouse,recording,event,events_used,change_pct_of_brightness_0_to_2s
+RB24,RB24 10-21 16:30,pad_on,14,12.03
+RB24,RB24 10-23 14:53,pad_on,10,5.96
+RB24,RB24 10-23 15:38,pad_on,24,8.86
+RB24,RB24 10-27 14:56,pad_on,13,9.46
+RB24,RB24 10-28 18:26,pad_on,20,9.17
+RB24,RB24 10-29 17:52,pad_on,52,4.13
+RB24,RB24 10-30 17:44,pad_on,21,2.94
+RB24,RB24 11-05 14:23,pad_on,32,3.44
+RB24,RB24 11-05 15:20,pad_on,13,3.44
+RB24,RB24 11-05 15:49,pad_on,14,8.12
+RB24,RB24 11-09 15:06,pad_on,23,4.98
+RB24,RB24 11-23 14:10,pad_on,12,2.73
+RB22,RB22 10-23 13:14,pad_on,45,3.94
+RB23,RB23 10-21 17:47,pad_on,10,4.43
+RB24,RB24 10-21 16:30,pad_off,16,-8.16
+RB24,RB24 10-23 14:53,pad_off,8,-5.08
+RB24,RB24 10-23 15:38,pad_off,22,-6.06
+RB24,RB24 10-27 14:56,pad_off,13,-4.96
+RB24,RB24 10-28 18:26,pad_off,18,-6.75
+RB24,RB24 10-29 17:52,pad_off,46,-4.05
+RB24,RB24 10-30 17:44,pad_off,21,-5.41
+RB24,RB24 11-04 15:40,pad_off,8,-2.23
+RB24,RB24 11-05 14:23,pad_off,26,-5.34
+RB24,RB24 11-05 15:20,pad_off,13,-3.22
+RB24,RB24 11-05 15:49,pad_off,16,-4.74
+RB24,RB24 11-09 15:06,pad_off,21,-4.24
+RB24,RB24 11-23 14:10,pad_off,9,-2.83
+RB22,RB22 10-23 13:14,pad_off,38,-2.13
+RB24,RB24 10-23 14:53,run_start,8,9.13
+RB24,RB24 10-23 15:38,run_start,13,10.98
+RB24,RB24 11-05 14:23,run_start,26,4.51
+RB24,RB24 11-05 15:20,run_start,12,5.96
+RB24,RB24 11-09 15:06,run_start,14,4.87
+RB24,RB24 11-11 16:26,run_start,8,0.03
+RB22,RB22 10-23 13:14,run_start,48,4.72
+RB24,RB24 10-23 15:38,run_stop,16,-5.67
+RB24,RB24 11-05 14:23,run_stop,25,-1.04
+RB24,RB24 11-05 15:20,run_stop,14,-2.25
+RB24,RB24 11-05 15:49,run_stop,9,-3.53
+RB24,RB24 11-09 15:06,run_stop,12,-3.46
+RB24,RB24 11-11 16:26,run_stop,14,-0.31
+RB22,RB22 10-23 13:14,run_stop,47,-3.01
+RB24,RB24 10-28 18:26,pad_on_norun,16,8.55
+RB24,RB24 10-29 17:52,pad_on_norun,42,3.36
+RB24,RB24 11-05 14:23,pad_on_norun,18,2.22
+RB24,RB24 11-05 15:20,pad_on_norun,9,2.87
+RB24,RB24 11-05 15:49,pad_on_norun,13,7.64
+RB24,RB24 11-09 15:06,pad_on_norun,13,5.50
+RB24,RB24 10-28 18:26,pad_off_norun,16,-7.06
+RB24,RB24 10-29 17:52,pad_off_norun,41,-3.49
+RB24,RB24 11-05 14:23,pad_off_norun,14,-5.46
+RB24,RB24 11-05 15:20,pad_off_norun,8,-2.61
+RB24,RB24 11-05 15:49,pad_off_norun,13,-4.20
+RB22,RB22 10-23 13:14,pad_off_norun,15,-1.40
+RB24 mean,12 recordings,pad_on,,6.27,4.61,8.06,"chance -0.83 to 0.51, p 0.0010"
+RB22 mean,1 recordings,pad_on,,3.94,,,
+RB23 mean,1 recordings,pad_on,,4.43,,,
+RB24 mean,13 recordings,pad_off,,-4.85,-5.67,-4.04,"chance -0.80 to 0.57, p 0.0010"
+RB22 mean,1 recordings,pad_off,,-2.13,,,
+RB24 mean,6 recordings,run_start,,5.91,3.10,8.64,"chance -0.96 to 0.88, p 0.0010"
+RB22 mean,1 recordings,run_start,,4.72,,,
+RB24 mean,6 recordings,run_stop,,-2.71,-4.05,-1.36,"chance -0.85 to 0.76, p 0.0010"
+RB22 mean,1 recordings,run_stop,,-3.01,,,
+RB24 mean,6 recordings,pad_on_norun,,5.02,3.23,7.02,
+RB24 mean,5 recordings,pad_off_norun,,-4.56,-5.92,-3.28,
+RB22 mean,1 recordings,pad_off_norun,,-1.40,,,

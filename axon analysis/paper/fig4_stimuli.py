@@ -9,7 +9,7 @@ GREY MOMENTS  your rule: the spontaneous block at the start; in recordings witho
 MATCHING  matching.py: whisker-pad motion and forepaw motion in time bins from -2 to +4 s.  For looms a second version also matches the pupil's change (not for
   flashes or the bar: the light itself moves the pupil).
 LAYOUT  a: every trial, sorted by peak response (0.6 s mean in the response window) and by pad movement; b, c: mean against the same movement, and the movement itself;
-  d: forest plot of what is left, one row per comparison.  Supplement: trials against the movement curve, per-trial left-over against a no-stimulus null, the control.
+  d: paired bars of what is left, e: the same recordings against the diagonal.  Supplement: trials against the movement curve, per-trial left-over against a no-stimulus null, the control.
 CONTROL  starts of whisker-pad movement in stimulus-free time of every pooled recording (every other start; the rest stay available as comparison moments),
   treated exactly like stimulus trials: nothing extra should come out.
 """
@@ -196,9 +196,12 @@ noise; what counts is whether the rise starts at 0.  A recording with too little
 **b**, Mean over recordings of all mice at the stimulus (black) and at grey-screen moments of the same recordings in which the mouse moved the same way (grey);
 the difference is shaded.  **c**, Whisker-pad and forepaw motion (both matched) and pupil change (not matched) for the same, in SD.  The flash pupil has its
 own scale.
-**d**, What is left beyond movement, one row per comparison: for each stimulus, for looms also with the pupil change matched too, and expanding minus receding loom
-in recordings that have both.  Dots, recordings (mice with more than one); diamonds, mouse means with 95 %% interval.  Shaded, what is left (RB24) at starts of pad
-movement without any stimulus (supplement).  The raw changes are the black traces in b and are listed below.
+**d**, What is left beyond movement.  Black bar, the response at the stimulus; grey bar, the response at grey-screen moments in which the mouse moved the same way;
+for looms a hatched bar, the stimulus bar minus what is left when the pupil change is matched too (the bar the pupil would explain).  Bars are the RB24 mean of recordings,
+dots every recording (colour = mouse).  Bold, the difference of black and grey in RB24 with its 95 %% interval below; for looms in grey the same with the pupil matched too.
+The pupil is not matched for flashes and the bar: the light itself moves the pupil.  Right-most group: the same analysis at starts of whisker-pad movement without any stimulus.
+**e**, The same recordings, one marker each: response at the stimulus against the response at the same movement without it.  Above the dashed line, more than the movement
+predicts.  Hollow markers, pupil matched too; faint crosses, no stimulus.  Expanding minus receding loom is in the numbers below.
 
 %s
 - Control (pad starts, no stimulus): raw %s; left over %s.
@@ -254,32 +257,70 @@ def by_size(v):
     return np.argsort(np.where(np.isfinite(v), -v, np.inf), kind='stable')
 
 
-def forest(ax, S):
-    """what is left after the same movement, one row per comparison.  Dots = recordings (mice with more than one), diamonds = mouse means with 95 % interval,
-    shaded = the same analysis at starts of pad movement without any stimulus (RB24)"""
-    items = [('Flash', S['flash']['extra']), ('Expanding loom', S['loom_expand']['extra']), ('   + pupil matched', S['loom_expand']['pupil']),
-             ('Receding loom', S['loom_recede']['extra']), ('   + pupil matched', S['loom_recede']['pupil']), ('Moving bar', S['bar']['extra']), None,
-             ('Expanding minus receding', S['diff_extra']), ('   + pupil matched', S['diff_pupil']), None,
-             ('No stimulus\n(starts of pad movement)', S['control'])]
-    y, pos = 0.0, []
-    for it in items:
-        if it is None: y += 0.5; continue
-        pos.append((y, it)); y += 1.0
-    ref = S['control'].get('RB24')
-    if ref is not None and np.isfinite(ref['lo']):
-        ax.axvspan(ref['lo'], ref['hi'], color='#f0f0f0', lw=0, zorder=0); ax.axvline(ref['mean'], color=GREY_C, lw=0.8, ls=DASH, zorder=1)
-    ax.axvline(0, color=INK2, lw=0.6, zorder=1)
-    off = {'RB24': -0.27, 'RB22': 0.0, 'RB23': 0.27}; xs = []
-    for y_, (label, s_) in pos:
-        for m, s in s_.items():
-            yy = y_ + off[m]
-            if s['n'] > 1: ax.plot(s['values'], [yy] * len(s['values']), 'o', ms=2.6, color=MOUSE_C[m], alpha=0.45, mew=0, zorder=2); xs += list(s['values'])
-            if np.isfinite(s['lo']): ax.plot([s['lo'], s['hi']], [yy, yy], color=MOUSE_C[m], lw=1.3, zorder=3); xs += [s['lo'], s['hi']]
-            ax.plot(s['mean'], yy, 'D', ms=3.8, color=MOUSE_C[m], mec='white', mew=0.5, zorder=4); xs.append(s['mean'])
-    ax.set_yticks([p for p, _ in pos]); ax.set_yticklabels([it[0] for _, it in pos], fontsize=6.5, color=INK)
-    ax.set_ylim(pos[-1][0] + 0.6, pos[0][0] - 0.6); ax.set_xlim(min(xs) - 0.6, max(xs) + 0.6)
-    ax.tick_params(axis='y', length=0); ax.spines['left'].set_visible(False)
-    ax.set_xlabel('what is left after the same movement (axon change, %)', labelpad=2)
+BAR_GROUPS = [('flash', 'Flash'), ('loom_expand', 'Expanding\nloom'), ('loom_recede', 'Receding\nloom'), ('bar', 'Moving\nbar'), ('control', 'No stimulus\n(pad starts)')]
+MARK = {'flash': 'o', 'loom_expand': '^', 'loom_recede': 'v', 'bar': 's', 'control': 'P'}
+
+
+def left_pairs(res, key):
+    """per recording: (mouse, at the stimulus, same movement without it, same movement and pupil or None), all in axon %.
+    The pupil value is the stimulus value minus what is left when the pupil change is matched too, so the gap to the stimulus is exactly that number"""
+    if key == 'control':
+        return [(r['mouse'], r['control']['raw'], r['control']['raw'] - r['control']['extra'].mean(), None) for r in res if 'control' in r]
+    out = []
+    for r in have(res, key):
+        g = r['kinds'][key]['grey']; p = r['kinds'][key].get('pupil')
+        out.append((r['mouse'], g['raw'], g['at'], g['raw'] - p['extra'].mean() if p is not None else None))
+    return out
+
+
+def paired_bars(ax, res, S):
+    """per stimulus: black = at the stimulus, grey = the same movement without it, hatched (looms) = same movement and pupil.  Bars = RB24 mean of recordings, dots = every
+    recording, bold = what is left (RB24, 95 % interval); the right-most group is the same analysis without any stimulus"""
+    rng = np.random.default_rng(3); x = 0.0; prev = 0.0; xs_group = []; hi = []
+
+    def say(xx, top, s, strong):
+        if s is None: return
+        if np.isfinite(s['lo']): ax.annotate('[%+.1f, %+.1f]' % (s['lo'], s['hi']), xy=(xx, top), xytext=(0, 2), textcoords='offset points', ha='center', va='bottom', fontsize=5.2, color=INK2)
+        ax.annotate('%+.1f %%' % s['mean'], xy=(xx, top), xytext=(0, 8.5), textcoords='offset points', ha='center', va='bottom', fontsize=7 if strong else 6.3,
+                    fontweight='bold' if strong else 'normal', color=INK if strong else INK2)
+
+    for key, word in BAR_GROUPS:
+        v = left_pairs(res, key); loom = key.startswith('loom') and any(t[3] is not None for t in v)
+        offs = (-1.0, 0.0, 1.0) if loom else (-0.475, 0.475); half = 1.43 if loom else 0.9
+        x = 0.0 if not xs_group else x + prev + 0.55 + half + (0.6 if key == 'control' else 0.0)
+        xs_group.append(x); prev = half; tops = []
+        for j, off in enumerate(offs):
+            vals = [(t[0], t[1 + j]) for t in v if t[1 + j] is not None]; rb = [a for m, a in vals if m == 'RB24']; xx = x + off
+            if rb:
+                if j == 2: ax.bar(xx, np.mean(rb), width=0.85, facecolor='white', edgecolor=GREY_C, hatch='//////', lw=0.6, zorder=1)
+                else: ax.bar(xx, np.mean(rb), width=0.85, color=(INK, GREY_C)[j], lw=0, zorder=1, alpha=0.55 if key == 'control' else 0.95)
+            for m, a in vals: ax.plot(xx + rng.uniform(-0.22, 0.22), a, 'o', ms=3.2, color=MOUSE_C[m], mec='white', mew=0.5, zorder=3)
+            tops.append(max([np.mean(rb) if rb else -np.inf] + [a for _, a in vals]))
+        hi += tops
+        say(x + (offs[0] + offs[1]) / 2, max(tops[:2]), S['control'].get('RB24') if key == 'control' else S[key]['extra'].get('RB24'), True)
+        if loom: say(x + offs[2] + 0.12, tops[2], S[key]['pupil'].get('RB24'), False)
+    ax.axvline((xs_group[-2] + xs_group[-1]) / 2, color='#d4d4d4', lw=0.6, ls=(0, (1, 2)), zorder=0)
+    ax.axhline(0, color=INK2, lw=0.6)
+    ax.set_xticks(xs_group); ax.set_xticklabels([w for _, w in BAR_GROUPS], fontsize=6.5); ax.set_xlim(-1.5, xs_group[-1] + 1.5)
+    ax.set_ylim(ax.get_ylim()[0], max(hi) + 3.2); ax.set_ylabel('axon change (%)', labelpad=1)
+
+
+def unity(ax, res):
+    """one dot per recording: response at the stimulus against the response at the same movement without it; above the dashed line = more than the movement predicts.
+    Hollow markers: with the pupil change matched too (looms)"""
+    pts = []
+    for key, _ in BAR_GROUPS:
+        for m, a, b, c in left_pairs(res, key):
+            ax.plot(b, a, MARK[key], ms=4.2, color=MOUSE_C[m], mec='white', mew=0.5, alpha=0.5 if key == 'control' else 0.95, zorder=3); pts += [a, b]
+            if c is not None: ax.plot(c, a, MARK[key], ms=4.2, mfc='none', mec=MOUSE_C[m], mew=0.9, zorder=3); pts.append(c)
+    lo, hi = min(pts) - 1, max(pts) + 1
+    ax.axhline(0, color=INK2, lw=0.4, zorder=0); ax.axvline(0, color=INK2, lw=0.4, zorder=0)
+    ax.plot([lo, hi], [lo, hi], color=INK2, lw=0.7, ls=DASH, zorder=1); ax.set_xlim(lo, hi); ax.set_ylim(lo, hi); ax.set_aspect('equal', adjustable='box', anchor='SW')
+    ax.set_xticks([0, 5, 10]); ax.set_yticks([0, 5, 10]); ax.tick_params(labelsize=6)
+    ax.set_xlabel('same movement, no stimulus (%)', labelpad=1); ax.set_ylabel('at the stimulus (%)', labelpad=1)
+    h = [plt.Line2D([], [], marker=MARK[k], ls='', ms=4, color=INK2, label=w.replace('\n', ' ')) for k, w in BAR_GROUPS] + [
+        plt.Line2D([], [], marker='^', ls='', ms=4, mfc='none', mec=INK2, label='pupil matched too')]
+    ax.legend(handles=h, loc='upper left', bbox_to_anchor=(-0.05, -0.27), ncol=2, fontsize=5.6, handletextpad=0.2, columnspacing=0.8, labelspacing=0.3, borderaxespad=0)
 
 
 def time_axis(ax, label):
@@ -355,8 +396,10 @@ def figure(res):
         else: axb.set_ylabel('axons (%)', labelpad=1)
     y0, y1 = rows(1.75, 3.0); cax = fig.add_axes([0.955, y0, 0.011, y1 - y0]); cb = fig.colorbar(im, cax=cax); cb.outline.set_visible(False)
     cax.tick_params(labelsize=5.5, length=1.5); cax.set_title('%', fontsize=6, pad=2)
-    # d: what is left, one row per comparison
-    y0, y1 = rows(8.8, 11.15); axd = fig.add_axes([0.30, y0, 0.647, y1 - y0]); forest(axd, S)
+    # d: what is left, paired bars; e: the same recordings against the diagonal
+    y0, y1 = rows(8.85, 11.15); axd = fig.add_axes([LEFT, y0, 0.55, y1 - y0]); paired_bars(axd, res, S)
+    y0, y1 = rows(8.85, 10.5); axe = fig.add_axes([0.745, y0, 0.2, y1 - y0]); unity(axe, res)
+    axe.set_title('Above the line:' + chr(10) + 'more than the movement', loc='left', fontsize=7, fontweight='bold', pad=4)
     # titles: the answers
     def above(k): s_ = S[k]['extra'].get('RB24'); return bool(s_ and np.isfinite(s_['lo']) and s_['lo'] > 0)
     names = {'flash': 'flashes', 'loom_expand': 'expanding looms', 'loom_recede': 'receding looms', 'bar': 'moving bars'}
@@ -365,21 +408,20 @@ def figure(res):
     if yes and no: head += '; %s do not clearly' % ' and '.join(no)
     fig.text(0.095, 1 - 0.28 / H, head[0].upper() + head[1:], fontsize=8, fontweight='bold')
     fig.text(0.095, 1 - 4.5 / H, 'At the stimulus (black) against the same movement without it (grey)', fontsize=7.5, fontweight='bold')
-    fig.text(0.095, 1 - 8.0 / H, 'What is left in each recording after the same movement', fontsize=7.5, fontweight='bold')
+    fig.text(0.095, 1 - 8.0 / H, 'What is left after the same movement', fontsize=7.5, fontweight='bold')
     d, dq, c_ = S['diff_extra'].get('RB24'), S['diff_pupil'].get('RB24'), S['control'].get('RB24')
-    sub = 'dots: recordings; diamonds: mouse mean, 95 % interval'
-    if c_ is not None: sub += ';  shaded: what is left with no stimulus at all, RB24 %s' % fmt(c_)
-    fig.text(0.095, 1 - 8.2 / H, sub, fontsize=6, color=INK2)
+    sub = 'bars: RB24 mean of recordings; dots: every recording; bold: what is left (RB24, 95 % interval); hatched: pupil matched too; right: no stimulus at all'
+    fig.text(0.095, 1 - 8.22 / H, sub, fontsize=6, color=INK2)
     if d is not None:
         word = 'expanding > receding' if d['lo'] > 0 else ('receding > expanding' if d['hi'] < 0 else 'no clear difference between expanding and receding')
         fig.text(0.095, 1 - 8.4 / H, 'RB24, %s: expanding minus receding %+.1f %% beyond movement%s' % (word, d['mean'], ', %+.1f %% with the pupil' % dq['mean'] if dq else ''), fontsize=6, color=INK2)
     handles = [plt.Line2D([], [], color=MOUSE_C[m], lw=1.8, label=m) for m in MICE if any(r['mouse'] == m for r in res)] + [
         plt.Line2D([], [], color=INK2, marker='o', ls='', ms=2.8, alpha=0.5, label='recording'),
-        plt.Line2D([], [], color=INK2, marker='D', ls='', ms=3.6, label='mouse mean, 95 %'),
-        plt.Line2D([], [], color=INK, lw=1.3, label='stimulus'), plt.Line2D([], [], color=GREY_C, lw=1.3, label='same movement, no stimulus'),
-        plt.Rectangle((0, 0), 1, 1, color=FILL_C, label='difference'), plt.Rectangle((0, 0), 1, 1, color='#f0f0f0', label='no stimulus at all (RB24)')]
-    fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(0.5, 0.004), ncol=5, fontsize=6, handlelength=1.4, labelspacing=0.4, columnspacing=1.6)
+        plt.Rectangle((0, 0), 1, 1, color=INK, label='stimulus'), plt.Rectangle((0, 0), 1, 1, color=GREY_C, label='same movement, no stimulus'),
+        plt.Rectangle((0, 0), 1, 1, facecolor='white', edgecolor=GREY_C, hatch='//////', label='+ pupil matched'), plt.Rectangle((0, 0), 1, 1, color=FILL_C, label='difference (b)')]
+    fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(0.5, 0.004), ncol=4, fontsize=6, handlelength=1.4, labelspacing=0.4, columnspacing=1.6)
     for y, ch in ((0.73, 'a'), (4.5, 'b'), (5.78, 'c'), (8.0, 'd')): fig.text(0.012, 1 - y / H, ch, fontsize=10, fontweight='bold', va='baseline')
+    fig.text(0.70, 1 - 8.88 / H, 'e', fontsize=10, fontweight='bold', va='baseline')
     pc.save(fig, 'Figure4_stimuli')
     supplement(res, S)
     write(res, S)
