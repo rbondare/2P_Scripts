@@ -1,0 +1,43 @@
+panel,item,value
+a,"trials, strict miss / hit",35 / 162
+a,"axon response 0-3 s, miss, per recording (1540, 1423, 1520)",−0.083 / −0.110 / −0.104
+a,"axon response 0-3 s, hit, per recording",+0.023 / +0.016 / +0.013
+a,mean miss / hit,−0.099 / +0.017
+a,"movement removed, miss / hit (mean)",−0.058 / −0.009
+b,"RB24 11-04 1540 miss / hit response, n, shifted-onset p (miss)","−0.083 / +0.023, n 12 / 58, p 0.018 (hit p 0.223)"
+b,"RB24 11-05 1423 miss / hit response, n, shifted-onset p (miss)","−0.110 / +0.016, n 14 / 75, p 0.013 (hit p 0.437)"
+b,"RB24 11-05 1520 miss / hit response, n, shifted-onset p (miss)","−0.104 / +0.013, n 9 / 29, p 0.031 (hit p 0.621)"
+b,"RB24 11-06 1317 miss / hit response, n, shifted-onset p (miss)","+0.017 / −0.014, n 34 / 85, p 0.413 (hit p 0.247)"
+b,"RB24 11-09 1506 miss / hit response, n, shifted-onset p (miss)","+0.022 / −0.026, n 60 / 58, p 0.203 (hit p 0.128)"
+b,"RB24 11-11 1452 miss / hit response, n, shifted-onset p (miss)","+0.037 / −0.018, n 22 / 45, p 0.239 (hit p 0.373)"
+b,"RB24 11-11 1626 miss / hit response, n, shifted-onset p (miss)","+0.022 / +0.025, n 19 / 20, p 0.528 (hit p 0.451)"
+b,"RB23 11-12 1746 miss / hit response, n, shifted-onset p (miss)","−0.015 / −0.011, n 19 / 26, p 0.350 (hit p 0.495)"
+c,"1540: axons / axons with blebs regressed out / blebs, miss response (p)",−0.083 (0.018) / −0.070 (0.035) / −0.009 (0.106)
+c,"1540: blebs (proposed), single units below 0","18 of 27 blebs, 52 of 65 axon ROIs; R2 of the bleb regression 0.20; median single-unit SD bleb 0.184, axon 0.276"
+c,"1423: axons / axons with blebs regressed out / blebs, miss response (p)",−0.110 (0.013) / −0.093 (0.021) / +0.014 (0.017)
+c,"1423: blebs (picked), single units below 0","3 of 12 blebs, 44 of 47 axon ROIs; R2 of the bleb regression 0.03; median single-unit SD bleb 0.199, axon 0.316"
+c,"1520: axons / axons with blebs regressed out / blebs, miss response (p)",−0.104 (0.031) / −0.113 (0.018) / −0.001 (0.884)
+c,"1520: blebs (picked), single units below 0","5 of 12 blebs, 40 of 44 axon ROIs; R2 of the bleb regression 0.09; median single-unit SD bleb 0.184, axon 0.303"
+d,"axon level 0-3 s, miss events / matched controls (mean of 3 recordings)",−0.114 / −0.037
+d,"matched events per recording (1540, 1423, 1520)",12 of 12 / 14 of 14 / 9 of 9
+d,"blebs, miss minus matched controls, per recording",−0.001 / +0.001 / −0.012
+e,"level outcome, matched on nothing (unmatched): miss minus controls, chance range, p","−0.117 [−0.058, +0.055], p 0.003"
+e,"level outcome, matched on licking: miss minus controls, chance range, p","−0.113 [−0.070, +0.062], p 0.007"
+e,"level outcome, matched on whisking: miss minus controls, chance range, p","−0.024 [−0.069, +0.054], p 0.462"
+e,"level outcome, matched on whisking + licking: miss minus controls, chance range, p","−0.076 [−0.060, +0.052], p 0.020"
+e,"level outcome, matched on + pupil state: miss minus controls, chance range, p","−0.060 [−0.055, +0.066], p 0.043"
+e,"level outcome, matched on all behaviours: miss minus controls, chance range, p","−0.064 [−0.058, +0.067], p 0.030"
+e,"change outcome, matched on nothing (unmatched): miss minus controls, chance range, p","−0.098 [−0.054, +0.052], p 0.003"
+e,"change outcome, matched on licking: miss minus controls, chance range, p","−0.086 [−0.068, +0.069], p 0.007"
+e,"change outcome, matched on whisking: miss minus controls, chance range, p","−0.057 [−0.056, +0.056], p 0.047"
+e,"change outcome, matched on whisking + licking: miss minus controls, chance range, p","−0.038 [−0.051, +0.055], p 0.203"
+e,"change outcome, matched on + pupil state: miss minus controls, chance range, p","−0.057 [−0.054, +0.055], p 0.040"
+e,"change outcome, matched on all behaviours: miss minus controls, chance range, p",not estimable
+e,share of the unmatched drop removed by whisking + licking (level / change),35 % / 61 %
+e,share removed by whisking only (level / change),79 % / 42 %
+e,five recordings without a drop: unmatched / whisking + licking (level),"+0.034 / +0.024 (chance [−0.029, +0.036], p 0.136)"
+e,"hits matched on whisking + licking, per recording (1540, 1423, 1520)",+0.041 / −0.068 / −0.050
+f,"trials, hit / strict miss",161 / 35
+f,"correlation whisking change vs axon response, per recording (1540, 1423, 1520)",0.57 / 0.65 / 0.83
+f,share of misses / hits in the lowest whisking bin,49 % / 10 %
+f,axon response per bin (lowest to highest whisking),−0.157 / −0.018 / +0.007 / −0.014 / −0.044 / +0.207

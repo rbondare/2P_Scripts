@@ -136,4 +136,34 @@ P.wait_ant_s = 3;               % lick class 'spontaneous wait': bout more than 
 P.grey_min_s = 20;              % grey-break lick: bout at least this long after the break began
 P.lick_win = [-5 10];  P.lick_base = [-3 -0.5];  P.lick_resp = [0 3];  P.lick_late = [3 8];
 P.licks_n_null = 100;           % chance of the matched lick-class comparison (200 reproduces the Python run)
+
+%% regression model: what explains the axon signal (v4_encoding; ported from axon analysis/paper/encoding.py + fig6_model.py, Figure 6)
+% One ridge model per recording on the 0.2 s grid; scored on held-out minutes (chunks of enc_chunk_s dealt round-robin to enc_n_outer folds, enc_gap_s purged).
+% Groups of columns: square onset (event kernel), reward / pump (event kernel), licking (lick rate), pupil (size + rate), whisking, face motion, locomotion (ball),
+% grey screen vs task (one column).  Analog predictors and the signal: slow drift removed (running median +-enc_detrend_s), smoothed enc_smooth_s.
+P.enc_lags        = [-3 4.2];   % analog predictors at t + lag (s): negative = behaviour BEFORE the axon sample (the axon follows it), positive = the axon leads.  The paper's Figure 6 used -1..+4
+P.enc_lag_step    = 0.6;        % width of one lag column (s, = 3 grid bins)
+P.enc_detrend_s   = 150;        % running median (mean for licks and ball) removed from the signal and the analog predictors
+P.enc_smooth_s    = 0.5;
+P.enc_fill_s      = 1;          % behaviour gaps up to this long (blinks, bad pupil frames) are interpolated before the model; longer ones drop the rows
+P.enc_first_s     = 60;         % the first seconds of a recording are left out (start-up transient)
+P.enc_sq_kernel   = [-1 0 0.5 1 1.5 2 2.5 3 3.5 4 5 6 7 8 10];     % square onset: response kernel after the onset (s edges of the boxcar columns)
+P.enc_pump_kernel = [-1 0 0.5 1 1.5 2 3 4 6];                      % pump: the same
+P.enc_chunk_s     = 60;  P.enc_gap_s = 10;  P.enc_n_outer = 5;  P.enc_n_inner = 4;
+P.enc_alphas      = logspace(-5, 1, 13);                           % ridge penalty / rows of the training set, on standardised columns; chosen inside the training data
+P.enc_n_null      = 100;        % chance: the population signal shifted >= enc_min_shift_s against the design
+P.enc_n_null_roi  = 2;          % chance of the single axons: every ROI shifted this many times (the shifted ROIs are pooled)
+P.enc_min_shift_s = 120;
+P.enc_n_boot      = 1000;       % interval of the population R2: resampling the 60 s chunks
+P.enc_sq_len_s    = 8;          % epoch "square" = 0..this after each square onset;  "between squares" = task time more than -1 / +10 s from an onset
+P.enc_min_epoch_s = 60;         % an epoch is scored only with this much usable time
+P.enc_min_usable_min = 8;
+P.enc_min_rows_base = 150;      % resting baseline of the R2 = mean of the training rows in the stimulus-free epoch; fewer rows than this -> the training mean
+P.enc_roi_all     = false;      % false: the signal-like ROIs of the population mean, one by one;  true: every ROI
+
+%% do licks predict the axon activity, bout by bout (v4_lick_predict)
+P.lp_n_shift  = 1000;           % all bout times shifted together by a random offset >= lp_min_shift_s: the chance level of every number
+P.lp_min_shift_s = 60;
+P.lp_prct     = 95;             % a bout "has a response" when its response is above this percentile of the chance responses (below 100 - this: a decrease)
+P.lp_min_n    = 8;              % fewest bouts of a class that are analysed
 end

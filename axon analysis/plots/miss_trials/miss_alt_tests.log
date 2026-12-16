@@ -1,0 +1,123 @@
+
+=================== AnimalRB24_261104_1540 ===================
+
+RB24 11-04 1540  (AnimalRB24_261104_1540)
+  [PASS] traces: time base                122 ROIs x 85483 frames, 47.5 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 142417 camera frames
+  [PASS] pupil: bad frames                0.1 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               122 of 122 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 90 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/7/83), contrast 100 %, RewardDelay 0 s, lick window 1.1-2 s
+  licks: 4721 (one line fits 90 of 90 trials within 20 ms (Arduino 0.072 % slow)); 683 bouts, 377 isolated
+  pumps: none 13, at onset 7, onset + delay 0, at first lick 70, first lick + delay 0
+  hits 58 of 90 (64 %) | lick classes: spontaneous wait 249, grey break 19, hit 58, miss 32 | grey breaks 3
+ROIs: 65 signal-like, 50 noise-like, 7 neuropil-limited; population mean = 65 ROIs (best dF/F); ball: coverage 100%, running 60% of covered time
+  square        90 trials | population response -0.005 dF/F (shifted onsets: +0.000, p 0.675) | movement removed -0.016 (p 0.138) | reliable ROIs (p < 0.01): 0 of 122
+1 common mode (response 0-3 s, dF/F):  signal-like miss -0.059 (SEM 0.033) hit +0.024 | noise-like (57 ROIs) miss -0.006 (SEM 0.008) hit +0.013 | blebs miss NaN hit NaN
+2 axon level before the square, miss minus hit (-8..-5 / -5..-3 / -3..-0.5 s): +0.010 -0.023 -0.023  (SEM 0.040 0.032 0.046 )
+   wait length (s)            miss   16.77  hit   18.46  (t -0.9)
+   time-outs in the wait      miss    0.59  hit    0.78  (t -1.0)
+   previous trial hit         miss    0.53  hit    0.70  (t -1.5)
+   trials since last hit      miss    0.72  hit    0.55  (t +0.8)
+   time since last pump (s)   miss   40.39  hit   32.23  (t +1.8)
+   position in session        miss    0.54  hit    0.49  (t +0.9)
+   miss response after a miss +0.014 (n 15), after a hit -0.123 (n 17)
+   body channels: ear, back, chest, snout, headtop, ball, all
+
+=================== AnimalRB24_261105_1423 ===================
+
+RB24 11-05 1423  (AnimalRB24_261105_1423)
+  [PASS] traces: time base                63 ROIs x 95513 frames, 53.1 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 159113 camera frames
+  [PASS] pupil: bad frames                0.8 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               63 of 63 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 90 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/10/80), contrast 100 %, RewardDelay 1.5 s, lick window 0.1-3 s
+  NOTE: pump 1.5 s after the first lick (reward_rule = after_first_lick) is your statement, NOT confirmed in the rig code
+  licks: 5581 (one line fits 89 of 90 trials within 20 ms (Arduino 0.072 % slow)); 935 bouts, 512 isolated
+  pumps: none 12, at onset 0, onset + delay 2, at first lick 0, first lick + delay 76
+  hits 75 of 90 (83 %) | lick classes: spontaneous wait 380, grey break 32, hit 75, miss 15 | grey breaks 3
+ROIs: 47 signal-like, 16 noise-like, 0 neuropil-limited; population mean = 47 ROIs (best dF/F); ball: coverage 100%, running 45% of covered time
+Blebs: 21 spots, 9 with calcium-like transients (left out) -> 12 used | raw brightness 2.7 x the ROIs
+  square       blebs -0.001 dF/F (shifted onsets: +0.000, p 0.554)
+  square        90 trials | population response -0.006 dF/F (shifted onsets: +0.001, p 0.622) | movement removed -0.014 (p 0.267) | reliable ROIs (p < 0.01): 0 of 63
+1 common mode (response 0-3 s, dF/F):  signal-like miss -0.121 (SEM 0.043) hit +0.016 | noise-like (16 ROIs) miss -0.030 (SEM 0.016) hit +0.001 | blebs miss +0.013 hit -0.005
+2 axon level before the square, miss minus hit (-8..-5 / -5..-3 / -3..-0.5 s): +0.031 +0.049 +0.084  (SEM 0.045 0.055 0.062 )
+   wait length (s)            miss   20.23  hit   20.59  (t -0.1)
+   time-outs in the wait      miss    0.87  hit    0.95  (t -0.2)
+   previous trial hit         miss    0.80  hit    0.83  (t -0.3)
+   trials since last hit      miss    0.27  hit    0.20  (t +0.4)
+   time since last pump (s)   miss   44.32  hit   35.93  (t +1.1)
+   position in session        miss    0.48  hit    0.51  (t -0.3)
+   miss response after a miss +0.001 (n 3), after a hit -0.152 (n 12)
+   body channels: ear, back, chest, snout, headtop, ball, all
+
+=================== AnimalRB24_261105_1520 ===================
+
+RB24 11-05 1520  (AnimalRB24_261105_1520)
+  [PASS] traces: time base                85 ROIs x 41082 frames, 22.9 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    1 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 68438 camera frames
+  [PASS] pupil: bad frames                0.2 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               85 of 85 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 40 trials in 2 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/5/35), contrast 100 %, RewardDelay 1.5 s, lick window 0.1-3 s
+  NOTE: pump 1.5 s after the first lick (reward_rule = after_first_lick) is your statement, NOT confirmed in the rig code
+  licks: 1343 (one line fits 39 of 40 trials within 20 ms (Arduino 0.072 % slow)); 208 bouts, 167 isolated
+  pumps: none 7, at onset 0, onset + delay 2, at first lick 0, first lick + delay 31
+  hits 29 of 40 (72 %) | lick classes: spontaneous wait 86, grey break 0, hit 29, miss 11 | grey breaks 0
+ROIs: 44 signal-like, 40 noise-like, 1 neuropil-limited; population mean = 44 ROIs (best dF/F); ball: coverage 100%, running 55% of covered time
+Blebs: 16 spots, 4 with calcium-like transients (left out) -> 12 used | raw brightness 3.8 x the ROIs
+  square       blebs -0.000 dF/F (shifted onsets: +0.000, p 0.895)
+  square        40 trials | population response -0.012 dF/F (shifted onsets: -0.000, p 0.649) | movement removed -0.029 (p 0.180) | reliable ROIs (p < 0.01): 0 of 85
+1 common mode (response 0-3 s, dF/F):  signal-like miss -0.085 (SEM 0.036) hit NaN | noise-like (41 ROIs) miss -0.012 (SEM 0.015) hit NaN | blebs miss +0.005 hit -0.002
+2 axon level before the square, miss minus hit (-8..-5 / -5..-3 / -3..-0.5 s): -0.069 -0.058 -0.050  (SEM 0.053 0.054 0.054 )
+   wait length (s)            miss   23.94  hit   22.03  (t +0.3)
+   time-outs in the wait      miss    1.36  hit    1.03  (t +0.5)
+   previous trial hit         miss    0.68  hit    0.72  (t -0.3)
+   trials since last hit      miss    0.27  hit    0.38  (t -0.6)
+   time since last pump (s)   miss   36.58  hit   40.16  (t -0.5)
+   position in session        miss    0.47  hit    0.53  (t -0.5)
+   miss response after a miss -0.169 (n 3), after a hit -0.043 (n 7)
+   body channels: ear, back, chest, snout, headtop, ball, all
+
+3 miss coefficient (dF/F), pooled over the three recordings, label permutation inside sub-sessions (3000)
+   none                 -0.104  (chance 95% [-0.056, +0.045], p 0.0007)
+   behaviour            -0.021  (chance 95% [-0.036, +0.031], p 0.2249)
+   history              -0.114  (chance 95% [-0.056, +0.047], p 0.0003)
+   behaviour + history  -0.024  (chance 95% [-0.037, +0.032], p 0.1969)
+
+5 miss trials by the outcome of the trial before (response 0-3 s; axon level -3..-0.5 s before the onset)
+   AnimalRB24_261104_1540: after hit -0.123 (n 17, pre-level -0.007) | after miss +0.014 (n 15, pre-level -0.049)
+   AnimalRB24_261105_1423: after hit -0.152 (n 12, pre-level +0.057) | after miss +0.001 (n 3, pre-level +0.023)
+   AnimalRB24_261105_1520: after hit -0.043 (n 7, pre-level -0.109) | after miss -0.169 (n 3, pre-level -0.022)
+   pooled response   after hit -0.117 (n 36) minus after miss -0.014 (n 21) = -0.103 (chance 95% [-0.098, +0.074], p 0.0217)
+   pooled pre-level  after hit -0.005 (n 36) minus after miss -0.035 (n 21) = +0.030 (chance 95% [-0.105, +0.122], p 0.6558)
+
+4 time (s from the square) at which the miss-aligned mean reaches half of its minimum in 0-4 s (baseline -3..-0.5 s; bootstrap over trials, median [2.5 97.5])
+  RB24 11-04 1540 (32 misses):  axon -0.4 [-1.6 1.6]  whisk -1.0 [-2.8 2.0]  pad -1.2 [-3.0 1.6]  pupil -0.4 [-3.0 2.4]  loco 0.0 [-2.8 2.0] | axon minus whisking +0.2 [-2.8 +3.5]
+  RB24 11-05 1423 (15 misses):  axon 0.8 [-3.0 1.8]  whisk 0.6 [-3.0 2.5]  pad 0.8 [-3.0 2.8]  pupil 1.4 [-0.4 2.6]  loco 0.6 [-3.0 1.0] | axon minus whisking +0.0 [-4.2 +3.8]
+  RB24 11-05 1520 (11 misses):  axon -0.6 [-3.0 0.8]  whisk -3.0 [-3.0 0.4]  pad -2.8 [-3.0 1.2]  pupil 0.2 [-3.0 1.5]  loco -3.0 [-3.0 1.0] | axon minus whisking +2.2 [-2.2 +3.8]

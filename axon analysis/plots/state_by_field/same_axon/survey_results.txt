@@ -1,0 +1,7 @@
+local match of the day-1 (11-05 15:20) fibres: r (2nd best peak) / km off the whole-field shift / ACCEPTED or rejected
+three-check verdict of the recording: 11-06 13:17: can't tell: signal or length; 11-09 15:06: follows; 11-11 14:52: follows weakly; 11-11 16:26: does not follow; 11-12 14:08: not in the table; 11-23 14:10: not in the table; 11-23 14:59: not in the table
+fibre    11-06 13:17       11-09 15:06       11-11 14:52       11-11 16:26       11-12 14:08       11-23 14:10       11-23 14:59      
+fibre 0  0.80(0.38) 0.0 OK 0.47(0.36) 1.2 OK 0.52(0.41) 1.6 OK 0.54(0.39) 1.5 OK 0.51(0.33) 1.1 OK 0.33(0.32) 29.9 no 0.35(0.33) 28.7 no
+fibre 2  0.87(0.51) 0.2 OK 0.75(0.53) 1.8 OK 0.62(0.52) 1.7 no 0.70(0.51) 1.7 OK 0.66(0.61) 7.6 no 0.68(0.52) 1.5 OK 0.63(0.52) 1.7 OK
+fibre 13 0.89(0.45) 0.2 OK 0.55(0.41) 0.4 OK 0.64(0.47) 1.0 OK 0.67(0.50) 1.0 OK 0.48(0.44) 9.6 no 0.41(0.34) 36.2 no 0.38(0.36) 11.9 no
+fibre 4  0.90(0.60) 0.3 OK 0.44(0.44) 13.2 no 0.60(0.56) 28.8 no 0.64(0.54) 1.0 no 0.61(0.39) 1.0 OK 0.44(0.41) 29.3 no 0.45(0.44) 22.7 no

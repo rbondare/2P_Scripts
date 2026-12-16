@@ -1,0 +1,91 @@
+
+=================== AnimalRB24_261104_1540 (proposed blebs) ===================
+
+RB24 11-04 1540  (AnimalRB24_261104_1540)
+  [PASS] traces: time base                122 ROIs x 85483 frames, 47.5 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 142417 camera frames
+  [PASS] pupil: bad frames                0.1 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               122 of 122 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 90 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/7/83), contrast 100 %, RewardDelay 0 s, lick window 1.1-2 s
+  licks: 4721 (one line fits 90 of 90 trials within 20 ms (Arduino 0.072 % slow)); 683 bouts, 377 isolated
+  pumps: none 13, at onset 7, onset + delay 0, at first lick 70, first lick + delay 0
+  hits 58 of 90 (64 %) | lick classes: spontaneous wait 249, grey break 19, hit 58, miss 32 | grey breaks 3
+ROIs: 65 signal-like, 50 noise-like, 7 neuropil-limited; population mean = 65 ROIs (best dF/F); ball: coverage 100%, running 60% of covered time
+Blebs: using 30 AUTOMATIC PROPOSALS that you have not checked (P.blebs = 'proposed')
+Blebs: 30 spots, 3 with calcium-like transients (left out) -> 27 used | raw brightness 3.5 x the ROIs
+  square       blebs -0.009 dF/F (shifted onsets: -0.000, p 0.106)
+  square        12 trials | population response -0.083 dF/F (shifted onsets: -0.003, p 0.018) | movement removed -0.063 (p 0.030) | reliable ROIs (p < 0.01): 0 of 122
+  square       blebs -0.009 dF/F (shifted onsets: -0.000, p 0.106)
+  square        12 trials | population response -0.070 dF/F (shifted onsets: -0.002, p 0.035) | movement removed -0.056 (p 0.042) | reliable ROIs (p < 0.01): 0 of 122
+strict misses 12 | axons -0.083 (p 0.018) | 27 blebs -0.009 (p 0.106, chance [-0.010 +0.010]) | axons after bleb regression -0.070 (p 0.035, R2 0.20)
+  single blebs: 18 of 27 below 0, range [-0.075 +0.039] | single axon ROIs: 52 of 65 below 0, median -0.091 | matched blebs -0.001 | SD bleb 0.184 axon 0.276 | bright x3.5, fs 30.0
+
+=================== AnimalRB24_261105_1423 (picked blebs) ===================
+
+RB24 11-05 1423  (AnimalRB24_261105_1423)
+  [PASS] traces: time base                63 ROIs x 95513 frames, 53.1 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 159113 camera frames
+  [PASS] pupil: bad frames                0.8 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               63 of 63 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 90 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/10/80), contrast 100 %, RewardDelay 1.5 s, lick window 0.1-3 s
+  NOTE: pump 1.5 s after the first lick (reward_rule = after_first_lick) is your statement, NOT confirmed in the rig code
+  licks: 5581 (one line fits 89 of 90 trials within 20 ms (Arduino 0.072 % slow)); 935 bouts, 512 isolated
+  pumps: none 12, at onset 0, onset + delay 2, at first lick 0, first lick + delay 76
+  hits 75 of 90 (83 %) | lick classes: spontaneous wait 380, grey break 32, hit 75, miss 15 | grey breaks 3
+ROIs: 47 signal-like, 16 noise-like, 0 neuropil-limited; population mean = 47 ROIs (best dF/F); ball: coverage 100%, running 45% of covered time
+Blebs: 21 spots, 9 with calcium-like transients (left out) -> 12 used | raw brightness 2.7 x the ROIs
+  square       blebs +0.014 dF/F (shifted onsets: -0.000, p 0.017)
+  square        14 trials | population response -0.110 dF/F (shifted onsets: +0.002, p 0.013) | movement removed -0.044 (p 0.187) | reliable ROIs (p < 0.01): 0 of 63
+  square       blebs +0.014 dF/F (shifted onsets: -0.000, p 0.017)
+  square        14 trials | population response -0.093 dF/F (shifted onsets: +0.002, p 0.021) | movement removed -0.039 (p 0.236) | reliable ROIs (p < 0.01): 0 of 63
+strict misses 14 | axons -0.110 (p 0.013) | 12 blebs +0.014 (p 0.017, chance [-0.012 +0.012]) | axons after bleb regression -0.093 (p 0.021, R2 0.03)
+  single blebs: 3 of 12 below 0, range [-0.043 +0.095] | single axon ROIs: 44 of 47 below 0, median -0.101 | matched blebs +0.001 | SD bleb 0.199 axon 0.316 | bright x2.7, fs 30.0
+
+=================== AnimalRB24_261105_1520 (picked blebs) ===================
+
+RB24 11-05 1520  (AnimalRB24_261105_1520)
+  [PASS] traces: time base                85 ROIs x 41082 frames, 22.9 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    1 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 68438 camera frames
+  [PASS] pupil: bad frames                0.2 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               85 of 85 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 40 trials in 2 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/5/35), contrast 100 %, RewardDelay 1.5 s, lick window 0.1-3 s
+  NOTE: pump 1.5 s after the first lick (reward_rule = after_first_lick) is your statement, NOT confirmed in the rig code
+  licks: 1343 (one line fits 39 of 40 trials within 20 ms (Arduino 0.072 % slow)); 208 bouts, 167 isolated
+  pumps: none 7, at onset 0, onset + delay 2, at first lick 0, first lick + delay 31
+  hits 29 of 40 (72 %) | lick classes: spontaneous wait 86, grey break 0, hit 29, miss 11 | grey breaks 0
+ROIs: 44 signal-like, 40 noise-like, 1 neuropil-limited; population mean = 44 ROIs (best dF/F); ball: coverage 100%, running 55% of covered time
+Blebs: 16 spots, 4 with calcium-like transients (left out) -> 12 used | raw brightness 3.8 x the ROIs
+  square       blebs -0.001 dF/F (shifted onsets: -0.000, p 0.884)
+  square         9 trials | population response -0.104 dF/F (shifted onsets: +0.000, p 0.031) | movement removed -0.066 (p 0.079) | reliable ROIs (p < 0.01): 0 of 85
+  square       blebs -0.001 dF/F (shifted onsets: -0.000, p 0.884)
+  square         9 trials | population response -0.113 dF/F (shifted onsets: -0.000, p 0.018) | movement removed -0.078 (p 0.048) | reliable ROIs (p < 0.01): 0 of 85
+strict misses 9 | axons -0.104 (p 0.031) | 12 blebs -0.001 (p 0.884, chance [-0.016 +0.016]) | axons after bleb regression -0.113 (p 0.018, R2 0.09)
+  single blebs: 5 of 12 below 0, range [-0.056 +0.051] | single axon ROIs: 40 of 44 below 0, median -0.105 | matched blebs -0.012 | SD bleb 0.184 axon 0.303 | bright x3.8, fs 30.0
+saved miss_bleb_strict.mat

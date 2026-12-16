@@ -7,6 +7,8 @@
 %   1 load + checks | 2 trials, licks, reward rule | 3 traces and behaviour | 4 overview, trials and licking | 5 ROIs
 %   6 correlations with the shuffled control | 7 grey breaks (spontaneous) | 8 square responses (single trials, averages, hit vs miss)
 %   9 lick classes | 10 pupil dilations | 11 saccades | 12 licking starts (spout) or movement starts (no spout) | 13 running starts | 14 summary
+%   15 regression: how much of the axon signal do whisking, pupil, face, locomotion, licking, square onset, pump, grey vs task explain (held-out R2);
+%      do licks predict the axons, bout by bout (share of bouts with a response against shifted bouts, raw and beyond movement)
 %
 % Passive recordings: the lick parts (4 raster, 9, licking starts) are skipped automatically and movement starts are used instead.
 %   (3b control blebs, 4b example traces)
@@ -51,6 +53,11 @@ P.blebs      = 'picked';           % 'picked' (your clicks) | 'proposed' (automa
 P.bleb_pick_if_missing = true;     % open the picking window when this recording has no picks yet (v4_bleb_pick(session) to change them later)
 % --- example traces
 P.trace_win  = [];                 % [t0 t1] s from the start of the recording; [] = picked automatically
+% --- regression and lick-bout analysis (section 15; every default in v4_defaults.m)
+P.enc_lags   = [-3 4.2];           % lags (s) of the behaviour columns: < 0 = the axon follows the behaviour, > 0 = the axon leads it
+P.enc_n_null = 100;                % chance of the regression: population signal shifted >= 2 min, this many times
+P.lp_n_shift = 1000;               % chance of the lick-bout analysis: all bout times shifted together, this many times
+P.lp_prct    = 95;                 % a bout "has a response" above this percentile of the chance responses
 
 %% 1. Load and checks
 session = v4_sessions(session, P, 'task');
@@ -189,6 +196,18 @@ xc = C.xc;
 for b = xc.beh
     if isfield(xc, b{1}); d = xc.(b{1}); fprintf('  axon vs %-7s peak r %+.2f at %+.1f s, shift p %.3f\n', b{1}, d.peak_r, d.peak_lag, d.p); end
 end
+
+%% 15. Regression: what explains the axon signal?  Do licks predict it, bout by bout?
+% Ridge regression of the population signal and of every signal-like ROI on whisking, pupil, face motion, locomotion (ball, where usable), licking, square onset,
+% pump (only pumps that depend on the licking) and grey vs task, scored on held-out minutes (engine of paper/encoding.py): each predictor alone, what it adds that
+% no other has, and the same per epoch.  Then: does a lick bout come with an axon response, how OFTEN (share of bouts above the 95th percentile of shifted bouts),
+% raw and beyond what the movements predict.  Figures 15a / 15b, tables Enc.tbl and Lpred.tbl.  Checks: v4_encoding_check.
+Enc = v4_encoding(D, G, T, P);
+if Enc.ok; disp(Enc.tbl); end
+v4_fig_encoding(D, G, P, T, Enc);
+Lpred = v4_lick_predict(D, G, T, P, Enc);
+if Lpred.ok; disp(Lpred.tbl); end
+v4_fig_lick_predict(D, G, P, T, Enc, Lpred);
 
 function v = iff_(c, a, b)
 if c; v = a; else; v = b; end

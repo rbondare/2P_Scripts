@@ -1,0 +1,75 @@
+
+=================== AnimalRB23_261112_1746 ===================
+
+RB23 11-12 1746  (AnimalRB23_261112_1746)
+  [PASS] traces: time base                86 ROIs x 110237 frames, 61.2 min at 30.00 Hz
+  [WARN] traces: finite                   16.137 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 182305 camera frames
+  [PASS] pupil: bad frames                0.6 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               86 of 86 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [WARN] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 60 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/31/29), contrast 100 %, RewardDelay 0 s, lick window 0.1-2 s
+  licks: 5350 (one line fits 58 of 60 trials within 20 ms (Arduino 0.073 % slow)); 759 bouts, 496 isolated
+  pumps: none 10, at onset 31, onset + delay 0, at first lick 19, first lick + delay 0
+  hits 32 of 60 (53 %) | lick classes: spontaneous wait 436, grey break 12, hit 32, miss 28 | grey breaks 2
+Fewer than 3 signal-like ROIs: the population mean uses ALL ROIs
+ROIs: 0 signal-like, 86 noise-like, 0 neuropil-limited; population mean = 86 ROIs (best dF/F); ball: coverage 100%, running 88% of covered time
+Partial recording: ROIs classified on the valid 51.4 min -> 22 signal-like of 86
+--- all: 49 trials
+  square        49 trials | population response -0.013 dF/F (shifted onsets: +0.000, p 0.234) | movement removed -0.010 (p 0.324) | reliable ROIs (p < 0.01): 0 of 86
+--- hit: 26 trials
+  square        26 trials | population response -0.011 dF/F (shifted onsets: -0.000, p 0.495) | movement removed -0.015 (p 0.296) | reliable ROIs (p < 0.01): 0 of 86
+--- miss: 23 trials
+  square        23 trials | population response -0.015 dF/F (shifted onsets: +0.000, p 0.301) | movement removed -0.004 (p 0.791) | reliable ROIs (p < 0.01): 0 of 86
+--- nolick03: 19 trials
+  square        19 trials | population response -0.015 dF/F (shifted onsets: +0.000, p 0.350) | movement removed -0.003 (p 0.845) | reliable ROIs (p < 0.01): 0 of 86
+--- miss_L3: 8 trials
+  square         8 trials | population response -0.017 dF/F (shifted onsets: -0.001, p 0.477) | movement removed -0.006 (p 0.764) | reliable ROIs (p < 0.01): 0 of 86
+--- miss_L2: 15 trials
+  square        15 trials | population response -0.014 dF/F (shifted onsets: +0.001, p 0.425) | movement removed -0.002 (p 0.868) | reliable ROIs (p < 0.01): 0 of 86
+--- hit_L3: 15 trials
+  square        15 trials | population response -0.016 dF/F (shifted onsets: -0.000, p 0.433) | movement removed -0.017 (p 0.376) | reliable ROIs (p < 0.01): 0 of 86
+--- hit_L2: 11 trials
+  square        11 trials | population response -0.004 dF/F (shifted onsets: +0.000, p 0.878) | movement removed -0.013 (p 0.509) | reliable ROIs (p < 0.01): 0 of 86
+AnimalRB23_261112_1746 done in 25 s
+
+ALL DONE
+
+=================== AnimalRB23_261112_1746 ===================
+
+RB23 11-12 1746  (AnimalRB23_261112_1746)
+  [PASS] traces: time base                86 ROIs x 110237 frames, 61.2 min at 30.00 Hz
+  [WARN] traces: finite                   16.137 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 182305 camera frames
+  [PASS] pupil: bad frames                0.6 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               86 of 86 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [WARN] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 60 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/31/29), contrast 100 %, RewardDelay 0 s, lick window 0.1-2 s
+  licks: 5350 (one line fits 58 of 60 trials within 20 ms (Arduino 0.073 % slow)); 759 bouts, 496 isolated
+  pumps: none 10, at onset 31, onset + delay 0, at first lick 19, first lick + delay 0
+  hits 32 of 60 (53 %) | lick classes: spontaneous wait 436, grey break 12, hit 32, miss 28 | grey breaks 2
+Fewer than 3 signal-like ROIs: the population mean uses ALL ROIs
+ROIs: 0 signal-like, 86 noise-like, 0 neuropil-limited; population mean = 86 ROIs (best dF/F); ball: coverage 100%, running 88% of covered time
+Partial recording: ROIs classified on the valid 51.4 min -> 22 signal-like of 86
+  miss lick              events  19, matched  19 | naive +0.006 | matched -0.013 (chance -0.002, 95% [-0.041 +0.043], p 0.575) | adj -0.013
+  miss whisk             events  19, matched  19 | naive +0.006 | matched +0.006 (chance -0.002, 95% [-0.050 +0.039], p 0.701) | adj +0.006
+  miss whisk+lick        events  19, matched  19 | naive +0.006 | matched -0.030 (chance +0.000, 95% [-0.039 +0.043], p 0.126) | adj -0.030
+  miss whisk+lick+pupil  events  19, matched  18 | naive +0.006 | matched -0.026 (chance -0.001, 95% [-0.035 +0.038], p 0.216) | adj -0.027
+  miss all               events  19, matched  17 | naive +0.006 | matched -0.008 (chance +0.003, 95% [-0.037 +0.036], p 0.598) | adj -0.009
+AnimalRB23_261112_1746 done in 71 s
+
+ALL DONE

@@ -1,0 +1,36 @@
+panel,item,value
+a,trials miss / hit,58 / 162
+a,"response 0-3 s, miss, per recording (1540, 1423, 1520)",-0.057 / -0.115 / -0.078
+a,"response 0-3 s, hit, per recording",+0.023 / +0.016 / +0.013
+a,mean miss / hit,-0.083 / +0.017
+a,"movement removed, miss / hit (mean)",-0.052 / -0.009
+b,"RB24 11-04 1540 miss / hit response, n, shifted-onset p (miss)","-0.057 / +0.023, n 32 / 58, p 0.007 (hit p 0.223)"
+b,"RB24 11-05 1423 miss / hit response, n, shifted-onset p (miss)","-0.115 / +0.016, n 15 / 75, p 0.007 (hit p 0.437)"
+b,"RB24 11-05 1520 miss / hit response, n, shifted-onset p (miss)","-0.078 / +0.013, n 11 / 29, p 0.083 (hit p 0.621)"
+b,"RB24 11-06 1317 miss / hit response, n, shifted-onset p (miss)","+0.015 / -0.014, n 35 / 85, p 0.487 (hit p 0.247)"
+b,"RB24 11-09 1506 miss / hit response, n, shifted-onset p (miss)","+0.018 / -0.026, n 61 / 58, p 0.288 (hit p 0.128)"
+b,"RB24 11-11 1452 miss / hit response, n, shifted-onset p (miss)","+0.036 / -0.018, n 24 / 45, p 0.244 (hit p 0.373)"
+b,"RB24 11-11 1626 miss / hit response, n, shifted-onset p (miss)","+0.016 / +0.025, n 20 / 20, p 0.629 (hit p 0.451)"
+b,"RB23 11-12 1746 miss / hit response, n, shifted-onset p (miss)","-0.011 / -0.008, n 28 / 32, p 0.136 (hit p 0.358)"
+c,"axon level 0-3 s, miss events / matched controls (mean of 3 recordings)",-0.100 / -0.031
+c,"events / matched events per recording (1540, 1423, 1520)",32 of 32 / 15 of 15 / 11 of 11
+d,"level outcome, matched on nothing (unmatched): miss minus controls, chance range, p","-0.104 [-0.050, +0.046], p 0.003"
+d,"level outcome, matched on licking: miss minus controls, chance range, p","-0.105 [-0.070, +0.051], p 0.007"
+d,"level outcome, matched on whisking: miss minus controls, chance range, p","-0.047 [-0.060, +0.047], p 0.113"
+d,"level outcome, matched on whisking + licking: miss minus controls, chance range, p","-0.069 [-0.049, +0.044], p 0.010"
+d,"level outcome, matched on + pupil state: miss minus controls, chance range, p","-0.059 [-0.055, +0.057], p 0.037"
+d,"level outcome, matched on all behaviours: miss minus controls, chance range, p","-0.059 [-0.039, +0.055], p 0.013"
+d,"change outcome, matched on nothing (unmatched): miss minus controls, chance range, p","-0.084 [-0.046, +0.050], p 0.003"
+d,"change outcome, matched on licking: miss minus controls, chance range, p","-0.074 [-0.059, +0.054], p 0.010"
+d,"change outcome, matched on whisking: miss minus controls, chance range, p","-0.055 [-0.048, +0.045], p 0.037"
+d,"change outcome, matched on whisking + licking: miss minus controls, chance range, p","-0.040 [-0.048, +0.056], p 0.126"
+d,"change outcome, matched on + pupil state: miss minus controls, chance range, p","-0.048 [-0.053, +0.053], p 0.066"
+d,"change outcome, matched on all behaviours: miss minus controls, chance range, p",not estimable
+d,share of the unmatched drop removed by whisking + licking (level / change),33 % / 52 %
+d,share removed by whisking only (level / change),55 % / 35 %
+d,five recordings without a drop: unmatched / whisking + licking (level),"+0.028 / +0.018 (chance [-0.027, +0.033], p 0.259)"
+d,"hits matched on whisking + licking, per recording (1540, 1423, 1520)",+0.041 / -0.068 / -0.050
+e,"trials, hit / miss",161 / 58
+e,"correlation whisking change vs axon response, per recording (1540, 1423, 1520)",0.59 / 0.65 / 0.82
+e,share of misses / hits in the lowest whisking bin,36 % / 10 %
+e,axon response per bin (lowest to highest whisking),-0.154 / -0.019 / -0.006 / -0.015 / -0.045 / +0.196

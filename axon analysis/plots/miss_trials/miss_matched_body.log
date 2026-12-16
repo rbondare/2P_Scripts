@@ -1,0 +1,85 @@
+
+=================== AnimalRB24_261105_1423 ===================
+
+RB24 11-05 1423  (AnimalRB24_261105_1423)
+  [PASS] traces: time base                63 ROIs x 95513 frames, 53.1 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 159113 camera frames
+  [PASS] pupil: bad frames                0.8 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               63 of 63 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 90 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/10/80), contrast 100 %, RewardDelay 1.5 s, lick window 0.1-3 s
+  NOTE: pump 1.5 s after the first lick (reward_rule = after_first_lick) is your statement, NOT confirmed in the rig code
+  licks: 5581 (one line fits 89 of 90 trials within 20 ms (Arduino 0.072 % slow)); 935 bouts, 512 isolated
+  pumps: none 12, at onset 0, onset + delay 2, at first lick 0, first lick + delay 76
+  hits 75 of 90 (83 %) | lick classes: spontaneous wait 380, grey break 32, hit 75, miss 15 | grey breaks 3
+ROIs: 47 signal-like, 16 noise-like, 0 neuropil-limited; population mean = 47 ROIs (best dF/F); ball: coverage 100%, running 45% of covered time
+  miss whisk+lick        events  15, matched  15 | naive -0.063 | matched -0.092 (chance +0.000, 95% [-0.091 +0.094], p 0.050) | adj -0.092
+  miss whisk+lick+body   events  15, matched  15 | naive -0.063 | matched -0.015 (chance -0.002, 95% [-0.104 +0.085], p 0.781) | adj -0.021
+  miss whisk+lick+trunk  events  15, matched  15 | naive -0.063 | matched +0.010 (chance -0.004, 95% [-0.101 +0.089], p 0.767) | adj +0.001
+  miss every+body        events  15, matched  10 | naive -0.063 | matched -0.004 (chance +0.007, 95% [-0.090 +0.099], p 0.831) | adj -0.004
+AnimalRB24_261105_1423 done in 28 s
+
+=================== AnimalRB24_261105_1520 ===================
+
+RB24 11-05 1520  (AnimalRB24_261105_1520)
+  [PASS] traces: time base                85 ROIs x 41082 frames, 22.9 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    1 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 68438 camera frames
+  [PASS] pupil: bad frames                0.2 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               85 of 85 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 40 trials in 2 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/5/35), contrast 100 %, RewardDelay 1.5 s, lick window 0.1-3 s
+  NOTE: pump 1.5 s after the first lick (reward_rule = after_first_lick) is your statement, NOT confirmed in the rig code
+  licks: 1343 (one line fits 39 of 40 trials within 20 ms (Arduino 0.072 % slow)); 208 bouts, 167 isolated
+  pumps: none 7, at onset 0, onset + delay 2, at first lick 0, first lick + delay 31
+  hits 29 of 40 (72 %) | lick classes: spontaneous wait 86, grey break 0, hit 29, miss 11 | grey breaks 0
+ROIs: 44 signal-like, 40 noise-like, 1 neuropil-limited; population mean = 44 ROIs (best dF/F); ball: coverage 100%, running 55% of covered time
+  miss whisk+lick        events  11, matched  11 | naive -0.173 | matched -0.110 (chance -0.002, 95% [-0.123 +0.095], p 0.053) | adj -0.108
+  miss whisk+lick+body   events  11, matched  11 | naive -0.173 | matched -0.129 (chance -0.001, 95% [-0.118 +0.110], p 0.023) | adj -0.123
+  miss whisk+lick+trunk  events  11, matched  11 | naive -0.173 | matched -0.125 (chance +0.000, 95% [-0.102 +0.103], p 0.013) | adj -0.123
+  miss every+body        events  11, matched   8 | naive -0.173 | matched -0.088 (chance +0.001, 95% [-0.097 +0.091], p 0.066) | adj -0.086
+AnimalRB24_261105_1520 done in 11 s
+
+=================== AnimalRB24_261104_1540 ===================
+
+RB24 11-04 1540  (AnimalRB24_261104_1540)
+  [PASS] traces: time base                122 ROIs x 85483 frames, 47.5 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 142417 camera frames
+  [PASS] pupil: bad frames                0.1 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               122 of 122 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 90 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/7/83), contrast 100 %, RewardDelay 0 s, lick window 1.1-2 s
+  licks: 4721 (one line fits 90 of 90 trials within 20 ms (Arduino 0.072 % slow)); 683 bouts, 377 isolated
+  pumps: none 13, at onset 7, onset + delay 0, at first lick 70, first lick + delay 0
+  hits 58 of 90 (64 %) | lick classes: spontaneous wait 249, grey break 19, hit 58, miss 32 | grey breaks 3
+ROIs: 65 signal-like, 50 noise-like, 7 neuropil-limited; population mean = 65 ROIs (best dF/F); ball: coverage 100%, running 60% of covered time
+  miss whisk+lick        events  32, matched  32 | naive -0.075 | matched -0.006 (chance -0.001, 95% [-0.057 +0.050], p 0.860) | adj -0.006
+  miss whisk+lick+body   events  32, matched  32 | naive -0.075 | matched -0.008 (chance +0.001, 95% [-0.051 +0.048], p 0.734) | adj -0.007
+  miss whisk+lick+trunk  events  32, matched  31 | naive -0.075 | matched +0.011 (chance +0.001, 95% [-0.049 +0.044], p 0.688) | adj +0.013
+  miss every+body        events  32, matched  20 | naive -0.075 | matched -0.053 (chance +0.005, 95% [-0.041 +0.056], p 0.033) | adj -0.052
+AnimalRB24_261104_1540 done in 29 s
+
+ALL DONE
