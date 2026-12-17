@@ -1,6 +1,6 @@
 """Figure (draft, strict miss = no lick at all 0-3 s): after a miss the LC-axon population falls, the control blebs do not.
 
-    miniforge3\\python.exe -B fig_miss_dip_strict.py      (needs paper_miss_data_strict.mat from export_paper_data.m and miss_bleb_strict.mat from miss_bleb_traces.m)
+    miniforge3\\python.exe -B fig_miss_dip_strict.py      (needs paper_miss_data_strict.mat from export_paper_data.m, miss_bleb_strict.mat from miss_bleb_traces.m and miss_pupil.mat from miss_pupil.m)
 
 a  hit and strict miss aligned to the square: axons, control blebs (same scale), whisking, licking; unbinned frames, mean +- SEM over three recordings
 b  response 0-3 s of miss and hit in ALL eight level 2.5-3 recordings
@@ -8,6 +8,8 @@ c  is it an artefact?  per recording: axons, axons with the blebs regressed out,
 d  miss windows and windows of the same recording with the same whisking and licking (matched controls)
 e  miss minus matched controls for the ladder of matching sets, two outcome definitions
 f  trial by trial: axon response against the whisking change
+g  trial by trial: axon response against the pupil change, hit and miss dots with a fitted line each; the three recordings with the drop
+h  the same for the five recordings without it
 The first version with the task's own miss definition is fig_miss_dip.py / FigureMissDip.png (unchanged).
 """
 import os, sys, csv
@@ -22,7 +24,9 @@ MISS, MISS_LIGHT, HIT, CTRL, WHISKER = '#B5341B', '#DDA79D', INK, '#9a9a9a', '#8
 BLEB = '#3C7A89'
 d = sio.loadmat(os.path.join(ADIR, 'paper_miss_data_strict.mat'), squeeze_me=True)
 e = sio.loadmat(os.path.join(ADIR, 'miss_bleb_strict.mat'), squeeze_me=True)
-H = 9.8
+H0, EXTRA = 9.8, 4.65                      # height of panels a-f, and of the pupil panels under them (inches)
+H = H0 + EXTRA
+Y = lambda v: (v * H0 + EXTRA) / H          # a height given as a fraction of panels a-f -> fraction of the page
 REC = ['11-04\n15:40', '11-05\n14:23', '11-05\n15:20']
 q = lambda v: ('%+.3f' % v).replace('-', '\u2212')
 
@@ -62,6 +66,20 @@ def bar_chance(ax, x, val, lo, hi, colour, w=0.36):
         ax.plot([x - w / 4, x + w / 4], [lo, lo], color=WHISKER, lw=0.9, zorder=4); ax.plot([x - w / 4, x + w / 4], [hi, hi], color=WHISKER, lw=0.9, zorder=4)
 
 
+def pupil_regression(ax, P, i, xlim, ylim):
+    """one dot per trial: axon response against pupil change, one least-squares line for hits and one for misses (drawn over each group's own range)"""
+    x, y = np.asarray(P['trial_ev'][i], float), np.asarray(P['trial_amp'][i], float)
+    miss = np.asarray(P['trial_miss'][i]).astype(bool); ok = np.isfinite(x) & np.isfinite(y)
+    ax.axhline(0, color=INK2, lw=0.4, zorder=1); ax.axvline(0, color=INK2, lw=0.4, zorder=1)
+    for isel, dot, line, z in ((ok & ~miss, '#9d9d9d', HIT, 2), (ok & miss, '#cf5a45', MISS, 3)):
+        ax.plot(x[isel], y[isel], 'o', ms=2.4, mew=0, color=dot, alpha=0.85, zorder=z)
+        k, c = np.polyfit(x[isel], y[isel], 1); xx = np.array([x[isel].min(), x[isel].max()])
+        ax.plot(xx, k * xx + c, color='white', lw=2.8, zorder=4, solid_capstyle='butt')
+        ax.plot(xx, k * xx + c, color=line, lw=1.4, zorder=5, solid_capstyle='butt')
+    ax.set_xlim(*xlim); ax.set_ylim(*ylim); ax.set_xticks([-1, 0, 1])
+    ax.annotate('r = %.2f' % P['r_change'][i], xy=(0, 1), xycoords='axes fraction', xytext=(3, -3), textcoords='offset points', va='top', fontsize=8.5, fontweight='bold', color=INK)
+
+
 def main(titles):
     pc.style()
     fig = plt.figure(figsize=(7.2, H))
@@ -70,7 +88,7 @@ def main(titles):
     NUM = []
 
     # ------------------------------------------------------------------ a
-    ga = fig.add_gridspec(1, 1, left=0.085, right=0.475, top=0.945, bottom=0.55)[0]
+    ga = fig.add_gridspec(1, 1, left=0.085, right=0.475, top=Y(0.945), bottom=Y(0.55))[0]
     axa = trace_axes(fig, ga, [[(t, e['a_axon_hit'], HIT, 'hit (n = %d)' % nh), (t, e['a_axon_miss'], MISS, 'miss (n = %d)' % nm)],
                                [(t, e['a_bleb_hit'], HIT, ''), (t, e['a_bleb_miss'], MISS, '')],
                                [(t, e['a_whisk_hit'], HIT, ''), (t, e['a_whisk_miss'], MISS, '')],
@@ -84,7 +102,7 @@ def main(titles):
             ('a', 'movement removed, miss / hit (mean)', '%s / %s' % (q(d['a_respmv_miss'].mean()), q(d['a_respmv_hit'].mean())))]
 
     # ------------------------------------------------------------------ b
-    gb = fig.add_gridspec(1, 1, left=0.585, right=0.985, top=0.945, bottom=0.79)[0]
+    gb = fig.add_gridspec(1, 1, left=0.585, right=0.985, top=Y(0.945), bottom=Y(0.79))[0]
     axb = fig.add_subplot(gb)
     n = len(d['b_obs_miss']); xs = list(range(7)) + [7.6]
     axb.axvspan(-0.55, 2.55, color=BAND_C, lw=0, zorder=0)
@@ -106,7 +124,7 @@ def main(titles):
         NUM.append(('b', '%s miss / hit response, n, shifted-onset p (miss)' % str(d['b_short'][i]), '%s / %s, n %d / %d, p %.3f (hit p %.3f)' % (q(d['b_obs_miss'][i]), q(d['b_obs_hit'][i]), d['b_n_miss'][i], d['b_n_hit'][i], d['b_p_miss'][i], d['b_p_hit'][i])))
 
     # ------------------------------------------------------------------ c  (blebs)
-    gc = fig.add_gridspec(1, 2, left=0.585, right=0.985, top=0.70, bottom=0.575, width_ratios=[1.75, 1], wspace=0.45)
+    gc = fig.add_gridspec(1, 2, left=0.585, right=0.985, top=Y(0.70), bottom=Y(0.575), width_ratios=[1.75, 1], wspace=0.45)
     axc1, axc2 = fig.add_subplot(gc[0]), fig.add_subplot(gc[1])
     x = np.arange(3)
     for i in range(3):
@@ -131,7 +149,7 @@ def main(titles):
             np.sum(np.asarray(e['f_units_bleb'][i]) < 0), e['f_n_bleb'][i], np.sum(np.asarray(e['f_units_axon'][i]) < 0), e['f_n_axon'][i], e['f_r2'][i], e['f_sd_bleb'][i], e['f_sd_axon'][i])))
 
     # ------------------------------------------------------------------ d
-    gd = fig.add_gridspec(1, 1, left=0.085, right=0.355, top=0.45, bottom=0.06)[0]
+    gd = fig.add_gridspec(1, 1, left=0.085, right=0.355, top=Y(0.45), bottom=Y(0.06))[0]
     axd = trace_axes(fig, gd, [[(t, e['c_axon_ctrl'], CTRL, 'same whisking\n+ licking'), (t, e['c_axon_event'], MISS, 'miss')],
                                [(t, e['c_bleb_ctrl'], CTRL, ''), (t, e['c_bleb_event'], MISS, '')],
                                [(t, e['c_whisk_ctrl'], CTRL, ''), (t, e['c_whisk_event'], MISS, '')],
@@ -144,7 +162,7 @@ def main(titles):
             ('d', 'blebs, miss minus matched controls, per recording', ' / '.join(q(v) for v in e['f_bleb_matched']))]
 
     # ------------------------------------------------------------------ e
-    ge = fig.add_gridspec(1, 1, left=0.455, right=0.715, top=0.45, bottom=0.18)[0]
+    ge = fig.add_gridspec(1, 1, left=0.455, right=0.715, top=Y(0.45), bottom=Y(0.18))[0]
     axe = fig.add_subplot(ge)
     names = ['none', 'licking', 'whisking', 'whisking + licking', '+ pupil state', 'all behaviours']
     xt, xl = [], []
@@ -172,7 +190,7 @@ def main(titles):
     NUM.append(('e', 'hits matched on whisking + licking, per recording (1540, 1423, 1520)', ' / '.join(q(v) for v in d['d_hit_whisk_lick'])))
 
     # ------------------------------------------------------------------ f
-    gf = fig.add_gridspec(2, 1, left=0.80, right=0.985, top=0.45, bottom=0.095, height_ratios=[1, 2.6], hspace=0.1)
+    gf = fig.add_gridspec(2, 1, left=0.80, right=0.985, top=Y(0.45), bottom=Y(0.095), height_ratios=[1, 2.6], hspace=0.1)
     axf1, axf2 = fig.add_subplot(gf[0]), fig.add_subplot(gf[1])
     rows = [(np.asarray(d['e_whisk_%d' % k], float), np.asarray(d['e_amp_%d' % k], float), np.asarray(d['e_hit_%d' % k]).astype(bool)) for k in (1, 2, 3)]
     W = np.concatenate([r[0] for r in rows]); A = np.concatenate([r[1] for r in rows]); Hh = np.concatenate([r[2] for r in rows])
@@ -196,6 +214,36 @@ def main(titles):
     pc.letter(fig, axf1, 'f', dx=0.5, dy=0.46)
     NUM += [('f', 'trials, hit / strict miss', '%d / %d' % (Hh.sum(), (~Hh).sum())), ('f', 'correlation whisking change vs axon response, per recording (1540, 1423, 1520)', ' / '.join('%.2f' % v for v in rr)),
             ('f', 'share of misses / hits in the lowest whisking bin', '%.0f %% / %.0f %%' % (low1, low1h)), ('f', 'axon response per bin (lowest to highest whisking)', ' / '.join(q(v) for v in mA))]
+    # ------------------------------------------------------------------ g, h  (axon response against pupil change)
+    P = sio.loadmat(os.path.join(ADIR, 'miss_pupil.mat'), squeeze_me=True)
+    X = np.concatenate([np.asarray(v, float) for v in P['trial_ev']]); A_ = np.concatenate([np.asarray(v, float) for v in P['trial_amp']])
+    xlim = (np.nanmin(X) - 0.1, np.nanmax(X) + 0.1); ylim = (np.nanmin(A_) - 0.05, np.nanmax(A_) + 0.2)
+    names = ['11-04 15:40', '11-05 14:23', '11-05 15:20', '11-06 13:17', '11-09 15:06', '11-11 14:52', '11-11 16:26', 'RB23 11-12']
+    for letter, which, top, bot, wsp in (('g', (0, 1, 2), 4.10, 2.62, 0.08), ('h', (3, 4, 5, 6, 7), 1.70, 0.42, 0.10)):
+        grid = fig.add_gridspec(1, len(which), left=0.085, right=0.985, top=top / H, bottom=bot / H, wspace=wsp)
+        for k, i in enumerate(which):
+            axg = fig.add_subplot(grid[k])
+            pupil_regression(axg, P, i, xlim, ylim)
+            narrow = len(which) > 3
+            same = q(P['rec_adj'][i]); raw = q(P['rec_raw'][i])
+            sub = ('miss \u2212 hit %s\nsame pupil %s (p %.2f)' if narrow else 'miss \u2212 hit %s; at the same pupil change %s (p %.3f)') % (raw, same, P['rec_adj_p'][i])
+            axg.annotate(sub, xy=(0, 1), xycoords='axes fraction', xytext=(0, 2.5), textcoords='offset points', fontsize=5.4 if narrow else 5.8, color=INK2, va='bottom')
+            axg.annotate('%s   %d hit / %d miss' % (names[i], P['n_hit'][i], P['n_miss'][i]) if not narrow else names[i],
+                         xy=(0, 1), xycoords='axes fraction', xytext=(0, 18 if narrow else 11), textcoords='offset points', fontsize=6.3, fontweight='bold', va='bottom')
+            if k == 0:
+                axg.set_ylabel('axon response 0-3 s (dF/F)', labelpad=1)
+                first = axg
+            else:
+                axg.tick_params(labelleft=False)
+            if k == len(which) // 2: axg.set_xlabel('pupil change 0-3 s (session SD)', labelpad=1)
+            if letter == 'g' and k == 0:
+                axg.plot([], [], 'o-', color=HIT, ms=2.6, mew=0, lw=1.4, markerfacecolor='#9d9d9d', label='hit trials, fit'); axg.plot([], [], 'o-', color=MISS, ms=2.6, mew=0, lw=1.4, markerfacecolor='#cf5a45', label='miss trials, fit')
+                axg.legend(loc='lower right', fontsize=5.4, handlelength=1.4, borderaxespad=0.1)
+            NUM.append((letter, '%s: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p)' % names[i],
+                        'r %.2f; %s (%.3f) / %s (%.3f), n %d / %d' % (P['r_change'][i], raw, P['rec_raw_p'][i], same, P['rec_adj_p'][i], P['n_hit'][i], P['n_miss'][i])))
+        y_title = (top + (0.40 if letter == 'g' else 0.47)) / H
+        fig.text(first.get_position().x0, y_title, titles[letter], fontsize=7.5, fontweight='bold', va='bottom')
+        fig.text(first.get_position().x0 - 0.5 / 7.2, y_title, letter, fontsize=10, fontweight='bold', va='bottom')
     pc.save(fig, 'FigureMissDip_strict')
     fmt = lambda a: ', '.join(q(v) for v in a)
     open(os.path.join(ADIR, 'FigureMissDip_strict_legend.md'), 'w', encoding='utf-8').write(f"""# Figure (draft). After a miss the LC-axon population falls; the control blebs do not
@@ -210,6 +258,9 @@ Blebs of 11-05 14:23 and 15:20 are hand-picked; **those of 11-04 15:40 are autom
 **d**, Miss windows and windows of the same recording with the same whisking and licking (within 0.5 SD), never within -3 to +12 s of a square.
 **e**, Miss minus matched controls for increasing matching sets, mean of three recordings; grey line = 95 % of the whole design shifted in time. Left: axon level 0-3 s; right: change from the -3 to -0.5 s baseline.
 **f**, Hit and miss trials pooled, six bins of the whisking change 0-3 s.
+**g, h**, One dot per trial: axon response 0-3 s against the change of the pupil area (session z-score) from the -3 to -0.5 s baseline to 0-3 s; a least-squares line for hits and one for misses, each over its own range;
+r over all trials of the recording. 'Same pupil' = miss minus hit in a model with one common slope for the pupil change; p from hit / miss labels shuffled within sub-sessions.
+LC activity is thought to drive the pupil, so the relation does not show that the pupil causes the axon drop. The '+ pupil state' matching set of e uses the pupil before the square only.
 
 - Miss response per recording: {fmt(d['a_resp_miss'])} dF/F (p {', '.join('%.3f' % v for v in d['b_p_miss'][:3])}); hit {fmt(d['a_resp_hit'])}.
 - Bleb response per recording: {fmt(e['f_bleb'])}; axons with blebs regressed out: {fmt(e['f_axon_res'])}.
@@ -229,7 +280,9 @@ TITLES = {'a': 'After a miss the axons fall, the blebs do not',
           'c': 'The dip is not in the blebs',
           'd': 'Windows with the same whisking\nand licking dip less',
           'e': 'How much is left after matching\ndepends on what is matched',
-          'f': 'Misses are among the\nquietest trials, where\naxons are lowest'}
+          'f': 'Misses are among the\nquietest trials, where\naxons are lowest',
+          'g': 'Axons follow the pupil: at the same pupil change the 11-05 miss dip about halves, the 11-04 one stays',
+          'h': 'Recordings without a drop: at the same pupil change, misses do not differ from hits'}
 
 if __name__ == '__main__':
     pc.OUT = ADIR                                              # this draft goes to plots/miss_trials, not into the paper folder

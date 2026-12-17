@@ -1,0 +1,19 @@
+pupil, session SD units.  p = hit / miss labels shuffled within sub-sessions
+RB24_261104_1540       n 58/12 | pre: hit -0.19 miss -0.67 (p 0.010) | during: hit -0.20 miss -0.67 (p 0.008) | change: hit -0.00 miss -0.01 (p 0.990) | change_late: hit +0.02 miss +0.00 (p 0.862)
+RB24_261105_1423       n 75/14 | pre: hit -0.25 miss -0.16 (p 0.621) | during: hit -0.23 miss -0.33 (p 0.580) | change: hit +0.02 miss -0.16 (p 0.011) | change_late: hit +0.05 miss -0.25 (p 0.001)
+RB24_261105_1520       n 29/ 9 | pre: hit +0.07 miss +0.05 (p 0.975) | during: hit +0.08 miss -0.28 (p 0.390) | change: hit +0.01 miss -0.33 (p 0.045) | change_late: hit +0.04 miss -0.31 (p 0.058)
+RB24_261106_1317       n 85/34 | pre: hit -0.14 miss +0.29 (p 0.053) | during: hit -0.18 miss +0.31 (p 0.015) | change: hit -0.04 miss +0.02 (p 0.268) | change_late: hit -0.03 miss +0.05 (p 0.230)
+RB24_261109_1506       n 58/60 | pre: hit -0.23 miss -0.01 (p 0.063) | during: hit -0.35 miss +0.06 (p 0.000) | change: hit -0.12 miss +0.07 (p 0.002) | change_late: hit -0.10 miss +0.09 (p 0.007)
+RB24_261111_1452       n 45/22 | pre: hit -0.25 miss +0.15 (p 0.008) | during: hit -0.28 miss +0.15 (p 0.004) | change: hit -0.03 miss +0.01 (p 0.474) | change_late: hit -0.01 miss +0.03 (p 0.481)
+RB24_261111_1626       n 20/19 | pre: hit -0.14 miss -0.07 (p 0.858) | during: hit -0.17 miss -0.04 (p 0.664) | change: hit -0.03 miss +0.04 (p 0.485) | change_late: hit -0.03 miss +0.01 (p 0.702)
+RB23_261112_1746       n 26/19 | pre: hit -0.15 miss -0.23 (p 0.588) | during: hit -0.15 miss -0.12 (p 0.878) | change: hit -0.00 miss +0.10 (p 0.133) | change_late: hit +0.01 miss +0.06 (p 0.428)
+
+correlation across trials with the axon response (1540 1423 1520 | others): pupil change +0.61 +0.61 +0.55 +0.21 +0.58 +0.05 +0.30 +0.17 | pupil before -0.16 -0.36 -0.38 -0.10 -0.32 +0.07 -0.08 -0.03
+
+axon response, miss minus hit (dF/F), 196 trials (35 misses), same trials in every model
+  adjusted for nothing                -0.125 (p 0.000)
+  adjusted for pupil before           -0.132 (p 0.000)
+  adjusted for pupil change           -0.079 (p 0.005)
+  adjusted for pupil before + change  -0.086 (p 0.001)
+  adjusted for whisking change        -0.031 (p 0.201)
+  adjusted for whisking + pupil       -0.021 (p 0.312)

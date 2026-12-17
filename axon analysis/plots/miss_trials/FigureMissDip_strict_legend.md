@@ -10,6 +10,9 @@ Blebs of 11-05 14:23 and 15:20 are hand-picked; **those of 11-04 15:40 are autom
 **d**, Miss windows and windows of the same recording with the same whisking and licking (within 0.5 SD), never within -3 to +12 s of a square.
 **e**, Miss minus matched controls for increasing matching sets, mean of three recordings; grey line = 95 % of the whole design shifted in time. Left: axon level 0-3 s; right: change from the -3 to -0.5 s baseline.
 **f**, Hit and miss trials pooled, six bins of the whisking change 0-3 s.
+**g, h**, One dot per trial: axon response 0-3 s against the change of the pupil area (session z-score) from the -3 to -0.5 s baseline to 0-3 s; a least-squares line for hits and one for misses, each over its own range;
+r over all trials of the recording. 'Same pupil' = miss minus hit in a model with one common slope for the pupil change; p from hit / miss labels shuffled within sub-sessions.
+LC activity is thought to drive the pupil, so the relation does not show that the pupil causes the axon drop. The '+ pupil state' matching set of e uses the pupil before the square only.
 
 - Miss response per recording: −0.083, −0.110, −0.104 dF/F (p 0.018, 0.013, 0.031); hit +0.023, +0.016, +0.013.
 - Bleb response per recording: −0.009, +0.014, −0.001; axons with blebs regressed out: −0.070, −0.093, −0.113.

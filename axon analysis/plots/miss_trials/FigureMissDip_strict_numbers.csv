@@ -41,3 +41,11 @@ f,"trials, hit / strict miss",161 / 35
 f,"correlation whisking change vs axon response, per recording (1540, 1423, 1520)",0.57 / 0.65 / 0.83
 f,share of misses / hits in the lowest whisking bin,49 % / 10 %
 f,axon response per bin (lowest to highest whisking),−0.157 / −0.018 / +0.007 / −0.014 / −0.044 / +0.207
+g,11-04 15:40: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p),"r 0.61; −0.111 (0.047) / −0.110 (0.013), n 58 / 12"
+g,11-05 14:23: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p),"r 0.61; −0.132 (0.007) / −0.058 (0.144), n 75 / 14"
+g,11-05 15:20: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p),"r 0.55; −0.132 (0.047) / −0.065 (0.317), n 29 / 9"
+h,11-06 13:17: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p),"r 0.21; +0.031 (0.236) / +0.025 (0.327), n 85 / 34"
+h,11-09 15:06: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p),"r 0.58; +0.047 (0.046) / +0.007 (0.740), n 58 / 60"
+h,11-11 14:52: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p),"r 0.05; +0.057 (0.103) / +0.057 (0.111), n 45 / 22"
+h,11-11 16:26: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p),"r 0.30; −0.000 (0.999) / −0.017 (0.812), n 20 / 19"
+h,RB23 11-12: pupil change vs axon response r; miss - hit as it is (p) / at the same pupil change (p),"r 0.17; −0.003 (0.879) / −0.009 (0.670), n 26 / 19"

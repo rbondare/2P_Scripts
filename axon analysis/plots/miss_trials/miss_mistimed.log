@@ -1,0 +1,42 @@
+
+=================== AnimalRB24_261104_1540 ===================
+
+RB24 11-04 1540  (AnimalRB24_261104_1540)
+  [PASS] traces: time base                122 ROIs x 85483 frames, 47.5 min at 30.00 Hz
+  [PASS] traces: finite                   0.000 % NaN in dF/F
+  [WARN] imaging: gaps                    2 gap(s) > 1.5 frames
+  [PASS] triggers: timing problems        TimingProblems = 0
+  [PASS] camera behaviour                 142417 camera frames
+  [PASS] pupil: bad frames                0.1 %
+  [PASS] jaw motion trace                 Behav.JawME present
+  [PASS] stimulus: corridor blocks        corridor blocks have no trial analysis
+  [PASS] stimulus: interrupted blocks     0 interrupted (excluded from the trial analysis unless use_interrupted)
+  [PASS] suite2p footprints               122 of 122 ROIs matched to Fall.mat
+  [PASS] whisker csv                      needed for the movement starts
+  [PASS] extras (jaw rhythm, body motion) run v4_functions/export_v4_extras.py
+
+Task: 90 trials in 3 sub-sessions, GUI level 2.5 (trial levels 1/2/3: 0/7/83), contrast 100 %, RewardDelay 0 s, lick window 1.1-2 s
+  licks: 4721 (one line fits 90 of 90 trials within 20 ms (Arduino 0.072 % slow)); 683 bouts, 377 isolated
+  pumps: none 13, at onset 7, onset + delay 0, at first lick 70, first lick + delay 0
+  hits 58 of 90 (64 %) | lick classes: spontaneous wait 249, grey break 19, hit 58, miss 32 | grey breaks 3
+ROIs: 65 signal-like, 50 noise-like, 7 neuropil-limited; population mean = 65 ROIs (best dF/F); ball: coverage 100%, running 60% of covered time
+trials 90, imaged 90 | hit 58, nolick 14, mistimed 18 (lick window 1.1-2 s, square 2.02 s)
+  square        58 trials | population response +0.023 dF/F (shifted onsets: +0.001, p 0.223) | movement removed -0.001 (p 0.995) | reliable ROIs (p < 0.01): 0 of 122
+hit       n 58 | axon 0-3 s +0.023 (p 0.223) | movement removed -0.001 (p 0.995)
+  square        14 trials | population response -0.074 dF/F (shifted onsets: -0.003, p 0.023) | movement removed -0.061 (p 0.034) | reliable ROIs (p < 0.01): 0 of 122
+nolick    n 14 | axon 0-3 s -0.074 (p 0.023) | movement removed -0.061 (p 0.034)
+  square        18 trials | population response -0.043 dF/F (shifted onsets: +0.001, p 0.105) | movement removed -0.040 (p 0.087) | reliable ROIs (p < 0.01): 0 of 122
+mistimed  n 18 | axon 0-3 s -0.043 (p 0.105) | movement removed -0.040 (p 0.087)
+  nolick minus mistimed (pop_amp): -0.033  (nolick -0.077 +- 0.069, mistimed -0.044 +- 0.024), permutation p 0.690
+  nolick minus mistimed (mv): -0.017  (nolick -0.060 +- 0.061, mistimed -0.044 +- 0.015), permutation p 0.847
+  behaviour (0-3 s change | level before the onset):
+    whisk  | hit      +0.22 (pre -0.07) | nolick   -0.20 (pre -0.74) | mistimed -0.00 (pre -0.19)
+    pad    | hit      +0.12 (pre -0.00) | nolick   -0.16 (pre -0.74) | mistimed +0.08 (pre -0.19)
+    pupil  | hit      -0.00 (pre -0.19) | nolick   -0.07 (pre -0.72) | mistimed -0.03 (pre -0.15)
+    jaw    | hit      +0.42 (pre -0.19) | nolick   -0.35 (pre -0.69) | mistimed +0.07 (pre -0.27)
+    loco   | hit      +0.13 (pre -0.04) | nolick   -0.12 (pre -0.57) | mistimed -0.15 (pre +0.00)
+    lick   | hit      +0.50 (pre -0.22) | nolick   -0.19 (pre -0.24) | mistimed +0.04 (pre -0.14)
+  licks on..off the square, mistimed: median 1 (range 1-7); in the 2 s before the onset: nolick 2.1, mistimed 2.2, hit 2.2
+  trial level: nolick L2 1 L3 13 | mistimed L2 2 L3 16 | pump by the script rule: nolick 1, mistimed 18
+
+DONE
