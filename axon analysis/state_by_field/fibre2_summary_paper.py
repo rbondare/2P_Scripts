@@ -2,6 +2,10 @@
 
     miniforge3\\python.exe -B fibre2_summary_paper.py          whole recordings   (same inputs as fibre2_summary_figure.py; Z: only read)
     miniforge3\\python.exe -B fibre2_summary_paper.py equal    every day cut to the length of the shortest (its first 22.9 min), output ..._23min
+    ... add  nopupil  to build the behaviour state from running and whisker-pad motion only, output ..._nopupil
+DEFAULT = NO time shifts: panel c / d and every r at lag 0 on the recorded clocks, the pupil (if in the state) at its own time; outputs end in _lag0.
+    ... add  bars  to draw panel c as bars (r of the axon with running / whisker pad / pupil / state on their own, all seconds and running seconds only, at lag 0; chance ticks) instead of the scatter plots
+    ... add  legacy  for the old assumptions (state with the pupil advanced by 1 s, r at the best lag of -2..+3 s per day); only on the user's explicit request; outputs without _lag0
 
 c (three small scatter plots) and d (cross-correlogram) share the bottom row.  Size 7.1 x 7.7 in (double column).
 Output  plots/state_by_field/maxproj_fibres/fibre2_summary_paper.png (450 dpi) + .pdf (editable text)
@@ -12,6 +16,8 @@ from scipy import ndimage as ndi
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+import csv
+from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle, Patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -56,20 +62,79 @@ def zoom(ax, z, outline, bar=False):
     if bar: scalebar(ax, T3.HX - 1.2, T3.HY - 1.2, 5.0, '5 µm')
 
 
-def first_part(days, n0):
-    """every day cut to its first n0 seconds; r, chance and lag computed again on what is left (same function as maxproj_fibre_coupling.one)"""
+def state_run_face(name, n, pupil=False, advance=0):
+    """behaviour state without the pupil: recipe of why_1106_blocks_analysis.state_trace on running and whisker-pad motion only (1-s values, each minus its running median over +-150 s, z-scored, PC1 over the
+    WHOLE recording; with two z-scored variables PC1 is their average).  pupil=True adds the pupil, shifted earlier by `advance` s (0 = no shift; advance=1 reproduces the old stored state, used to test this function).
+    -> state (first n s), weights"""
+    B = SA.FB.usable(name); tc = B['tc']; X = SA.sbf.xs_vars(name, ['FacePadME', 'PupilArea', 'PupilBad']); nn = int(tc[-1])
+    face = np.log(np.maximum(np.asarray(X['FacePadME'], float), 1e-6)); pup = np.asarray(X['PupilArea'], float); pup = np.where((np.asarray(X['PupilBad'], float) > 0) | (pup <= 0), np.nan, pup)
+    parts = [SA.PL.slow_removed(SA.PL.bins(B['run'].astype(float), tc, nn)), SA.PL.slow_removed(SA.PL.bins(face, tc, nn))]
+    if pupil: p1 = SA.PL.bins(pup, tc, nn); parts.append(SA.PL.slow_removed(np.r_[p1[advance:], [np.nan] * advance] if advance else p1))
+    Mx = np.array(parts); ok = np.isfinite(Mx).all(0)
+    Z = np.where(ok, (Mx - Mx[:, ok].mean(1, keepdims=True)) / (Mx[:, ok].std(1, keepdims=True) + 1e-12), 0.0)
+    u = np.linalg.svd(Z[:, ok], full_matrices=False)[0]; pc = u[:, 0] if u[0, 0] >= 0 else -u[:, 0]
+    st = np.where(ok, pc @ Z, np.nan); out = np.full(n, np.nan); k = min(n, len(st)); out[:k] = st[:k]
+    return out, pc
+
+
+def link0(x, y, seed, n=500):
+    """r at lag 0 and the 95th percentile of |r| at lag 0 after circular shifts of >= 60 s of the axon (pauses_look.link without the search over lags)"""
+    ok = np.isfinite(x) & np.isfinite(y); x = np.where(ok, x - x[ok].mean(), 0.0); y = np.where(ok, y - y[ok].mean(), 0.0)
+    x = x / (np.sqrt((x ** 2).sum()) + 1e-12); y = y / (np.sqrt((y ** 2).sum()) + 1e-12); rng = np.random.default_rng(seed)
+    return float(np.dot(x, y)), float(np.percentile([abs(np.dot(np.roll(x, int(rng.integers(60, len(x) - 60))), y)) for _ in range(n)], 95))
+
+
+def first_part(days, n0, lag0=False):
+    """every day cut to its first n0 seconds (n0 = None: whole recording); r, chance and lag computed again on what is left (same function as maxproj_fibre_coupling.one); lag0: r at lag 0 only, no search over lags"""
     out = []
     for k, d in enumerate(days):
-        x1 = d['x1'][:n0]; beh = {key: v[:n0] for key, v in d['beh'].items()}; run = np.nan_to_num(beh['run']) > 0.5
-        r, ch, lag = SA.link_stats(x1, beh['state'], seed=k); rr, rch, _ = SA.link_stats(x1, beh['state'], mask=run, seed=k + 100)
-        out.append(dict(d, n=n0, x1=x1, good=d['good'][:n0], beh=beh, o=dict(d['o'], r=r, chance=ch, lag=lag, r_run=rr, chance_run=rch, pct_run=100 * float(run.mean()))))
+        m = n0 if n0 else d['n']
+        x1 = d['x1'][:m]; beh = {key: v[:m] for key, v in d['beh'].items()}; run = np.nan_to_num(beh['run']) > 0.5
+        if lag0:
+            r, ch = link0(x1, beh['state'], k); lag = 0; rr, rch = link0(np.where(run, x1, np.nan), np.where(run, beh['state'], np.nan), k + 100)
+        else: r, ch, lag = SA.link_stats(x1, beh['state'], seed=k); rr, rch, _ = SA.link_stats(x1, beh['state'], mask=run, seed=k + 100)
+        out.append(dict(d, n=m, x1=x1, good=d['good'][:m], beh=beh, o=dict(d['o'], r=r, chance=ch, lag=lag, r_run=rr, chance_run=rch, pct_run=100 * float(run.mean()))))
     return out
 
 
-def main(equal=False):
+BARS = [('Running', 'hp_run'), ('Whisker pad', 'hp_face'), ('Pupil', 'hp_pupil'), ('State', 'state')]
+
+
+def draw_bars(fig, days, yc, hc, cx):
+    """panel c as bars: r (lag 0) of the axon with each behaviour on its own, over all seconds and over the running seconds only; ticks = +-chance (95th percentile of |r| after circular shifts)"""
+    vals, rows = [], [['day', 'behaviour', 'seconds', 'n', 'r', 'chance']]
+    for k, d in enumerate(days):
+        x = d['x1']; run = np.nan_to_num(d['beh']['run']) > 0.5; one = []
+        for g, (name, key) in enumerate(BARS):
+            v = d['beh'][key]; fin = np.isfinite(x) & np.isfinite(v)
+            r, ch = link0(x, v, 40 * k + 4 * g); rr, rch = link0(np.where(run, x, np.nan), np.where(run, v, np.nan), 40 * k + 4 * g + 1)
+            one.append((name, r, ch, rr, rch)); lab = SS.label(d['name'])[:5]
+            rows += [[lab, name, 'all', int(fin.sum()), '%.3f' % r, '%.3f' % ch], [lab, name, 'running only', int((fin & run).sum()), '%.3f' % rr, '%.3f' % rch]]
+        assert d['o']['lag'] != 0 or abs(one[-1][1] - d['o']['r']) < 0.005, (d['name'], one[-1][1], d['o']['r'])         # the state bar is the r of the old panel c
+        vals.append(one)
+    for i, one in enumerate(vals):
+        col = T3.COL[i]; ax = box(fig, cx[i], yc, SW, hc); text(fig, cx[i] + SW / 2, yc - 0.08, SS.label(days[i]['name'])[:5], fontsize=7, fontweight='bold', color=col)
+        for g, (name, r, ch, rr, rch) in enumerate(one):
+            for j, (rv, cv, a) in enumerate(((r, ch, 1.0), (rr, rch, 0.4))):
+                y = 3 * g + j; ax.barh(y, rv, height=0.85, color=col, alpha=a, lw=0)
+                for sg in (-cv, cv): ax.plot([sg, sg], [y - 0.42, y + 0.42], color=PC.INK, lw=0.7, zorder=3)
+        ax.axvline(0, color=PC.INK2, lw=0.5); ax.set_xlim(-0.3, 0.7); ax.set_ylim(3 * len(one) - 0.3, -0.7); ax.set_xticks([0, 0.3, 0.6]); ax.tick_params(axis='y', length=0)
+        if i == 0: ax.set_yticks([3 * g + 0.5 for g in range(len(one))]); ax.set_yticklabels([o[0] for o in one], fontsize=6.5)
+        else: ax.set_yticks([])
+    text(fig, cx[1] + SW / 2, yc + hc + 0.27, 'Correlation with the axon (r)')
+    fig.legend(handles=[Patch(fc='#555555', label='All seconds'), Patch(fc='#555555', alpha=0.4, label='Running only'), Line2D([], [], color=PC.INK, marker='|', ls='', ms=5, label='Chance (±)')], loc='lower left',
+               bbox_to_anchor=(LEFT / W_IN, 0.004), ncol=3, fontsize=6, handlelength=0.9, columnspacing=0.8, borderaxespad=0, frameon=False)
+    with open(os.path.join(CP.OUT, 'fibre2_summary_c_bars_numbers.csv'), 'w', newline='') as fh: csv.writer(fh).writerows(rows)
+
+
+def main(equal=False, nopupil=False, legacy=False, bars=False):
     PC.style()                                  # after the imports: T3 sets its own rcParams
     res, geom, days = T3.load(); rng = np.random.default_rng(3)
-    if equal: days = first_part(days, min(d['n'] for d in days))
+    if nopupil or not legacy:                                   # a state other than the stored one (which has the pupil advanced by 1 s)
+        for d in days: d['beh'] = dict(d['beh'], state=state_run_face(d['name'], d['n'], pupil=not nopupil, advance=0)[0])
+    if bars:                                                    # the behaviours on their own (high-passed over the whole recording like the state), cut together with everything else
+        for d in days: d['beh'] = dict(d['beh'], hp_run=SA.PL.slow_removed(d['beh']['run']), hp_face=SA.PL.slow_removed(d['beh']['face']), hp_pupil=SA.PL.slow_removed(d['beh']['pupil']))
+    if equal or nopupil or not legacy: days = first_part(days, min(d['n'] for d in days) if equal else None, lag0=not legacy)
     fig = plt.figure(figsize=(W_IN, H_IN))
     letter = lambda s, y: text(fig, 0.03, y, s, fontsize=10, fontweight='bold', ha='left', va='top')
     sess = [SA.C.Sess(d['name'], SA.INV, rois=True) for d in days]; zooms = []
@@ -124,7 +189,7 @@ def main(equal=False):
     letter('b', yb)
 
     # ------------------------------------------------------------------ c: correlation plots
-    yc = yend + 0.42; hc = H_IN - yc - 0.38; cx = [LEFT + i * (SW + SGAP) for i in range(3)]      # c and d: one row
+    yc = yend + 0.42; hc = H_IN - yc - (0.62 if bars else 0.38); cx = [LEFT + i * (SW + SGAP) for i in range(3)]      # c and d: one row
     pts = []
     for d in days:
         o = d['o']; x = np.roll(d['beh']['state'], -int(o['lag'])); y = d['x1']; ok = np.isfinite(x) & np.isfinite(y)
@@ -132,7 +197,7 @@ def main(equal=False):
         pts.append((x, y, ok))
     xlim = [min(np.percentile(x[ok], 1.0) for x, y, ok in pts) - 0.2, max(np.percentile(x[ok], 99.5) for x, y, ok in pts) + 0.2]
     ylim = [min(np.percentile(y[ok], 0.5) for x, y, ok in pts) - 2, max(np.percentile(y[ok], 99.5) for x, y, ok in pts) + 6]
-    for i, (day, (x, y, ok)) in enumerate(zip(days, pts)):
+    for i, (day, (x, y, ok)) in (enumerate(zip(days, pts)) if not bars else []):
         o = day['o']; col = T3.COL[i]; ax = box(fig, cx[i], yc, SW, hc)
         text(fig, cx[i] + SW / 2, yc - 0.08, SS.label(day['name'])[:5], fontsize=7, fontweight='bold', color=col)
         ax.scatter(x[ok], y[ok], s=1.0, color=col, alpha=min(0.4, 1200.0 / ok.sum()), lw=0, rasterized=True)
@@ -146,8 +211,9 @@ def main(equal=False):
         ax.text(0.04, 0.97, ('r = %.2f' % o['r']).replace('-', '−'), transform=ax.transAxes, fontsize=7, color=col, va='top')
         if i == 0: ax.set_ylabel('Axon activity\n(% of brightness)')
         else: ax.set_yticklabels([])
-    text(fig, cx[1] + SW / 2, yc + hc + 0.27, 'Behaviour state (a.u.)')
+    if not bars: text(fig, cx[1] + SW / 2, yc + hc + 0.27, 'Behaviour state (a.u.)')
     letter('c', yc - 0.22)
+    if bars: draw_bars(fig, days, yc, hc, cx)
 
     # ------------------------------------------------------------------ d: cross-correlogram
     xd = cx[2] + SW + 0.52
@@ -165,11 +231,14 @@ def main(equal=False):
     ax.set_xlabel('Behaviour time relative to axon (s)', x=30 / 70); ax.set_ylabel('Correlation (r)', labelpad=1)
     text(fig, xd - 0.44, yc - 0.22, 'd', fontsize=10, fontweight='bold', ha='left', va='top')
 
-    p = os.path.join(CP.OUT, 'fibre2_summary_paper%s.png' % ('_23min' if equal else '')); fig.savefig(p, dpi=450); fig.savefig(p.replace('.png', '.pdf'), dpi=450); plt.close(fig); print(p)
+    p = os.path.join(CP.OUT, 'fibre2_summary_paper%s%s%s%s.png' % ('_23min' if equal else '', '_nopupil' if nopupil else '', '' if legacy else '_lag0', '_bars' if bars else '')); fig.savefig(p, dpi=450); fig.savefig(p.replace('.png', '.pdf'), dpi=450); plt.close(fig); print(p)
     for d, s0 in zip(days, stretches):
-        o = d['o']; print(SS.label(d['name']), '%.1f min | r %+.2f chance %.2f lag %+d | running only %+.2f (%.2f) | running %.0f %% | 5-min stretch from minute %.1f' % (
-            d['n'] / 60, o['r'], o['chance'], o['lag'], o['r_run'], o['chance_run'], 100 * np.nanmean(np.nan_to_num(d['beh']['run']) > 0.5), s0 / 60))
+        o = d['o']; x, st = d['x1'], d['beh']['state']; ok = np.isfinite(x) & np.isfinite(st); prof = []
+        for L in range(-2, 4):
+            a_, b_ = np.roll(st, -L), x; g = np.isfinite(a_) & np.isfinite(b_); prof.append(float(np.corrcoef(a_[g], b_[g])[0, 1]))
+        print(SS.label(d['name']), '%.1f min | r %+.2f chance %.2f lag %+d | running only %+.2f (%.2f) | running %.0f %% | 5-min stretch from minute %.1f | r at lags -2..+3: %s' % (
+            d['n'] / 60, o['r'], o['chance'], o['lag'], o['r_run'], o['chance_run'], 100 * np.nanmean(np.nan_to_num(d['beh']['run']) > 0.5), s0 / 60, ' '.join('%+.2f' % v for v in prof)))
 
 
 if __name__ == '__main__':
-    main(equal=sys.argv[1:] == ['equal'])
+    main(equal='equal' in sys.argv[1:], nopupil='nopupil' in sys.argv[1:], legacy='legacy' in sys.argv[1:], bars='bars' in sys.argv[1:])

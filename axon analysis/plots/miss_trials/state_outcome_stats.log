@@ -1,0 +1,105 @@
+recordings: [('RB24 11-04 1540', 58, 14), ('RB24 11-05 1423', 75, 14), ('RB24 11-05 1520', 29, 9), ('RB24 11-06 1317', 85, 34), ('RB24 11-09 1506', 58, 59), ('RB24 11-11 1452', 45, 22), ('RB24 11-11 1626', 20, 19), ('RB23 11-12 1746', 26, 22)]
+
+================ 1a  state before the square, AUC = P(state of a hit > state of an ignore), window -5..-0.5 s ================
+pupil  AUC 0.420 [0.370, 0.471] p 0.0048 (hit 396 / ignore 193, 8 rec)
+       per recording: 11-04 1540 0.72* | 11-05 1423 0.42 | 11-05 1520 0.51 | 11-06 1317 0.35* | 11-09 1506 0.42 | 11-11 1452 0.28* | 11-11 1626 0.44 | RB23 11-12 1746 0.52
+pad    AUC 0.538 [0.484, 0.594] p 0.1806 (hit 396 / ignore 193, 8 rec)
+       per recording: 11-04 1540 0.76* | 11-05 1423 0.55 | 11-05 1520 0.55 | 11-06 1317 0.63* | 11-09 1506 0.44 | 11-11 1452 0.46 | 11-11 1626 0.48 | RB23 11-12 1746 0.48
+whisk  AUC 0.482 [0.423, 0.540] p 0.5477 (hit 370 / ignore 171, 7 rec)
+       per recording: 11-04 1540 0.69* | 11-05 1423 0.55 | 11-05 1520 0.57 | 11-06 1317 0.40 | 11-09 1506 0.53 | 11-11 1452 0.30* | 11-11 1626 0.53
+loco   AUC 0.570 [0.493, 0.647] p 0.0754 (hit 220 / ignore 96, 4 rec)
+       per recording: 11-04 1540 0.65 | 11-05 1423 0.58 | 11-05 1520 0.56 | 11-09 1506 0.55
+axon   AUC 0.499 [0.446, 0.554] p 0.9650 (hit 396 / ignore 193, 8 rec)
+       per recording: 11-04 1540 0.61 | 11-05 1423 0.43 | 11-05 1520 0.58 | 11-06 1317 0.47 | 11-09 1506 0.52 | 11-11 1452 0.49 | 11-11 1626 0.43 | RB23 11-12 1746 0.50
+noise  AUC 0.460 [0.407, 0.512] p 0.1614 (hit 396 / ignore 193, 8 rec)
+       per recording: 11-04 1540 0.56 | 11-05 1423 0.40 | 11-05 1520 0.50 | 11-06 1317 0.36* | 11-09 1506 0.52 | 11-11 1452 0.50 | 11-11 1626 0.49 | RB23 11-12 1746 0.48
+jaw    AUC 0.525 [0.471, 0.579] p 0.3909 (hit 396 / ignore 193, 8 rec)
+       per recording: 11-04 1540 0.67 | 11-05 1423 0.56 | 11-05 1520 0.58 | 11-06 1317 0.47 | 11-09 1506 0.56 | 11-11 1452 0.38 | 11-11 1626 0.58 | RB23 11-12 1746 0.53
+lick   AUC 0.548 [0.494, 0.600] p 0.0770 (hit 396 / ignore 193, 8 rec)
+       per recording: 11-04 1540 0.51 | 11-05 1423 0.56 | 11-05 1520 0.60 | 11-06 1317 0.66* | 11-09 1506 0.46 | 11-11 1452 0.52 | 11-11 1626 0.62 | RB23 11-12 1746 0.51
+axon_cm AUC 0.538 [0.482, 0.591] p 0.1776 (hit 396 / ignore 193, 8 rec)
+       per recording: 11-04 1540 0.64 | 11-05 1423 0.45 | 11-05 1520 0.57 | 11-06 1317 0.62* | 11-09 1506 0.49 | 11-11 1452 0.53 | 11-11 1626 0.33 | RB23 11-12 1746 0.55
+
+---- sensitivity (pupil, pad, whisk, axon, noise) ----
+window -2..-0.5                                         pupil  AUC 0.423 [0.378, 0.477] p 0.0105 (hit 396 / ignore 193, 8 rec)
+window -2..-0.5                                         pad    AUC 0.524 [0.474, 0.575] p 0.3923 (hit 396 / ignore 193, 8 rec)
+window -2..-0.5                                         whisk  AUC 0.489 [0.431, 0.543] p 0.7241 (hit 370 / ignore 171, 7 rec)
+window -2..-0.5                                         axon   AUC 0.499 [0.439, 0.548] p 0.9570 (hit 396 / ignore 193, 8 rec)
+window -2..-0.5                                         axon_cm AUC 0.502 [0.446, 0.558] p 0.9285 (hit 396 / ignore 193, 8 rec)
+window -2..-0.5                                         noise  AUC 0.490 [0.434, 0.548] p 0.7441 (hit 396 / ignore 193, 8 rec)
+window -8..-0.5                                         pupil  AUC 0.410 [0.360, 0.459] p 0.0015 (hit 396 / ignore 193, 8 rec)
+window -8..-0.5                                         pad    AUC 0.534 [0.484, 0.587] p 0.2374 (hit 396 / ignore 193, 8 rec)
+window -8..-0.5                                         whisk  AUC 0.476 [0.426, 0.536] p 0.3913 (hit 370 / ignore 171, 7 rec)
+window -8..-0.5                                         axon   AUC 0.480 [0.430, 0.538] p 0.4678 (hit 396 / ignore 193, 8 rec)
+window -8..-0.5                                         axon_cm AUC 0.536 [0.482, 0.589] p 0.1879 (hit 396 / ignore 193, 8 rec)
+window -8..-0.5                                         noise  AUC 0.444 [0.399, 0.494] p 0.0405 (hit 396 / ignore 193, 8 rec)
+detrended per sub-session, shuffles within sub-session  pupil  AUC 0.454 [0.404, 0.503] p 0.0965 (hit 396 / ignore 193, 8 rec)
+detrended per sub-session, shuffles within sub-session  pad    AUC 0.532 [0.481, 0.584] p 0.2369 (hit 396 / ignore 193, 8 rec)
+detrended per sub-session, shuffles within sub-session  whisk  AUC 0.500 [0.446, 0.557] p 0.9945 (hit 370 / ignore 171, 7 rec)
+detrended per sub-session, shuffles within sub-session  axon   AUC 0.501 [0.450, 0.557] p 0.9780 (hit 396 / ignore 193, 8 rec)
+detrended per sub-session, shuffles within sub-session  axon_cm AUC 0.504 [0.451, 0.555] p 0.8931 (hit 396 / ignore 193, 8 rec)
+detrended per sub-session, shuffles within sub-session  noise  AUC 0.493 [0.442, 0.542] p 0.8081 (hit 396 / ignore 193, 8 rec)
+level-3 trials only (no free pump)                      pupil  AUC 0.415 [0.366, 0.479] p 0.0065 (hit 329 / ignore 134, 8 rec)
+level-3 trials only (no free pump)                      pad    AUC 0.576 [0.522, 0.636] p 0.0230 (hit 329 / ignore 134, 8 rec)
+level-3 trials only (no free pump)                      whisk  AUC 0.486 [0.428, 0.546] p 0.6812 (hit 314 / ignore 126, 7 rec)
+level-3 trials only (no free pump)                      axon   AUC 0.497 [0.436, 0.552] p 0.9305 (hit 329 / ignore 134, 8 rec)
+level-3 trials only (no free pump)                      axon_cm AUC 0.546 [0.481, 0.607] p 0.1534 (hit 329 / ignore 134, 8 rec)
+level-3 trials only (no free pump)                      noise  AUC 0.452 [0.394, 0.509] p 0.1274 (hit 329 / ignore 134, 8 rec)
+three early recordings (1540, 1423, 1520)               pupil  AUC 0.545 [0.445, 0.649] p 0.4448 (hit 162 / ignore 37, 3 rec)
+three early recordings (1540, 1423, 1520)               pad    AUC 0.632 [0.533, 0.735] p 0.0165 (hit 162 / ignore 37, 3 rec)
+three early recordings (1540, 1423, 1520)               whisk  AUC 0.605 [0.518, 0.709] p 0.0510 (hit 162 / ignore 37, 3 rec)
+three early recordings (1540, 1423, 1520)               axon   AUC 0.519 [0.430, 0.624] p 0.7556 (hit 162 / ignore 37, 3 rec)
+three early recordings (1540, 1423, 1520)               axon_cm AUC 0.541 [0.430, 0.646] p 0.4573 (hit 162 / ignore 37, 3 rec)
+three early recordings (1540, 1423, 1520)               noise  AUC 0.474 [0.387, 0.561] p 0.6497 (hit 162 / ignore 37, 3 rec)
+later five recordings                                   pupil  AUC 0.388 [0.332, 0.450] p 0.0010 (hit 234 / ignore 156, 5 rec)
+later five recordings                                   pad    AUC 0.513 [0.455, 0.574] p 0.6972 (hit 234 / ignore 156, 5 rec)
+later five recordings                                   whisk  AUC 0.448 [0.383, 0.515] p 0.1279 (hit 208 / ignore 134, 4 rec)
+later five recordings                                   axon   AUC 0.494 [0.433, 0.558] p 0.8426 (hit 234 / ignore 156, 5 rec)
+later five recordings                                   axon_cm AUC 0.537 [0.473, 0.598] p 0.2494 (hit 234 / ignore 156, 5 rec)
+later five recordings                                   noise  AUC 0.456 [0.390, 0.508] p 0.1709 (hit 234 / ignore 156, 5 rec)
+
+================ 1b  AUC in 1 s bins relative to the onset (bins after 0 contain the lick) ================
+pupil   0.39  0.40  0.41  0.42  0.43  0.42  0.42  0.42  0.40  0.38  0.39  0.41
+pad     0.53  0.52  0.49  0.51  0.52  0.50  0.53  0.51  0.47  0.52  0.56  0.56
+whisk   0.51  0.49  0.49  0.48  0.47  0.46  0.48  0.51  0.47  0.47  0.45  0.51
+axon    0.47  0.46  0.48  0.48  0.50  0.51  0.48  0.53  0.51  0.45  0.48  0.47
+axon_cm  0.53  0.52  0.53  0.52  0.55  0.55  0.51  0.52  0.51  0.49  0.53  0.53
+noise   0.44  0.43  0.44  0.45  0.46  0.46  0.48  0.51  0.50  0.45  0.44  0.44
+jaw     0.49  0.56  0.51  0.52  0.54  0.46  0.51  0.47  0.65  0.75  0.73  0.62
+lick    0.53  0.55  0.52  0.51  0.55  0.51  0.49  0.48  0.73  0.80  0.75  0.59
+bins     -8    -7    -6    -5    -4    -3    -2    -1     0     1     2     3
+
+================ 1c  cross-validated logistic model (recording intercepts), CV stratified AUC ================
+behaviour (pupil + pad + whisk)            CV AUC 0.577  (589 trials)
+axons only                                 CV AUC 0.479  (589 trials)
+behaviour + axons                          CV AUC 0.564  (589 trials)
+behaviour + axons, common mode removed     CV AUC 0.566  (589 trials)
+axons only, common mode removed            CV AUC 0.357  (589 trials)
+behaviour + noise-like ROIs (control)      CV AUC 0.561  (589 trials)
+behaviour + licks before the onset         CV AUC 0.576  (589 trials)
+pupil only                                 CV AUC 0.574  (589 trials)
+pad only                                   CV AUC 0.515  (589 trials)
+whisk only                                 CV AUC 0.466  (589 trials)
+axons added to behaviour: CV AUC 0.575 -> 0.568 (delta -0.007, shuffled-axon null mean -0.003, 95th +0.014, one-sided p 0.728)
+
+================ 2  P(hit) in five state bins (bins from each recording's own ranks; pooled hit rate per bin) ================
+pupil  hit rate by bin (low -> high state): 0.75 (89/118)  0.64 (76/119)  0.70 (80/115)  0.69 (82/119)  0.58 (69/118) | linear coef -0.24 (p 0.009), quadratic +0.03 (p 0.629) | outer bins 0.67 vs middle 0.67
+pad    hit rate by bin (low -> high state): 0.61 (72/118)  0.69 (82/119)  0.68 (78/115)  0.69 (82/119)  0.69 (82/118) | linear coef +0.16 (p 0.180), quadratic +0.05 (p 0.226) | outer bins 0.65 vs middle 0.69
+whisk  hit rate by bin (low -> high state): 0.67 (72/108)  0.68 (75/110)  0.73 (77/105)  0.67 (74/110)  0.67 (72/108) | linear coef -0.00 (p 0.987), quadratic +0.02 (p 0.678) | outer bins 0.67 vs middle 0.70
+loco   hit rate by bin (low -> high state): 0.60 (38/63)  0.64 (41/64)  0.74 (46/62)  0.77 (49/64)  0.73 (46/63) | linear coef +0.42 (p 0.022), quadratic +0.18 (p 0.113) | outer bins 0.67 vs middle 0.72
+axon   hit rate by bin (low -> high state): 0.69 (81/118)  0.69 (82/119)  0.60 (69/115)  0.71 (85/119)  0.67 (79/118) | linear coef -0.00 (p 0.999), quadratic -0.05 (p 0.322) | outer bins 0.68 vs middle 0.67
+axon_cm hit rate by bin (low -> high state): 0.65 (77/118)  0.63 (75/119)  0.68 (78/115)  0.70 (83/119)  0.70 (83/118) | linear coef +0.04 (p 0.700), quadratic -0.07 (p 0.132) | outer bins 0.68 vs middle 0.67
+noise  hit rate by bin (low -> high state): 0.71 (84/118)  0.72 (86/119)  0.63 (73/115)  0.63 (75/119)  0.66 (78/118) | linear coef -0.15 (p 0.185), quadratic +0.02 (p 0.747) | outer bins 0.69 vs middle 0.66
+common-mode-free axons added to behaviour: CV AUC 0.575 -> 0.562 (delta -0.013, null mean -0.004, 95th +0.010, one-sided p 0.904)
+
+================ does the pre-onset axon level follow the arousal state?  Pearson r across all imaged trials (window -5..-0.5 s) ================
+RB24 11-04 1540  beta 0.88 | axon vs pupil +0.23 pad +0.28 whisk +0.26 noise +0.81 | common-mode-free axon vs pupil +0.04 pad -0.13 whisk -0.20 noise -0.00
+RB24 11-05 1423  beta 0.97 | axon vs pupil +0.18 pad +0.40 whisk +0.41 noise +0.77 | common-mode-free axon vs pupil -0.03 pad +0.18 whisk +0.16 noise +0.00
+RB24 11-05 1520  beta 0.34 | axon vs pupil +0.05 pad +0.21 whisk +0.18 noise +0.43 | common-mode-free axon vs pupil -0.08 pad +0.10 whisk +0.04 noise +0.00
+RB24 11-06 1317  beta 0.66 | axon vs pupil +0.29 pad -0.01 whisk -0.07 noise +0.72 | common-mode-free axon vs pupil -0.10 pad -0.03 whisk -0.18 noise -0.00
+RB24 11-09 1506  beta 0.96 | axon vs pupil +0.41 pad +0.06 whisk +0.12 noise +0.83 | common-mode-free axon vs pupil +0.35 pad -0.12 whisk +0.07 noise +0.00
+RB24 11-11 1452  beta 0.78 | axon vs pupil +0.02 pad -0.10 whisk +0.03 noise +0.75 | common-mode-free axon vs pupil -0.13 pad +0.00 whisk -0.12 noise -0.00
+RB24 11-11 1626  beta 0.93 | axon vs pupil +0.29 pad +0.06 whisk +0.12 noise +0.90 | common-mode-free axon vs pupil -0.05 pad -0.12 whisk -0.12 noise -0.00
+RB23 11-12 1746  beta 0.91 | axon vs pupil +0.34 pad +0.42 noise +0.95 | common-mode-free axon vs pupil -0.32 pad +0.24 noise -0.00
+
+saved state_outcome_results.json

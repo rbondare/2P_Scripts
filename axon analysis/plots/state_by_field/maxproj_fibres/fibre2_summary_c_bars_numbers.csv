@@ -1,0 +1,25 @@
+day,behaviour,seconds,n,r,chance
+11-05,Running,all,1371,0.292,0.166
+11-05,Running,running only,988,0.204,0.183
+11-05,Whisker pad,all,1371,0.267,0.111
+11-05,Whisker pad,running only,988,0.110,0.113
+11-05,Pupil,all,1369,0.213,0.144
+11-05,Pupil,running only,986,0.076,0.118
+11-05,State,all,1369,0.307,0.150
+11-05,State,running only,986,0.183,0.133
+11-06,Running,all,1372,-0.207,0.150
+11-06,Running,running only,1301,-0.017,0.050
+11-06,Whisker pad,all,1372,-0.002,0.110
+11-06,Whisker pad,running only,1301,0.224,0.089
+11-06,Pupil,all,1371,0.117,0.144
+11-06,Pupil,running only,1300,0.239,0.138
+11-06,State,all,1371,-0.095,0.145
+11-06,State,running only,1300,0.268,0.103
+11-09,Running,all,1372,0.249,0.151
+11-09,Running,running only,1208,0.055,0.118
+11-09,Whisker pad,all,1372,0.193,0.090
+11-09,Whisker pad,running only,1208,-0.058,0.102
+11-09,Pupil,all,1367,0.605,0.171
+11-09,Pupil,running only,1204,0.568,0.130
+11-09,State,all,1367,0.362,0.131
+11-09,State,running only,1204,0.360,0.125

@@ -43,7 +43,7 @@ def compute(d, s0):
 def draw(D, win, path, zoom):
     L = ZOOM_S if zoom else STRETCH_S
     fig = plt.figure(figsize=(13.0, 9.4))
-    gs = GridSpec(5, 8, figure=fig, width_ratios=[1, 1, 0.17, 1, 1, 0.17, 1, 1], hspace=0.24, wspace=0.13, left=0.2, right=0.99, top=0.865, bottom=0.085)
+    gs = GridSpec(5, 8, figure=fig, width_ratios=[1, 1, 0.3, 1, 1, 0.3, 1, 1], hspace=0.24, wspace=0.42, left=0.2, right=0.99, top=0.895, bottom=0.085)
     xs = (lambda a: a) if zoom else (lambda a: a / 60.0)
     first = None; PCT = (0.05, 99.95) if zoom else (0.1, 99.9)
     for c, (day, w) in enumerate(zip(D, win)):
@@ -63,8 +63,8 @@ def draw(D, win, path, zoom):
         Lx[2].plot(t, mw, color=col, lw=0.9); Rx[2].plot(t, mn, color=col, lw=0.9)
         for ax in (Lx[0], Lx[1], Lx[2]): ax.axhline(0, color=PC.INK2, lw=0.5); ax.set_ylim(*yl)
         Rx[1].set_ylim(yl[0] + off, yl[1] + off); Rx[2].set_ylim(*lims(sn.ravel(), *PCT, pad=0.05))
-        Rx[0].axis('off'); Rx[0].text(0.5, 0.5, 'not subtracted:\nthe trace stays as in step 2', ha='center', va='center', fontsize=8.2, color=PC.INK2, transform=Rx[0].transAxes)
-        Lx[0].set_title('running median subtracted', fontsize=8.6, color=PC.INK2, pad=3); Rx[0].text(0.5, 1.02, 'running median NOT subtracted', ha='center', va='bottom', fontsize=8.6, color=PC.INK2, transform=Rx[0].transAxes)
+        Rx[0].axis('off'); Rx[0].text(0.5, 0.5, 'no subtraction:\ntrace stays\nas in step 2', ha='center', va='center', fontsize=8.2, color=PC.INK2, transform=Rx[0].transAxes)
+        for ax, txt in ((Lx[0], 'median subtracted'), (Rx[0], 'not subtracted')): ax.text(0.5, 1.03, txt, ha='center', va='bottom', fontsize=8.6, color=PC.INK2, fontweight='bold', transform=ax.transAxes)
         for ax in (a0, a1, *Lx, *Rx[1:]): ax.margins(x=0); ax.spines['top'].set_visible(False); ax.spines['right'].set_visible(False)
         for ax in (a0, a1, Lx[0], Lx[1], Rx[1]): plt.setp(ax.get_xticklabels(), visible=False)
         for ax in (Lx[2], Rx[2]):
